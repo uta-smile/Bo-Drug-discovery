@@ -1,0 +1,51 @@
+direction: right
+classes: {
+  stage: {
+    style: {
+      border-radius: 14
+      stroke-width: 2
+      font-size: 23
+      bold: true
+      stroke: "#20496B"
+      fill: "#E6F1FC"
+      font-color: "#123550"
+    }
+  }
+  flow: {
+    style.stroke: "#20496B"
+    style.stroke-width: 3
+    target-arrowhead.shape: triangle
+  }
+}
+primary: Primary assays\nObserved so far {
+  class: stage
+  style.fill: "#143750"
+  style.font-color: "#FFFFFF"
+}
+aux: Auxiliary assays\nFixed locations {
+  class: stage
+  style.fill: "#D9F4EF"
+  style.stroke: "#00756C"
+  style.font-color: "#005D56"
+}
+fit: Fit GP\nparameters {class: stage}
+post: Condition GP\nMean and SD {class: stage}
+batch: Rank and test\nnext batch {
+  class: stage
+  style.fill: "#FFF0CC"
+  style.stroke: "#B36800"
+  style.font-color: "#763C00"
+}
+primary -> fit: {class: flow}
+aux -> fit: {class: flow; style.stroke: "#00756C"}
+fit -> post: {class: flow}
+aux -> post: {class: flow; style.stroke: "#00756C"}
+primary -> post: {class: flow}
+post -> batch: {class: flow}
+batch -> primary: New primary outcomes {
+  class: flow
+  style.stroke-dash: 5
+  style.stroke: "#B36800"
+  style.font-color: "#763C00"
+  style.font-size: 22
+}

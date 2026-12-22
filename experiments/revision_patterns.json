@@ -1,0 +1,6 @@
+[
+  {"regex":"^C5 recall .*n=(?P<of>\\d+) families"},
+  {"regex":"^C1 r10 .*\"mean\": (?P<c1_pp>[-.0-9]+),"},
+  {"regex":"^C2 r10 .*\"mean\": (?P<c2_pp>[-.0-9]+),"},
+  {"regex":"^C2 best .*\"n\": (?P<step>\\d+),"}
+]

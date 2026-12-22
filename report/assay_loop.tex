@@ -1,0 +1,19 @@
+\definecolor{assayblue}{HTML}{0072B2}
+\begin{tikzpicture}[font=\sffamily\small,>=Stealth,
+ stepbox/.style={draw,rounded corners=2pt,align=center,minimum height=11mm,
+ inner sep=3pt}, link/.style={->,line width=.7pt}]
+\node[stepbox] (p) at (0,0) {Observed primary\\activities};
+\node[stepbox,draw=assayblue,fill=assayblue!6] (h) at (0,-1.65) {Historical assays\\locations and labels};
+\node[stepbox] (fit) at (4,0) {Fit GP\\parameters};
+\node[stepbox] (post) at (4,-1.65) {Condition GP\\obtain $\mu,\sigma$};
+\node[stepbox] (rank) at (7.85,-1.65) {Rank untested\\compounds};
+\node[stepbox] (readout) at (7.85,0) {Assay selected\\batch};
+\draw[link] (p)--(fit);
+\draw[link] (fit)--(post);
+\draw[link] (p.south east)--(post.north west);
+\draw[link,assayblue] (h.north east)--(fit.south west);
+\draw[link,assayblue] (h)--(post);
+\draw[link] (post)--(rank);
+\draw[link] (rank)--(readout);
+\draw[link,dashed] (readout.north) -- ++(0,.48) -| (p.north);
+\end{tikzpicture}

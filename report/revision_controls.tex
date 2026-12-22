@@ -1,0 +1,134 @@
+\section{Additional controls for interpreting recovery}
+These analyses were specified after inspecting the original results. We
+distinguish reanalysis of complete campaigns from new predictions at one
+fixed batch. Both weight families equally. Only the original two campaign
+contrasts were planned primary tests.
+
+\subsection{Cutoff ties and alternative objectives}
+For each of the 768 archived target--repeat cases we scored both budgets.
+Different sort orders can assign different compounds to the last top-ten
+slots. Let $a$ compounds exceed the cutoff, $b$ equal it and $s$ of these
+$b$ be selected. Of the $10-a$ remaining slots, at least
+$\max(0,10-a-b+s)$ and at most $\min(s,10-a)$ belong to selected compounds.
+We validate the archived hit count against this range plus selected strict
+hits. The range had positive width in 1,723 of 7,680 checks. This verifies
+feasibility per check. A binary feasibility test additionally requires
+one common top-ten set per target consistent with every recorded campaign
+and replay batch. Multiple sets can satisfy these constraints.
+We therefore also recomputed all scores from the trajectories, giving
+each compound at rank cutoff $k$ credit $(k-a)/b$, with $a,b$ defined
+at that cutoff. This is the expected credit under uniform tie breaking.
+
+\begin{table}[ht]
+\centering
+\caption{Sensitivity of campaign contrasts to the objective. Recall
+differences are in percentage points. Best activity uses the highest
+observed primary pIC$_{50}$ at the same budget.}\label{tab:robust}
+\begin{tabular}{lrrrr}
+\toprule
+Contrast & Recall@5 & Recall@10 & Recall@20 & Best activity\\
+\midrule
+$MM-PP$ & 11.15 & 12.74 & 11.10 & 0.041\\
+$MM-MP-PM+PP$ & 13.22 & 12.32 & 12.20 & 0.062\\
+\bottomrule
+\end{tabular}
+\end{table}
+All six families had positive contrasts at each recall cutoff
+(Table~\ref{tab:robust}). Leaving out one family at a time gave
+10.19--14.63 points for C1 at ten. For best activity, five of six
+contrasts were positive for each test. The family-level 95\% $t$ interval
+for C1 was $[-0.003,0.085]$. Recovering more hits and improving the
+single best hit give different levels of evidence.
+
+\subsection{Paired history-design contrasts}
+For model $m$ define $D_m$ as its gain over the primary-only model under
+preferential history minus its gain under uniform history. We computed
+$D_{\rm Basis}-D_m$ within each family before averaging, and enumerated
+all $2^6$ family sign flips for a two-sided test of symmetry about zero.
+With randomized responses the Basis minus MT contrast was 3.40 points
+(95\% family $t$ interval $[1.24,5.55]$). With measured responses it was
+5.95 points ($[0.42,11.49]$). Leaving out one family gave ranges
+2.73--3.84 and 4.16--7.03 respectively. The corresponding Basis minus
+Pooled estimates were 21.88 and 16.50 points. All four adjusted
+$p$ values were 0.09375. Holm adjustment covered MT, Pooled and the
+primary-only avoidance rule within each response condition and metric.
+The unadjusted intervals and discrete adjusted tests answer different
+questions. As a separate ablation, substituting a chemistry-only trend
+of equal rank for the auxiliary trend gave Basis minus chemistry contrasts
+of 0.43 and 3.96 points (unadjusted $p=0.188$ and $0.063$). This holds
+rank fixed but leaves the MT versus Basis covariance difference unresolved.
+
+\subsection{Fixed-state replays}
+We used all four primary rotations and eight seeds per family. Each state
+had 12 random primary observations and eight disjoint locations per
+auxiliary assay. We ranked all untested compounds and scored a single
+batch of ten. Uniform histories used independent Gumbel keys. Preferential
+histories added the standardized activity of the corresponding auxiliary
+target to each key before selecting the largest remaining keys in assay
+order. This retrospective stress test uses auxiliary outcomes to assign
+locations. We reused primary states and keys across designs and permuted
+labels within each realized assay. Boundary ties in this replay follow
+source row order. The history sizes and states differ from the full
+campaigns, so these estimates do not measure cumulative recall.
+
+\begin{table}[ht]
+\centering
+\caption{Mean number of top-ten compounds in the next ten selections.
+Each column averages 192 states from the six original families. EI uses
+the fitted predictive standard deviation unless scaled as indicated.}
+\label{tab:next}
+\begin{tabular}{lrrrr}
+\toprule
+&\multicolumn{2}{c}{Uniform}&\multicolumn{2}{c}{Preferential}\\
+Rule & Measured & Permuted & Measured & Permuted\\
+\midrule
+Shared EI &0.964&0.771&0.958&0.776\\
+Shared EI, half SD &0.964&0.745&1.005&0.776\\
+Shared EI, double SD &0.958&0.760&0.828&0.703\\
+Pairwise EI &0.964&0.724&0.938&0.818\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The shared grid was $\{0,0.5,0.9\}$. The pairwise fit also allowed
+$-0.5$ and used one coordinate sweep from each of the shared and identity
+starts, rejecting indefinite task matrices. The measured advantage
+persisted in both fits (Table~\ref{tab:next}). Doubling uncertainty
+under preferential histories reduced the fraction of measured shared
+EI selections at historical locations from 12.2\% to 8.2\%. It also
+reduced recovery. This change in historical coverage need not benefit
+screening when historical compounds are enriched for hits.
+
+Holding primary observations, measured auxiliary labels, fitted noise
+ratio and signal variance fixed, we set $r$ to $0,0.5,0.9$. Uniform
+histories yielded 0.813, 1.005 and 1.026 hits per batch. Preferential
+histories yielded 0.854, 1.359 and 1.021. Coupling alone can change
+decisions. The nonmonotone result under preferential sampling cautions
+against attributing the entire sequential interaction to larger $r$.
+
+For measured shared fits, upper confidence bound ($\mu+2\sigma$),
+probability of improvement, posterior mean, and probability of exceeding
+the observed primary 80th percentile yielded respectively 1.016, 0.984,
+0.891 and 0.927 hits under uniform sampling and 0.964, 1.052, 1.224 and
+1.198 under preferential sampling. The probability rules add 0.01 to
+their reference level. The percentile rule targets a fixed threshold
+within each state, without access to the full library cutoff.
+In three additional blocks (cathepsins, FGFR and SSTR), shared EI with
+uniform history yielded 2.010 measured versus 1.792 permuted hits.
+ABC retained only 11 compounds and could not support the replay.
+The additional pools were smaller, so absolute hit counts cannot be
+compared directly across groups.
+
+\subsection{Synthetic separation of structure and relatedness}
+We drew 128 independent standard Gaussian feature vectors in 12 dimensions
+per seed and used their linear Gram matrix divided by 12. With independent
+standard normal residuals, $y_j=\sqrt{s}f_j+\sqrt{1-s}\epsilon_j$,
+$f_0=x_0$ and $f_j=c x_0+\sqrt{1-c^2}x_j$ for the other three targets.
+The predictable variance fraction is $s$ for every target and the
+primary--auxiliary correlation is $sc$. Across 24 seeds, at $s=0.25$
+and $c=-0.8,0,0.8$, measured shared EI yielded 0.958, 1.167 and 1.458
+hits against 1.083, 0.958 and 0.958 after permutation. At $s=0.75$
+and $c=0$, the corresponding counts were 3.042 and 2.792. A finite
+measured advantage can thus occur even at zero population correlation.
+These small simulations illustrate ambiguity in the permutation contrast.
+They do not estimate its magnitude in the assay data.

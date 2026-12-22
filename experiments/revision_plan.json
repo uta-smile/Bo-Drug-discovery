@@ -1,0 +1,23 @@
+{
+  "plan": [
+    {
+      "phase": "archive",
+      "of": 6,
+      "unit": "families"
+    },
+    {
+      "phase": "replay",
+      "of": 10,
+      "unit": "families"
+    },
+    {
+      "phase": "synthetic",
+      "of": 1,
+      "unit": "grid"
+    }
+  ],
+  "brief": {
+    "question": "How does hit recovery vary across paired assay controls?",
+    "worth_a_flag": "Flag missing blocks or nonfinite estimates."
+  }
+}

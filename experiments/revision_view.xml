@@ -1,0 +1,4 @@
+<signal name="c1_pp" digits="2" label="C1 fractional Recall@10 (pp)"/>
+<signal name="c2_pp" digits="2" label="C2 fractional Recall@10 interaction (pp)"/>
+<signal name="hits" digits="3" label="Latest family, measured shared EI hits per batch"/>
+<view headline="c1_pp"><stats of="c1_pp c2_pp"/><cells from="blocks"/></view>
