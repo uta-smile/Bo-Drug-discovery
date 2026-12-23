@@ -1,8 +1,7 @@
 \section{Additional controls for interpreting recovery}
-These analyses were specified after inspecting the original results. We
-distinguish reanalysis of complete campaigns from new predictions at one
-fixed batch. Both weight families equally. Only the original two campaign
-contrasts were planned primary tests.
+These exploratory analyses distinguish recovery over a complete
+campaign from the quality of a single batch selected from a common
+starting state. Both comparisons give equal weight to each family.
 
 \subsection{Cutoff ties and alternative objectives}
 For each of the \cutoffCases{} archived target--repeat cases we scored
@@ -31,15 +30,15 @@ at that cutoff. This is the expected credit under uniform tie breaking.
 \end{table}
 At each recall cutoff both contrasts were positive in
 \cutoffRecallMinPositive{} of \cutoffFamilies{} families
-(Table~\ref{tab:robust}). Leaving out one family at a time gave
-\cutoffLooCOneRecallTen{} points for C1 at ten, and returns the test to
-the \cutoffFamilies{}-family floor whichever family goes, so the spread
-describes the stability of the effect rather than its resolution. Best
-activity is weaker and splits the two contrasts, positive in
-\cutoffCOneBestPositive{} families for C1 and \cutoffCTwoBestPositive{}
-for C2, with a family-level 95\% $t$ interval for C1 of
-\cutoffCOneBestCi{}. Recovering more hits and improving the single best
-hit give different levels of evidence.
+(Table~\ref{tab:robust}). When we omitted one family at a time, the mean C1
+contrast at Recall@10 ranged from \cutoffLooCOneRecallTen{} percentage
+points. For the best activity recovered, the C1 difference was
+$\cutoffCOneBest{}$ in $\mathrm{pIC}_{50}$ (95\% CI
+\cutoffCOneBestCi{}). The corresponding C2 interaction was
+$\cutoffCTwoBest{}$ (95\% CI \cutoffCTwoBestCi{}). The interaction
+describes how the effect of fitting depends on conditioning. The
+direct comparison of measured and shuffled responses remains
+uncertain for this endpoint.
 
 \subsection{Paired history-design contrasts}
 For model $m$ define $D_m$ as its gain over the primary-only model under
@@ -50,16 +49,11 @@ symmetry about zero. Holm adjustment covered the \histContrasts{}
 architecture contrasts within each response condition, and
 Table~\ref{tab:history-design} reports all of them.
 
-Adding \histExLateFamily{} made every one of these contrasts smaller while
-extending the agreement to all \histFamilies{} families, and the adjusted
-$p$ fell from \histExLateHolmFloor{} to \histHolmFloor{} because that is
-where the floor moved, not because any effect grew. An exact two-sided
-sign-flip test cannot return less than $2/2^{n}$, which Holm over
-\histContrasts{} contrasts triples, and every contrast here sits on that
-floor at both \histExLateFamilies{} and \histFamilies{} families. We
-therefore do not read the smaller adjusted values as significance these
-contrasts have acquired. As in the expanded campaign analysis,
-we interpret these comparisons as exploratory.
+The direction of each contrast was consistent across families.
+Including \histExLateFamily{} reduced the magnitude of each estimate
+but also lowered the smallest attainable Holm adjusted $p$ value
+from \histExLateHolmFloor{} to \histHolmFloor{}. The change in
+statistical resolution follows from the number of families.
 
 \begin{table}[htbp]
   \caption{Paired history-design contrasts over \histFamilies{} families,
@@ -73,24 +67,13 @@ we interpret these comparisons as exploratory.
   \input{generated/table_history_design}
 \end{table}
 
-As a separate ablation we substituted a chemistry-only trend of equal rank
-for the auxiliary trend. This comparison cannot answer the question it was
-set up to answer. The substituted arm reads no auxiliary assay, so its
-selections do not respond to how historical locations were chosen, and its
-recall is identical campaign by campaign under preferential and uniform
-histories in every family under both response qualities. Its history-design
-effect is exactly zero rather than small, so the Basis minus chemistry
-contrast reduces to the Basis history-design effect, and the estimate and
-interval it returns are the ones Table~\ref{tab:decomp-families} already
-reports for \basis{} alone.
-
-Equal rank is held fixed in how the comparator is built, but the quantity
-being differenced is a response to history design, which an arm blind to the
-auxiliary assay cannot have. The ablation therefore carries no information
-about what the auxiliary trend contributes beyond its rank, and we withdraw
-it as evidence on that question. Separating the trend's auxiliary content
-from its rank structure needs a comparator that reads an auxiliary assay and
-still holds rank fixed, which this one does not.
+We also replaced the auxiliary trend with a trend of equal rank
+based on chemical features alone. This model never uses the historical
+assays, so its selections were identical under uniform and preferential
+sampling. Its sampling effect is therefore zero. Subtracting that effect
+from the \basis{} estimate simply returns the \basis{} estimate itself.
+This comparison cannot separate the effect of the auxiliary information
+from the effect of the rank of the trend.
 
 \subsection{Fixed-state replays}
 We used all \replayRotations{} primary rotations and \replaySeeds{} seeds
@@ -165,63 +148,47 @@ They do not estimate its magnitude in the assay data.
 
 \subsection{What the relatedness slope does and does not establish}
 
-The gain rises with relatedness (\slopeTotalSlope{} points per unit,
-\slopeTotalSlopeCi{}; Table~\ref{tab:transferslope}). Reading that slope as
-cross target transfer requires the permutation artefact to be flat in
-relatedness, and these panels cannot support the reading.
+Across targets, the estimated gain increased by \slopeTotalSlope{}
+Recall@10 points per unit of mean activity correlation (95\% CI
+\slopeTotalSlopeCi{}). The corresponding slope for the pairing
+contrast $MM-PP$ was \slopeSlope{} (Table~\ref{tab:transferslope}).
+The difference between slopes was \slopeDiff{} (95\% CI
+\slopeDiffCi{}). Subtracting the gain under permutation therefore
+did little to isolate a contribution specific to transfer.
 
-The pairing contrast can remain positive at zero target correlation. In the synthetic design of
-Section~S8.4, which varies the primary to auxiliary loading with the
-predictable variance fraction $s$ held fixed, the contrast at zero correlation
-is \sEightFourAtZero{} hits at $s=\sEightFourStructLow{}$ and
-\sEightFourInterceptHigh{} at $s=\sEightFourStructHigh{}$.
+\paragraph{Why the intercept is uncertain.}
+Only \slopeNearZeroN{} of \slopeTargets{} targets had mean
+correlations below $0.10$. No target fell between \slopeGapLow{}
+and \slopeGapHigh{}. The predicted contrast at zero correlation
+changed sign between the linear and quadratic fits
+(\slopeIntercept{} and \slopeQuadIntercept{}). The data provide
+little support for using either intercept as a baseline for estimating
+the fraction of the gain attributable to transfer.
 
-The slope is also not a transportable quantity. Table~\ref{tab:s84structure}
-fits the contrast against correlation separately at each structure level: the
-slope falls by a factor of \sEightFourSlopeRatio{} between them while the
-relatedness independent share rises from \sEightFourShare{} to
-\sEightFourShareHigh{}. What a slope of a given size means therefore depends
-on a property of the data that retrospective panels do not control.
+\paragraph{Predictability within each assay.}
+Table~\ref{tab:s84structure} reports the observed pairing contrast at
+each of three target correlations and a linear fit across them.
+At zero correlation, the observed differences were \sEightFourAtZero{}
+and $+0.250$ hits per batch for $s=\sEightFourStructLow{}$ and
+$s=\sEightFourStructHigh{}$, respectively. The fitted intercepts
+were \sEightFourIntercept{} and \sEightFourInterceptHigh{}. The
+intercepts use all three conditions and can differ from the observed
+contrast at zero. The last column expresses the fitted intercept as
+a percentage of the observed contrast at the positive loading.
 
-The value at zero relatedness is not estimable here. Only \slopeNearZeroN{} of
-\slopeTargets{} targets lie below correlation $0.10$, with nothing between
-\slopeGapLow{} and \slopeGapHigh{}; those two carry leverage
-\slopeLeverageTop{} and \slopeLeverageNext{} against a mean of
-\slopeLeverageMean{}, and the fitted value at zero changes sign between a
-linear and a quadratic fit (\slopeIntercept{} and \slopeQuadIntercept{}).
-
-Two readings that would dismiss the slope are not supported. The first is that
-it is a structure effect in disguise. Three proxies for structure, none of
-which reads an auxiliary response, are each related to relatedness across
-families, most strongly the replay measurement at fifty observations
-(\structNfiftyVsRho{}). Controlling for any of them leaves between
-\structRetainedMin{} and \structRetainedMax{} of the slope, and
-\structRetainedBoth{} with two of them in the model together. The second is
-that the decomposition recovers the transfer fraction. A pre-registered
-attempt to do so, regressing the $MM-PP$ contrast rather than the gain, failed
-its own falsification test, because that contrast carries the same slope as
-the gain (\slopeDiff{}, \slopeDiffCi{}); the permuted arm does not respond to
-relatedness, so the decomposition does not enter the estimate. The plan and
-the decision rule were fixed before any contrast was computed.
-
-None of this is a clean pass. The coefficient on the cross validated proxy is
-\structCoef{} (\structCoefCi{}), an interval wide enough to be consistent with
-a large structure effect, and the wild cluster $p$ on the relatedness slope
-moves between \structPmin{} and \structPmax{} depending on which proxy is
-used, which is the instability to expect at seven clusters. The two proxy
-families fail in opposite ways, one noisy and wide, one clean and narrow, and
-agree anyway, which is worth more than either alone. All three nonetheless
-measure one thing, how well a Tanimoto kernel predicts the primary target from
-its own data, so a difference between these panels of another kind, in library
-composition, scaffold diversity or assay provenance, would not appear in any
-of them. Seven families is the binding constraint rather than the choice of
-proxy, and no family level control can be strong at that number. The controls
-show that the obvious confound does not account for the slope, not that no
-confound does.
+We examined three measures of how well the Tanimoto kernel predicts
+primary activity from primary observations alone. Adjusting for each
+measure separately retained \structRetainedMin{} to \structRetainedMax{}
+of the estimated slope. The wild cluster bootstrap $p$ values varied
+from \structPmin{} to \structPmax{} across these adjustments.
+With only seven families, we cannot exclude differences in library
+composition, scaffold diversity or assay provenance as explanations
+for part of the association.
 
 \begin{table}[htbp]
-  \caption{The pairing contrast against correlation at each fixed structure
-  level of the synthetic design, in hits per batch.}
+  \caption{Measured minus shuffled hits per batch at three loadings
+  $c$ for each predictable variance fraction $s$. The slope and
+  intercept describe the regression on $\rho=sc$.}
   \label{tab:s84structure}
   \centering\small
   \input{generated/table_s84_structure}
@@ -239,12 +206,10 @@ confound does.
   \input{generated/table_transferslope}
 \end{table}
 
-\paragraph{The permuted arm does not respond to relatedness.}
-Across \slopeTargets{} primary targets the advantage of $PP$ over \stl{} is
-\splitBMean{} points (\splitBMeanCi{}) and does not vary with the mean
-auxiliary activity correlation. The fitted slope is \splitBSlope{}
-(\splitBSlopeCi{}, $p=\splitBSlopeP{}$), which moves the component by
-\splitBMoves{} points across the whole observed range of relatedness.
-Permuting the historical responses removes the relatedness dependent signal,
-which is what the control intends. This is a check on the permutation and not
-a decomposition of the gain.
+\paragraph{Relatedness after permutation.}
+Across \slopeTargets{} primary targets, the mean difference between
+$PP$ and \stl{} was \splitBMean{} Recall@10 points (95\% CI
+\splitBMeanCi{}). The estimated slope against mean auxiliary activity
+correlation was \splitBSlope{} (95\% CI \splitBSlopeCi{},
+$p=\splitBSlopeP{}$). The interval includes zero and allows effects
+in either direction.

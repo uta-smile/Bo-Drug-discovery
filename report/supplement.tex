@@ -179,7 +179,7 @@ incorporate auxiliary history.
 \subsection{Construction of degraded auxiliary responses}
 \label{app:degradation}
 
-For the legacy Gaussian-noise diagnostics, standardize the auxiliary
+For the Gaussian noise controls, standardize the auxiliary
 target's full constructed-library response column as
 $z_j=(y_j-\bar y_j)/s_j$. Draw independent Gaussian noise
 $\epsilon_j\sim\mathcal N(0,I)$ and standardize it to $e_j$. We form
@@ -199,13 +199,10 @@ the mean achieved rank correlations in the null experiments are $-0.0008$
 (JAK) and $-0.0022$ (CYP). A permutation null retains the auxiliary marginal
 distributions while breaking their compound alignment.
 
-The intermediate-$q$ ladder is a separate and smaller run class from the
-principal null controls: it uses \textbf{eight} seeds per held-out primary
-target (32 campaigns per cell) over $q\in\{0,0.2,\ldots,1\}$, whereas the
-principal null and mechanism controls (including the C2
-comparison) use \textbf{32} seeds per held-out
-target (128 campaigns per cell). The two are stored under different artefact
-prefixes and are never pooled.
+We varied $q$ from 0 to 1 in steps of 0.2 using eight seeds per
+primary target (32 campaigns per setting). The main controls used
+32 seeds per primary target (128 campaigns per setting). We analyzed
+the two sets of runs separately.
 
 \subsection{The seven protein families}
 \label{app:families}
@@ -236,19 +233,14 @@ DPP spans $-0.04$ to $0.81$ across its six pairs and HDAC spans $0.37$ to
 $0.93$, so a single shared $r$ is a summary rather than a description. This is the
 restriction discussed in Section~\ref{app:model-details}.
 
-\paragraph{Cathepsin's history size.} Cathepsin's clean pool of 167 compounds
-is the smallest of the seven, so 50 historical compounds per auxiliary target
-would place $0.90$ of the library in the history. The size is set to hold
-coverage comparable across families rather than to hold the history size
-comparable. At 20 per auxiliary target the coverage is $0.36$, third lowest
-of the seven and inside the range the other six span: JAK $0.17$, PI3K
-$0.25$, cathepsin $0.36$, HDAC $0.40$, CYP $0.45$, DPP $0.50$, MMP $0.60$.
-Coverage is the axis control C4 identifies as consequential, and on it
-cathepsin is matched to the rest. The number of historical rows is not
-matched: cathepsin contributes 60 where the other six contribute 150.
-Section~\ref{app:design-ladder} moves the randomized pooled gain from
-$-1.25$ to $+22.97$ points as the row count rises from 30 to 300, so row
-count is a dimension on which cathepsin does differ.
+\paragraph{Historical coverage in cathepsin.}
+The cathepsin panel contains 167 compounds. Sampling 50 distinct
+compounds for each of three auxiliary targets would cover 90\% of
+the library. We sampled 20 per target instead, giving 36\% coverage,
+within the range of the other families (17\% to 60\%). This choice
+leaves fewer historical observations for cathepsin than for the other
+families (60 versus 150). Section~\ref{app:design-ladder} examines
+how the number of observations affects recovery in CYP.
 
 \begin{figure}[htbp]
 \centering
@@ -361,17 +353,16 @@ within each family and apply a two-sided Wilcoxon signed-rank test across the
 family effects. With $n$ nonzero untied effects of one sign, the minimum
 exact two-sided $p$-value is $2/2^{n}$: \floorBoundFloorAtSmallestN{} at
 \floorBoundSmallestN{} families and \floorBoundFloorAtLargestN{} at
-\floorBoundLargestN{}. A contrast whose families all point one way reaches it
-and cannot go below it however large the effect. Holm adjustment multiplies the
-floor by the number of hypotheses in its family, so an adjusted $p$ carries a
-floor of its own and several of ours sit on that instead. We report
-uncertainties and counts of positive families alongside tests. The original submission specified the measured versus permuted
+\floorBoundLargestN{}. When all family effects have the same sign, the test reaches
+this minimum regardless of their magnitude. We therefore report effect
+estimates and intervals alongside the tests.
+
+The initial analysis specified the measured versus permuted
 contrast (C1) and the fitting by conditioning interaction (C2) for
 six families. Both contrasts were positive in each family, with raw
 $p=\crossLegacyPrimaryP{}$ and Holm adjusted $p=\crossLegacyPrimaryPHolm{}$
 for each. We subsequently added cathepsin from the existing panel
-search to examine generality beyond those six families. The original
-analysis documents no stopping rule for expanding the panel.
+search to examine generality beyond those six families. The analysis plan did not document a stopping rule for panel expansion.
 
 Both contrasts were positive in cathepsin as well. Across the expanded
 panel the raw values are $p=\crossPrimaryP{}$ and $p=\crossInteractionP{}$,
@@ -381,32 +372,21 @@ Holm adjustment accounts for the two contrasts, but it does not account
 for the decision to expand the sample after seeing the results.
 We therefore treat the expanded analysis as exploratory.
 
-Across the \floorBoundFiles{} generated files that carry family-level tests,
-\floorBoundOnFloor{} of \floorBoundTotal{} sit on their floor and
-\floorBoundAbove{} sit above it. The remaining \floorBoundApproxWord{} fall
-off the $2/2^{n}$ grid, because ties send the signed-rank statistic to its
-normal approximation, which has no such floor. The tally comes from
-\texttt{scripts/floor\_bound\_audit.py}, which pairs each $p$ in the generated
-layer with its floor by an explicit register rather than by macro name, after
-three separate naming conventions each failed differently on this corpus.
-
-Table~\ref{tab:permutation} lets a reader check the pattern instead of taking
-it. Its rows whose families all point the same way read \permPFloor{}, and its
-rows that are split read above it.
+Among the \floorBoundTotal{} family level $p$ values in the generated
+summaries, \floorBoundOnFloor{} equal the minimum for their test and
+\floorBoundAbove{} exceed it. The remaining \floorBoundApproxWord{} use
+a normal approximation because of ties and have no exact minimum.
+These counts include adjusted values and do not represent independent
+hypotheses.
 
 \subsection{The mean-transfer arm (control C5)}
 \label{app:basis}
 
-The coregionalised model of Section~\ref{app:model-details} transfers through
-the covariance, so an auxiliary measurement at compound $m$ reduces the
-primary-target predictive variance \emph{at that compound}. Section
-\ref{app:design-ladder} quantifies the consequence: expected improvement reads
-the compressed variance as already explored, and the pooled arm selects
-historically assayed compounds at $0.288$ of their library share. The penalty
-is paid whether or not the auxiliary responses carry information, which is
-what makes it a modelling artefact rather than a finding.
-
-Control C5 removes that route by construction rather than by correction. Each
+In the joint GP, an auxiliary measurement can reduce uncertainty
+about primary activity at the same compound. When predicted means
+are similar, expected improvement can then favor compounds outside
+the historical panel (Section~\ref{app:design-ladder}).
+The \basis{} model uses the auxiliary data differently. Each
 auxiliary target $t_a$ is fitted as an independent single-task GP on its own
 history, and its posterior mean over the whole library becomes a basis
 function for the primary target. Writing $h(m)\in\mathbb R^{T-1}$ for the
@@ -435,36 +415,27 @@ the trend is confident rather than specifically at the compounds that happen
 to have been assayed. On synthetic data drawn from this kernel, the ratio of
 mean predictive standard deviation at historically assayed compounds to the
 mean elsewhere is $0.99$ for \stl{}, $0.51$ for the coregionalised model, and
-$1.05$ here.
+$1.05$ for \basis{}.
 
-What is \emph{not} claimed is independence from the auxiliary values. The
-basis is built from those values and $\tau^2$ is refitted against them, so
-replacing them with noise does move the predictive standard deviation, and it
-should: the likelihood drops $\tau^2$ from $1.0$ to $0.03$ on a noise basis.
-The property the control relies on is the absence of \emph{compound-specific}
-deflation, which is the mechanism that drives expected improvement away from
-assayed compounds. Accordingly \basis{} is not bit-identical between measured
-and randomized auxiliary responses, and Section~\ref{app:decomp-families} does
-not treat it as if it were.
+Auxiliary activities still affect the fitted basis and the estimated
+value of $\tau^2$. In the synthetic example, replacing the measurements
+with noise reduced $\tau^2$ from $1.0$ to $0.03$. The distinction is
+that \basis{} does not condition the primary GP directly on individual
+auxiliary observations.
 
 \paragraph{Cost.}
 The auxiliary fits happen once, because history does not grow during a
 campaign, and cost $O(\sum_j n_j^3)$. Each subsequent BO round is $O(n_t^3)$
 in the primary observations alone, against $O((n_t+\sum_j n_j)^3)$ per round
-for the coregionalised GP. On a four-target block with $100$ historical rows
-per auxiliary target that is a $100\times100$ Cholesky factorization per round
+for the coregionalised GP. With $100$ primary observations and $100$ historical rows
+for each of three auxiliary targets, this requires a $100\times100$ Cholesky factorization per round
 instead of a $400\times400$ one.
 
-\paragraph{What it gives up.}
-A well-specified coregionalised model with a correctly estimated task
-correlation \emph{should} borrow variance across targets, and declining to do
-so forfeits statistical efficiency, an argument made against mean-only
-transfer on synthetic benchmarks~\cite{tighineanu2021transfer}. Whether the
-efficiency loss or the selection artefact dominates is an empirical question
-about the data, which is why \basis{} enters as a diagnostic arm and not as a
-replacement model. The head-to-head comparisons in
-Section~\ref{app:decomp-families} show the efficiency loss is real under
-uniform histories.
+\paragraph{Statistical efficiency.}
+When the task covariance is well estimated, sharing information through
+the covariance can improve statistical efficiency~\cite{tighineanu2021transfer}.
+The comparison in Section~\ref{app:decomp-families} examines whether this
+potential benefit translates into higher recovery under uniform histories.
 
 \section{Further transfer diagnostics}
 \label{app:transfer-diagnostics}
@@ -506,30 +477,21 @@ Every value is verified against the stored campaigns by
 \subsection{Null comparisons under uniformly sampled histories}
 \label{app:permutation}
 
-Table~\ref{tab:permutation} gives the per-family permutation
-results for sensitivity analysis. Legacy records do not document
-whether permutation preceded history selection; these legacy results must
-not be interpreted as preserving each observed history's response multiset.
-The main text instead uses the verified historical-response permutation
-and crossed-control runs described below. Each family contributes one number per column: the
-mean over its two budget cells, which share a historical sample
-(Section~\ref{app:repro}).
+The sensitivity analysis in Table~\ref{tab:permutation} uses runs
+from a protocol that shuffles activities across the full library. The records for the six
+original families do not store the scope of the permutation, so we
+cannot verify from those records which activities remained in each
+sampled history. In contrast, C1 shuffles only the activities observed
+in each history (Section~\ref{app:crossed}). The two estimates of the
+\mt{} contrast differ by \permVsPairingGap{} Recall@10 points.
 
 \begin{table}[htbp]
 \centering\small
 \input{generated/table_permutation}
-\caption{Change in top-10 recall relative to \stl{} (percentage points) under
-uniform histories in the legacy measured and permuted run classes.
-Historical observation locations are matched. Preservation of the response
-distribution within the observed historical sample was not independently
-verified for this run class; it is not the new main-text null. The
-permutation contrast here is computed on the legacy campaign artefacts,
-whose null permutes the whole auxiliary column; the decomposition's pairing
-rung uses the crossed control, whose null permutes within each observed
-history. The two agreed to the reported precision before the decomposition
-moved to the verified artefacts and differ by \permVsPairingGap{} points
-now. Generated by
-\texttt{scripts/family\_inference\_audit.py} from the stored campaigns.}
+\caption{Recall@10 differences from \stl{} in percentage points under
+uniform historical sampling. Each family contributes the mean over its
+two budgets. The difference columns subtract permuted from measured
+responses at the same historical locations.}
 \label{tab:permutation}
 \end{table}
 
@@ -540,14 +502,12 @@ $p=\permPMtGvalueShuf{}$, which is the floor \permPFloor{} at $n=7$ rather
 than a measure of how large the effect is; the paired $t$-values are
 \permPtMtGvalueShuf{} and \permPtPooledGvalueShuf{}.
 
-The recorded contrasts are retained as legacy diagnostics. Relative to the
-Gaussian null, the measured-minus-permuted contrast differs by
-\permMtNullDifference{} points for \mt{}
-(95\% CI \permCiMtNullDifference{}).
-For \pooled{}, the difference is \permPooledNullDifference{}
-(95\% CI \permCiPooledNullDifference{}).
-These estimates do not independently establish the absence of
-observed-history distributional effects.
+Replacing the permutation control with Gaussian noise changes the
+comparison with measured activities. The contrast under permutation
+minus the contrast under Gaussian noise is \permMtNullDifference{}
+points for \mt{} (95\% CI \permCiMtNullDifference{}) and
+\permPooledNullDifference{} for \pooled{} (95\% CI
+\permCiPooledNullDifference{}).
 
 \paragraph{Covariance-free joint fitting (C2).}
 Under randomized auxiliary responses and withheld histories, the JAK
@@ -562,7 +522,7 @@ comparison. The JAK comparison informs the C3 acquisition analysis.
 \subsection{Verified historical-response permutation and crossed fits}
 \label{app:crossed}
 
-The new null draws historical locations first, then permutes the observed
+For C1 and C2 we sample historical locations and then permute the observed
 responses within each auxiliary target, separately for each held-out primary
 target and repeat. The count permuted is the family's history size per
 auxiliary target, given in Table~\ref{tab:params}. Permutations remain fixed through each campaign.
@@ -575,16 +535,14 @@ $k_*$, the posterior variance
 \[
 v_*=k_{**}-k_*^\top(K_\theta+\Lambda_\theta)^{-1}k_*
 \]
-does not depend on conditioning responses. This is a standard GP property;
-the contribution is its controlled use to distinguish routes of auxiliary
-response information in molecular screening, not a new variance identity.
+depends on the fitted covariance and observation locations. Holding both
+fixed lets us vary the conditioning responses without changing the
+predictive variance at that decision point.
 
 All \crossFamilies{} panels use two budgets, four primary targets, and 32
-repeats per target. The six original panels keep their submitted budgets and
-cathepsin uses 37 and 55. A larger-budget trajectory supplies the smaller-budget
-prefix, reproducing the deterministic truncated-batch policy exactly.
-The two-repeat smoke phase checks all panels and budgets without selecting
-experiments by their effect sizes. Same-condition locked posteriors reproduce
+repeats per target. Table~\ref{tab:params} lists the campaign settings.
+We score both budgets from a single trajectory, truncating the last
+batch at the smaller budget. Same-condition locked posteriors reproduce
 their donors, and locked predictive variances are exactly unchanged under
 response replacement. Independent reconstruction confirms zero discrepancy
 from the stored single-task and measured-response recall vectors at both
@@ -771,11 +729,7 @@ used to select them. The difference $D(1)-D(0)$ measures how the sampling
 contrast changes when labels are restored. It cannot identify a causal
 contribution from cross-target information.
 
-Preferential historical locations were originally chosen using measured
-auxiliary activities. They may therefore remain informative even after the
-activities attached to those locations are randomized. The difference
-$D(1)-D(0)$ compares two experimental conditions; it is not a separate
-causal estimate of information transfer. The \decompValidityArms{} controls
+The \decompValidityArms{} controls
 that do not read auxiliary response values give identical results for $q=1$
 and $q=0$ when historical locations and campaigns are held fixed.
 
@@ -812,9 +766,7 @@ The avoidance-only arm ignores auxiliary labels, so its difference is zero.}
 \subsection{Decomposition of the multitask gain}
 \label{app:gaindecomp}
 
-This decomposition was specified after inspecting the original results. Only
-the original two campaign contrasts were planned primary tests.
-
+We defined this decomposition after examining the campaign results.
 Table~\ref{tab:gaindecomp} separates the effect of adding uninformative
 observations, restoring the marginal distribution of activities, and
 restoring their assignment to compounds. The first two terms sum to
@@ -823,29 +775,30 @@ allows the assignment contrast to exceed the total gain. We therefore
 interpret the components in recall points. The signed percentages in the
 table describe arithmetic ratios only and have no causal interpretation.
 
-Changing the null moves the aggregate pairing, uninformative and
-distribution rungs by \gainPairingNullShift{}, \gainUninformativeNullShift{}
-and \gainDistributionNullShift{} points, while individual families move by
-up to \gainMaxFamilyNullShift{} and cancel against one another, with
-\gainDistributionSignFlips{} of \gainFamilies{} families reversing the sign
-of their distribution rung against \gainPairingSignFlips{} on the pairing
-rung. Agreement between two nulls at the aggregate is therefore not evidence
-that the choice of null is immaterial, and we do not offer it as such.
+The choice of control had a smaller effect on the average than on
+some individual families. The mean pairing contrast changed by
+\gainPairingNullShift{} points, while the largest absolute change
+within a family was \gainMaxFamilyNullShift{} points. Changes in
+opposite directions partly cancel when averaged.
+
+Tables~\ref{tab:gaindecomp-subsplit} and \ref{tab:gaindecomp-avoidweight}
+examine how the policy for avoiding previously assayed compounds
+affects the division between coverage and acquisition. Changing the
+penalty redistributes the two contributions while leaving their sum
+unchanged.
 
 \begin{table}[htbp]
-  \caption{Decomposition of the \mt{} gain over \stl{} into three
-  verified rungs, in Recall@10 points; the main text reports the two-rung
-  form that combines the first two. Two budgets on
-  one family share a library and a pool, so the configuration-level rows
-  are a secondary, non-independent analysis.}
+  \caption{Components of the \mt{} gain over \stl{} in Recall@10 points.
+  The main text combines the first two components. The secondary analysis
+  lists both budgets for each family, which share the same library.}
   \label{tab:gaindecomp}
   \centering
   \resizebox{\linewidth}{!}{\input{generated/table_gaindecomp}}
 \end{table}
 
 \begin{table}[htbp]
-  \caption{The legacy uninformative rung split into a coverage part and
-  an acquisition part. \gainSubsplitCaveat{}}
+  \caption{Coverage and acquisition components of the gain under
+  uninformative auxiliary responses.}
   \label{tab:gaindecomp-subsplit}
   \centering
   \resizebox{\linewidth}{!}{\input{generated/table_gaindecomp_subsplit}}
@@ -853,7 +806,7 @@ that the choice of null is immaterial, and we do not offer it as such.
 
 \begin{table}[htbp]
   \caption{Dependence of the coverage and acquisition split on the
-  avoidance weight. The split moves with the policy; their sum does not.}
+  avoidance weight.}
   \label{tab:gaindecomp-avoidweight}
   \centering\small
   \input{generated/table_gaindecomp_avoidweight}
@@ -994,7 +947,7 @@ History reuse is stronger in shared-compound panels. Complementary chemical
 coverage alone does not account for the weaker separate-library ChEMBL
 result: the mean ratio of auxiliary to own nearest-neighbour similarity there
 is $0.53$, so the auxiliary libraries do occupy adjacent chemistry, yet the
-borrowed rows still buy almost nothing.
+the additional observations yield little improvement in recovery.
 
 \section{Secondary study: initial-design use of history}
 \label{app:secondary}
@@ -1088,11 +1041,7 @@ coverage, computed as $3H$ over its stored pool of 172 compounds. These
 exploratory thresholds are conditional on the history size and the evaluated
 panels; they are not universal target-similarity rules.
 
-The expanded initial-design sweeps, degradation ladders, weakly coupled
-target scans, and within-block threshold fits are retained in the extended
-analysis records released with the code.
-
-\section{Additional acquisition diagnostic}
+\section{Comparisons of acquisition rules}
 \label{app:acquisition}
 
 Greedy selection uses the predicted activity without the uncertainty term in
@@ -1153,35 +1102,22 @@ settings. The table gives unadjusted two sided probabilities.}
 \section{Reproducibility and provenance}
 \label{app:repro}
 
-The original archive contains the saved outcomes and input blocks.
-The accompanying revision code validates those outcomes and generates
-the additional analyses in Section~S8. The S8 tables are typeset from
-the resulting summaries. Rebuilding the original compound panels from
-scratch requires the source affinity data. The audits check seed inventories,
-budget and pairing invariants, preprocessing transformations, and agreement
-of generated statistics. All 26 audited campaign re-runs reproduced their
-stored summaries to $10^{-9}$, and all 20 checked preprocessing quantities
-matched their source blocks. The package records statistical test settings
-and exactness, so results are not reconstructed by copying rounded values
-from the manuscript.
+The repository contains the screening panels, campaign outcomes
+and scripts for reproducing the analyses. Reconstructing the panels
+from individual measurements requires the source affinity data.
+Section~S8 distinguishes analyses of saved trajectories from
+experiments that evaluate a single batch at a fixed campaign state.
 
-\paragraph{Exact pairing of the null comparisons.}
-Each run stores SHA-256 digests of three streams in cell order: the drawn
-historical indices, the initial design, and the auxiliary values handed to the
-arms. A control is paired with its reference only if the first two digests
-match and the third differs, which is a stronger check than the equal history
-size and coverage statistics it replaces --- two different draws of the same
-size reach the same coverage routinely. Re-running all 42 cells of the
-seven-family comparison (14 cells $\times$ measured, permuted, Gaussian) gives
-identical history and initial-design digests across the three conditions in
-every cell, and pairwise distinct auxiliary-value digests in every cell.
+\paragraph{Matching histories and initial designs.}
+We compared the ordered historical compound indices, initial primary
+observations and auxiliary responses using separate SHA-256 digests.
+For each family and budget, the measured, permuted and Gaussian
+conditions shared historical compounds and initial designs. The
+auxiliary responses differed across the three conditions.
 
-Grouping the fourteen budget cells by history digest yields exactly seven groups,
-one per family: the two budgets of a family were measured on the same
-historical compounds from the same initial designs, because the history draw
-is a function of the seed, the held-out target, the repeat and the library,
-and not of the budget. This is the basis for treating the seven families, rather
-than the fourteen budget cells, as the units of cross-family inference.
+The two budgets for each family also shared the same historical
+compounds and initial designs. We therefore averaged over budgets
+within each family before comparing effects across families.
 
 \section{Panel selection and data exclusions}
 \label{app:panel-screen}
