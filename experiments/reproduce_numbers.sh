@@ -1,27 +1,22 @@
 #!/usr/bin/env bash
 # Recompute every number, table, and generated figure in the paper from the
 # saved results in results/, and write them to report/generated/.
-# No campaign is rerun. Takes a few minutes.
+# No campaign is rerun. Takes about two minutes.
+#
+# This is a thin wrapper. The list of generators, the order they run in, the
+# flags each one needs, and the checks on what they produced all live in
+# scripts/regenerate_report.py. Keeping them in one place is deliberate.
+#
+# This script used to carry its own list, and it fell behind: it ran 9 of the
+# 15 generators and missed every one added during the revision, so the README
+# claim that it rebuilt every number had quietly stopped being true. A second
+# partial path is worse than none, because it looks authoritative.
+#
+# Add a new generator to STAGES in scripts/regenerate_report.py, not here.
+#
+# Arguments are passed straight through, so this also works:
+#   bash experiments/reproduce_numbers.sh --check   # verify, writing nothing
 source "$(dirname "$0")/common.sh"
 
-# Validate the saved crossed campaigns before writing other paper files.
-say "validate saved crossed-control campaigns"
-$PY scripts/summarize_crossed_auxiliary.py --stage full --emit-tex
-
-say "family comparison, randomized responses, uncertainty rescaling"
-$PY scripts/summaries.py --json results/summaries.json --tex-dir report/generated
-$PY scripts/family_inference_audit.py --tex-dir report/generated
-$PY scripts/family_table.py --tex report/generated/table_families.tex
-
-say "C1 and C2, Fig. 3, fitted coupling"
-$PY scripts/make_crossed_figure.py --stage full
-$PY scripts/coupling_by_family.py --tex report/generated/macros_coupling.tex
-
-say "C4 selection control"
-$PY scripts/avoidance_calibration.py --run --iterate 1 --tex-dir report/generated
-
-say "C5 history design and basis transfer"
-$PY scripts/decompose_design.py
-
-say "real panels on the history design axis (supplement)"
-$PY scripts/panel_alpha_table.py
+say "regenerate report/generated from results/"
+$PY scripts/regenerate_report.py "$@"

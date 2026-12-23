@@ -1,0 +1,180 @@
+{
+ "version": "auxcount-v1",
+ "family": "cyp",
+ "target": "CYP3A4",
+ "target_index": 0,
+ "repeat": 18,
+ "seed": 18162,
+ "budgets": [
+  74,
+  111
+ ],
+ "n_pool": 335,
+ "design": "per_target",
+ "history_per_target_at_k3": 50,
+ "stl": {
+  "recall": {
+   "74": 0.4,
+   "111": 0.5
+  }
+ },
+ "stl_invariance_max_drift": 0.0,
+ "subsets": {
+  "1": {
+   "auxiliary_columns": [
+    1
+   ],
+   "auxiliary_targets": [
+    "CYP2D6"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.5565466139808815
+   ],
+   "mt": {
+    "recall": {
+     "74": 0.4,
+     "111": 0.6
+    }
+   }
+  },
+  "2": {
+   "auxiliary_columns": [
+    2
+   ],
+   "auxiliary_targets": [
+    "CYP2C9"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.6466379535458342
+   ],
+   "mt": {
+    "recall": {
+     "74": 0.5,
+     "111": 0.7
+    }
+   }
+  },
+  "3": {
+   "auxiliary_columns": [
+    3
+   ],
+   "auxiliary_targets": [
+    "CYP2C19"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.6791184484294462
+   ],
+   "mt": {
+    "recall": {
+     "74": 0.6,
+     "111": 0.7
+    }
+   }
+  },
+  "12": {
+   "auxiliary_columns": [
+    1,
+    2
+   ],
+   "auxiliary_targets": [
+    "CYP2D6",
+    "CYP2C9"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.5565466139808815,
+    0.6466379535458342
+   ],
+   "mt": {
+    "recall": {
+     "74": 0.3,
+     "111": 0.3
+    }
+   }
+  },
+  "13": {
+   "auxiliary_columns": [
+    1,
+    3
+   ],
+   "auxiliary_targets": [
+    "CYP2D6",
+    "CYP2C19"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.5565466139808815,
+    0.6791184484294462
+   ],
+   "mt": {
+    "recall": {
+     "74": 0.2,
+     "111": 0.2
+    }
+   }
+  },
+  "23": {
+   "auxiliary_columns": [
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "CYP2C9",
+    "CYP2C19"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.6466379535458342,
+    0.6791184484294462
+   ],
+   "mt": {
+    "recall": {
+     "74": 0.1,
+     "111": 0.2
+    }
+   }
+  },
+  "123": {
+   "auxiliary_columns": [
+    1,
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "CYP2D6",
+    "CYP2C9",
+    "CYP2C19"
+   ],
+   "n_auxiliary": 3,
+   "history_per_target": 50,
+   "history_rows": 150,
+   "coupling": [
+    0.5565466139808815,
+    0.6466379535458342,
+    0.6791184484294462
+   ],
+   "mt": {
+    "recall": {
+     "74": 0.4,
+     "111": 0.5
+    }
+   }
+  }
+ },
+ "seconds": 3.6876926999539137
+}

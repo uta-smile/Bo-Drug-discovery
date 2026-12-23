@@ -2,8 +2,8 @@
 
 When a screening campaign borrows assay data from related protein targets,
 hit recovery usually improves. This paper asks what that improvement
-actually shows. We run five controls on six BindingDB protein families
-(JAK, CYP, DPP, HDAC, MMP, PI3K).
+actually shows. We run five controls on seven BindingDB protein families
+(JAK, CYP, DPP, HDAC, MMP, PI3K, cathepsin).
 
 | Control | Question |
 |---|---|
@@ -34,23 +34,75 @@ versions that produced the saved results.
 
 ## Reproduce the paper
 
-Start here. These two commands rebuild every number, table, figure, and PDF
-from the saved results in `results/`. No campaign is rerun, and it takes a
-few minutes.
+Start here. These two commands rebuild every number, table, and figure from
+the saved results in `results/`, then build both PDFs. No campaign is rerun.
+Together they take about three minutes.
 
 ```bash
-bash experiments/reproduce_numbers.sh
-bash experiments/build_paper.sh
+uv run --locked python scripts/regenerate_report.py
+bash report/build.sh
 ```
+
+The first command runs every stage in the order they need. Several
+of them write nothing unless given the right flag, and three read files that
+other generators write, so running them by hand in the wrong order gives
+stale output with no error. The script handles that for you.
 
 `git status report/generated` should then report no changes.
 
+### Check without changing anything
+
+To confirm the committed files match what the code produces, without writing
+to your working tree:
+
+```bash
+uv run --locked python scripts/regenerate_report.py --check
+```
+
+This copies the repository to a temporary folder, deletes the generated LaTeX
+there, rebuilds it from `results/`, and compares. Because it starts with
+nothing, a clean result also shows that a fresh clone can produce every
+generated file from the saved results alone. It exits 0 when everything
+matches, and names the files that differ when it does not. Your
+`report/generated/` and `results/` are not written to either way.
+
+### What a regeneration changes
+
+Besides `report/generated/`, nine derived JSON files under `results/` are
+rewritten. `git status` will list them. That is expected.
+
+```
+results/summaries.json
+results/family_inference_audit.json
+results/avoidance_calibration.json
+results/crossed_auxiliary_v1/full/summary.json
+results/acquisition_scan.json
+results/transfer_slope.json
+results/generality_acquisition.json
+results/synthetic_separation.json
+results/covariance_structure.json
+```
+
+### What it does not rebuild
+
+It does not rerun the campaigns, and you do not need them to check the paper.
+Every number, table, and figure is computed from the saved campaign artefacts
+in `results/`, which are committed. Rerunning the campaigns is a separate
+step, described in the next section, and takes a day or more on a laptop.
+
+Two figures are drawn by hand and have no script. `assay_loop.pdf` and
+`design.pdf` in `report/generated/` are committed as PDFs.
+
 ## Rerun the experiments
+
+To check the paper you want the previous section, not this one. It rebuilds
+every number, table, and figure from the saved results in about three
+minutes. Rerun a campaign only to reproduce a measurement from scratch.
 
 The scripts live in [`experiments/`](experiments/) and run from any folder.
 Each one reruns a single experiment and overwrites its results in `results/`
-with identical files. Run `reproduce_numbers.sh` and `build_paper.sh`
-afterwards.
+with identical files. Run `scripts/regenerate_report.py` and
+`report/build.sh` afterwards.
 
 | Script | What it runs | Time |
 |---|---|---|
@@ -60,11 +112,46 @@ afterwards.
 | `04_uncertainty_rescaling_c3.sh` | Uncertainty rescaling of single task BO on JAK and CYP (C3) | under an hour |
 | `05_history_reversal_c4.sh` | CYP history reversal and the selection control (C4) | about half an hour |
 | `06_history_design_c5.sh` | Uniform, preferential, and reversed histories with basis transfer (C5, Table 1) | hours |
+| `07_generality.sh` | A freely fitted task covariance, and the log EI and threshold acquisitions, over all seven families (not in the paper yet) | not measured; JAK at budget 300 takes over an hour by itself |
+| `08_seventh_family.sh` | Cathepsin under the `01` and `03` conditions at history 20 (Results, C1, Supplement S2.2) | not measured |
+| `09_coverage_arm.sh` | The coverage arm, which demotes historically assayed compounds without reading their values, over 14 cells (Supplement S2.8) | not measured; single task arms only |
+| `10_neighbour_null.sh` | Auxiliary responses permuted among chemically similar compounds, over five Tanimoto radii (not in the paper yet) | not measured |
+| `11_neighbour_quality_control.sh` | The matched correlation control for the neighbour null, degrading the auxiliary column with noise instead (not in the paper yet) | not measured |
+| `12_rate_matched_control.sh` | The matched permutation rate control for the neighbour null, with replacements drawn at random (not in the paper yet) | not measured |
+| `13_kernel_generality.sh` | MACCS, RDKit path, and ECFP6 in place of ECFP4, on the cells `07` uses (not in the paper yet) | not measured |
+| `14_avoid_weight.sh` | Avoidance strength swept over DPP and JAK at four weights (Supplement S2.8) | under a minute |
+| `15_auxiliary_count.sh` | One, two, and three auxiliary targets, every subset of each size, on all seven families (not in the paper yet) | about 6 CPU hours, of which JAK is 5 |
 | `run_all.sh` | Runs 01 through 06, then rebuilds the numbers and both PDFs | a day or more |
 
 Every campaign cell runs 128 campaigns: 4 primary targets with 32 repeats
 each. A CYP cell takes about 4 minutes on a laptop. JAK and PI3K take
 longer.
+
+`run_all.sh` covers `01` through `06` only. The revision scripts cost many
+CPU hours each and are run one at a time, so they are not in it.
+
+Six of the revision scripts have no paper reference yet, namely `07`,
+`10_neighbour_null.sh` with its two controls, `13` and `15`. Their results
+are on disk, and `07` and `15` do write generated macros, but nothing in
+`report/paper.tex` or `report/supplement.tex` reads them, so this table does
+not claim a link. `13_kernel_generality.sh` has not been run at all, so
+`results/kernel/` does not exist yet.
+
+`scripts/decompose_gain.py` stops with an error when the coverage cells are
+missing, so run `09_coverage_arm.sh` before regenerating the gain
+decomposition.
+
+Each revision script takes its own cell list from the environment, so you can
+run one family or one radius without touching the rest: `GEN_CELLS` and
+`STAGE` for `07`, `FAMILY` and `BUDGETS` for `08`, `CELLS` for `09`,
+`AW_CELLS` and `AW_WEIGHTS` for `14_avoid_weight.sh`, `NB_CELLS` and `RADII`
+for the neighbour scripts, `KERN_CELLS` and `KERN_REPS` for `13`. `REPEATS`
+and `OUT` work everywhere.
+
+Every revision script except `08_seventh_family.sh` and
+`15_auxiliary_count.sh` skips a cell whose output already exists, so an
+interrupted sweep resumes where it stopped. Those two recompute everything,
+and interrupting `15` costs the whole sweep.
 
 ### Try a small run first
 
@@ -83,7 +170,7 @@ repository root.
 
 ```sh
 uv sync --locked --extra dev --extra plot
-UV_LOCKED=1 UV_EXTRA=plot bash experiments/reproduce_numbers.sh
+uv run --locked --extra plot python scripts/regenerate_report.py
 uv run --locked --extra plot python -u scripts/revision_suite.py
 bash report/build.sh
 uv run --locked --extra dev --extra plot python -m pytest
@@ -96,7 +183,7 @@ Because S8 is typeset by hand, check those printed contrasts after any
 change.
 
 The replay uses one new batch per state. Its three extra families are
-separate from the six family campaign inference.
+separate from the seven family campaign inference.
 
 ### Redrawing Figure 2
 
@@ -133,7 +220,7 @@ archived blocks. This revision reports no estimates drawn from pairs alone.
 | History design and basis transfer (C5, Table 1) | `06` | `family_sweep/` | `decompose_design.py` |
 | Family table and activity correlations (Supplement S1.3) | | `data/bindingdb/` | `family_table.py` |
 
-The six BindingDB family blocks are in `data/bindingdb/`. Figures 1 and 2
+The seven BindingDB family blocks are in `data/bindingdb/`. Figures 1 and 2
 are drawn by hand and saved in `report/generated/`. Figure 3 is generated
 from the results.
 

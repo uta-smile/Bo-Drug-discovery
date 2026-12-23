@@ -16,8 +16,43 @@ from scipy.stats import t
 
 ROOT = Path(__file__).resolve().parents[1]
 SWEEP = ROOT / "results" / "family_sweep"
-FAMILIES = ("mmp", "dpp", "cyp", "hdac", "pi3k", "jak")
+# Report order, never the list of families. Which families the sweep holds is a
+# property of results/family_sweep, which ``sweep_families`` reads; naming them
+# here instead would quietly hold the analysis at six when a seventh family's
+# cells are already on disk, and every printed n would still look right.
+FAMILY_ORDER = ("mmp", "dpp", "cyp", "hdac", "pi3k", "jak")
+# Every cell c5 pairs: both history designs under both response qualities.
+REQUIRED = frozenset((d, q) for d in ("uniform", "pref1") for q in ("q0", "q1"))
 ARMS = ("stl_avoid", "pooled", "mt", "basis")
+
+
+def sweep_families(root: Path = SWEEP) -> tuple[str, ...]:
+    """Families under ``root`` holding every cell c5 pairs.
+
+    ``FAMILY_ORDER`` fixes the order of the ones it names, so adding a family
+    appends to the family-level vectors rather than reordering them; the rest
+    follow, sorted. A family with only some of its four cells raises, because
+    dropping it silently would report a mean over fewer families than the n
+    printed beside it.
+    """
+    seen: dict[str, set[tuple[str, str]]] = {}
+    for path in sorted(root.glob("fam_*_*_q*.json")):
+        parts = path.stem.split("_")
+        if len(parts) != 4:
+            continue
+        _, fam, design, q = parts
+        seen.setdefault(fam, set()).add((design, q))
+    complete = {f for f, got in seen.items() if REQUIRED <= got}
+    partial = sorted(set(seen) - complete)
+    if partial:
+        raise ValueError(
+            f"{root} holds an incomplete cell set for {', '.join(partial)}; "
+            "c5 pairs pref1 against uniform under both q0 and q1, so a family "
+            "missing any of the four cannot enter it")
+    if not complete:
+        raise ValueError(f"{root} holds no complete family cell set")
+    ordered = [f for f in FAMILY_ORDER if f in complete]
+    return tuple(ordered + sorted(complete.difference(ordered)))
 
 
 def holm(pvalues: dict[str, float]) -> dict[str, float]:
@@ -65,9 +100,14 @@ def gain(cell: dict, arm: str, metric: str) -> float:
 
 
 def c5(metric: str = "recall", *, root: Path = SWEEP,
-       families=FAMILIES) -> dict:
+       families=None) -> dict:
     if metric not in ("recall", "auc"):
         raise ValueError("saved sweep supports recall and auc only")
+    # Resolved here rather than in the signature: a default evaluated at import
+    # would freeze the family list at whatever was on disk when the module was
+    # first imported, and would read the filesystem merely to import it.
+    if families is None:
+        families = sweep_families(root)
     effects = {q: {arm: [] for arm in ARMS} for q in ("q0", "q1")}
     for fam in families:
         for q in effects:

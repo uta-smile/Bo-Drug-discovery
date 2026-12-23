@@ -1,0 +1,651 @@
+{
+ "what": "change in the reported gain when the acquisition rule changes, split into its two terms",
+ "baseline": "ei",
+ "contrast": "threshold",
+ "control": {
+  "n_cells": 13,
+  "cells_identical": 13,
+  "arms_compared": 26,
+  "arms_identical": 26,
+  "outcomes": 3328,
+  "max_abs_difference": 0.0
+ },
+ "metric": "top-k recall, in points",
+ "design": "uniform history; the 07_generality.sh sweep",
+ "plan": {
+  "cathepsin": [
+   37,
+   55
+  ],
+  "cyp": [
+   74,
+   111
+  ],
+  "dpp": [
+   66,
+   99
+  ],
+  "hdac": [
+   83,
+   125
+  ],
+  "jak": [
+   200,
+   300
+  ],
+  "mmp": [
+   55,
+   82
+  ],
+  "pi3k": [
+   130,
+   195
+  ]
+ },
+ "plan_source": "07_generality.sh",
+ "expected_cells": 14,
+ "cells_present": {
+  "ei": 13,
+  "threshold": 14
+ },
+ "match_comparisons": 416,
+ "rejected_pairs": [],
+ "result": {
+  "n_cells": 13,
+  "exact_arithmetic": true,
+  "cells": [
+   "cathepsin_b37",
+   "cathepsin_b55",
+   "cyp_b74",
+   "cyp_b111",
+   "dpp_b66",
+   "dpp_b99",
+   "hdac_b83",
+   "hdac_b125",
+   "jak_b200",
+   "mmp_b55",
+   "mmp_b82",
+   "pi3k_b130",
+   "pi3k_b195"
+  ],
+  "per_cell": {
+   "cathepsin_b37": {
+    "gain": -2.34375,
+    "stl": 8.59375,
+    "mt": 6.25,
+    "base_gain": 5.15625,
+    "base_stl": 46.71875,
+    "base_mt": 51.875,
+    "other_gain": 2.8125,
+    "other_stl": 55.3125,
+    "other_mt": 58.125
+   },
+   "cathepsin_b55": {
+    "gain": -1.328125,
+    "stl": 7.578125,
+    "mt": 6.25,
+    "base_gain": 5.3125,
+    "base_stl": 67.265625,
+    "base_mt": 72.578125,
+    "other_gain": 3.984375,
+    "other_stl": 74.84375,
+    "other_mt": 78.828125
+   },
+   "cyp_b74": {
+    "gain": 5.390625,
+    "stl": -3.984375,
+    "mt": 1.40625,
+    "base_gain": 19.765625,
+    "base_stl": 41.71875,
+    "base_mt": 61.484375,
+    "other_gain": 25.15625,
+    "other_stl": 37.734375,
+    "other_mt": 62.890625
+   },
+   "cyp_b111": {
+    "gain": 7.1875,
+    "stl": -2.34375,
+    "mt": 4.84375,
+    "base_gain": 11.25,
+    "base_stl": 61.484375,
+    "base_mt": 72.734375,
+    "other_gain": 18.4375,
+    "other_stl": 59.140625,
+    "other_mt": 77.578125
+   },
+   "dpp_b66": {
+    "gain": 2.421875,
+    "stl": -3.046875,
+    "mt": -0.625,
+    "base_gain": 4.6875,
+    "base_stl": 69.6875,
+    "base_mt": 74.375,
+    "other_gain": 7.109375,
+    "other_stl": 66.640625,
+    "other_mt": 73.75
+   },
+   "dpp_b99": {
+    "gain": 1.25,
+    "stl": -1.953125,
+    "mt": -0.703125,
+    "base_gain": 3.046875,
+    "base_stl": 85.078125,
+    "base_mt": 88.125,
+    "other_gain": 4.296875,
+    "other_stl": 83.125,
+    "other_mt": 87.421875
+   },
+   "hdac_b83": {
+    "gain": 4.0625,
+    "stl": -2.734375,
+    "mt": 1.328125,
+    "base_gain": 23.515625,
+    "base_stl": 48.046875,
+    "base_mt": 71.5625,
+    "other_gain": 27.578125,
+    "other_stl": 45.3125,
+    "other_mt": 72.890625
+   },
+   "hdac_b125": {
+    "gain": 1.5625,
+    "stl": -3.046875,
+    "mt": -1.484375,
+    "base_gain": 22.890625,
+    "base_stl": 60.546875,
+    "base_mt": 83.4375,
+    "other_gain": 24.453125,
+    "other_stl": 57.5,
+    "other_mt": 81.953125
+   },
+   "jak_b200": {
+    "gain": 9.21875,
+    "stl": -11.171875,
+    "mt": -1.953125,
+    "base_gain": 4.453125,
+    "base_stl": 68.90625,
+    "base_mt": 73.359375,
+    "other_gain": 13.671875,
+    "other_stl": 57.734375,
+    "other_mt": 71.40625
+   },
+   "mmp_b55": {
+    "gain": 5.9375,
+    "stl": 0.3125,
+    "mt": 6.25,
+    "base_gain": 17.03125,
+    "base_stl": 47.421875,
+    "base_mt": 64.453125,
+    "other_gain": 22.96875,
+    "other_stl": 47.734375,
+    "other_mt": 70.703125
+   },
+   "mmp_b82": {
+    "gain": 4.0625,
+    "stl": 1.25,
+    "mt": 5.3125,
+    "base_gain": 15.15625,
+    "base_stl": 67.65625,
+    "base_mt": 82.8125,
+    "other_gain": 19.21875,
+    "other_stl": 68.90625,
+    "other_mt": 88.125
+   },
+   "pi3k_b130": {
+    "gain": 4.21875,
+    "stl": -11.640625,
+    "mt": -7.421875,
+    "base_gain": 4.296875,
+    "base_stl": 73.046875,
+    "base_mt": 77.34375,
+    "other_gain": 8.515625,
+    "other_stl": 61.40625,
+    "other_mt": 69.921875
+   },
+   "pi3k_b195": {
+    "gain": 3.90625,
+    "stl": -6.71875,
+    "mt": -2.8125,
+    "base_gain": 3.515625,
+    "base_stl": 88.046875,
+    "base_mt": 91.5625,
+    "other_gain": 7.421875,
+    "other_stl": 81.328125,
+    "other_mt": 88.75
+   }
+  },
+  "complete": {
+   "families": [
+    "cathepsin",
+    "cyp",
+    "dpp",
+    "hdac",
+    "mmp",
+    "pi3k"
+   ],
+   "n_families": 6,
+   "partial_family": null,
+   "partial_family_budgets": 0,
+   "gain": {
+    "family_values": {
+     "cathepsin": -1.8359375,
+     "cyp": 6.2890625,
+     "dpp": 1.8359375,
+     "hdac": 2.8125,
+     "mmp": 5.0,
+     "pi3k": 4.0625
+    },
+    "n": 6,
+    "mean": 3.02734375,
+    "sem": 1.16502992168634,
+    "ci95": [
+     0.03253899534029614,
+     6.022148504659704
+    ],
+    "positive": 5,
+    "negative": 1,
+    "p": 0.07393743585215212,
+    "p_method": "normal approximation with continuity correction (0 zeros, 1 ties)",
+    "p_exact": false,
+    "ties": 1,
+    "zeros": 0,
+    "p_floor": 0.03125,
+    "values": [
+     -1.8359375,
+     6.2890625,
+     1.8359375,
+     2.8125,
+     5.0,
+     4.0625
+    ]
+   },
+   "stl": {
+    "family_values": {
+     "cathepsin": 8.0859375,
+     "cyp": -3.1640625,
+     "dpp": -2.5,
+     "hdac": -2.890625,
+     "mmp": 0.78125,
+     "pi3k": -9.1796875
+    },
+    "n": 6,
+    "mean": -1.4778645833333333,
+    "sem": 2.322153464987243,
+    "ci95": [
+     -7.447150099989469,
+     4.491420933322803
+    ],
+    "positive": 2,
+    "negative": 4,
+    "p": 0.4375,
+    "p_method": "exact",
+    "p_exact": true,
+    "ties": 0,
+    "zeros": 0,
+    "p_floor": 0.03125,
+    "values": [
+     8.0859375,
+     -3.1640625,
+     -2.5,
+     -2.890625,
+     0.78125,
+     -9.1796875
+    ]
+   },
+   "mt": {
+    "family_values": {
+     "cathepsin": 6.25,
+     "cyp": 3.125,
+     "dpp": -0.6640625,
+     "hdac": -0.078125,
+     "mmp": 5.78125,
+     "pi3k": -5.1171875
+    },
+    "n": 6,
+    "mean": 1.5494791666666667,
+    "sem": 1.774620643636111,
+    "ci95": [
+     -3.012328425009545,
+     6.111286758342879
+    ],
+    "positive": 3,
+    "negative": 3,
+    "p": 0.5625,
+    "p_method": "exact",
+    "p_exact": true,
+    "ties": 0,
+    "zeros": 0,
+    "p_floor": 0.03125,
+    "values": [
+     6.25,
+     3.125,
+     -0.6640625,
+     -0.078125,
+     5.78125,
+     -5.1171875
+    ]
+   },
+   "additivity_residual": 0.0,
+   "holm": {
+    "gain": 0.22181230755645637,
+    "stl": 0.875,
+    "mt": 0.875
+   },
+   "baseline_share_not_quotable": 0.4881720430107527,
+   "baseline_share_note": "ratio of two components neither of which is distinguishable from zero; moves from 0.49 to 0.73 on the family set alone. Not emitted as a macro and not for prose: quote stl and mt with their intervals instead."
+  },
+  "all": {
+   "families": [
+    "cathepsin",
+    "cyp",
+    "dpp",
+    "hdac",
+    "jak",
+    "mmp",
+    "pi3k"
+   ],
+   "n_families": 7,
+   "partial_family": "jak",
+   "partial_family_budgets": 2,
+   "gain": {
+    "family_values": {
+     "cathepsin": -1.8359375,
+     "cyp": 6.2890625,
+     "dpp": 1.8359375,
+     "hdac": 2.8125,
+     "jak": 9.21875,
+     "mmp": 5.0,
+     "pi3k": 4.0625
+    },
+    "n": 7,
+    "mean": 3.911830357142857,
+    "sem": 1.3235606467635472,
+    "ci95": [
+     0.6731941248680209,
+     7.150466589417693
+    ],
+    "positive": 6,
+    "negative": 1,
+    "p": 0.04215345023570544,
+    "p_method": "normal approximation with continuity correction (0 zeros, 1 ties)",
+    "p_exact": false,
+    "ties": 1,
+    "zeros": 0,
+    "p_floor": 0.015625,
+    "values": [
+     -1.8359375,
+     6.2890625,
+     1.8359375,
+     2.8125,
+     9.21875,
+     5.0,
+     4.0625
+    ]
+   },
+   "stl": {
+    "family_values": {
+     "cathepsin": 8.0859375,
+     "cyp": -3.1640625,
+     "dpp": -2.5,
+     "hdac": -2.890625,
+     "jak": -11.171875,
+     "mmp": 0.78125,
+     "pi3k": -9.1796875
+    },
+    "n": 7,
+    "mean": -2.8627232142857144,
+    "sem": 2.401987794926301,
+    "ci95": [
+     -8.740175615996474,
+     3.0147291874250453
+    ],
+    "positive": 2,
+    "negative": 5,
+    "p": 0.21875,
+    "p_method": "exact",
+    "p_exact": true,
+    "ties": 0,
+    "zeros": 0,
+    "p_floor": 0.015625,
+    "values": [
+     8.0859375,
+     -3.1640625,
+     -2.5,
+     -2.890625,
+     -11.171875,
+     0.78125,
+     -9.1796875
+    ]
+   },
+   "mt": {
+    "family_values": {
+     "cathepsin": 6.25,
+     "cyp": 3.125,
+     "dpp": -0.6640625,
+     "hdac": -0.078125,
+     "jak": -1.953125,
+     "mmp": 5.78125,
+     "pi3k": -5.1171875
+    },
+    "n": 7,
+    "mean": 1.0491071428571428,
+    "sem": 1.581093531143913,
+    "ci95": [
+     -2.81968935626756,
+     4.917903641981845
+    ],
+    "positive": 3,
+    "negative": 4,
+    "p": 0.6875,
+    "p_method": "exact",
+    "p_exact": true,
+    "ties": 0,
+    "zeros": 0,
+    "p_floor": 0.015625,
+    "values": [
+     6.25,
+     3.125,
+     -0.6640625,
+     -0.078125,
+     -1.953125,
+     5.78125,
+     -5.1171875
+    ]
+   },
+   "additivity_residual": 0.0,
+   "holm": {
+    "gain": 0.12646035070711634,
+    "stl": 0.4375,
+    "mt": 0.6875
+   },
+   "baseline_share_not_quotable": 0.7318116975748931,
+   "baseline_share_note": "ratio of two components neither of which is distinguishable from zero; moves from 0.49 to 0.73 on the family set alone. Not emitted as a macro and not for prose: quote stl and mt with their intervals instead."
+  },
+  "cell_gain": {
+   "n": 13,
+   "mean": 3.503605769230769,
+   "sem": 0.893605760824356,
+   "ci95": [
+    1.5566060728821174,
+    5.450605465579421
+   ],
+   "positive": 11,
+   "negative": 2,
+   "p": 0.006403460353121589,
+   "p_method": "normal approximation with continuity correction (0 zeros, 1 ties)",
+   "p_exact": false,
+   "ties": 1,
+   "zeros": 0,
+   "p_floor": 0.000244140625,
+   "values": [
+    -2.34375,
+    -1.328125,
+    5.390625,
+    7.1875,
+    2.421875,
+    1.25,
+    4.0625,
+    1.5625,
+    9.21875,
+    5.9375,
+    4.0625,
+    4.21875,
+    3.90625
+   ]
+  },
+  "cell_stl": {
+   "n": 13,
+   "mean": -2.2235576923076925,
+   "sem": 1.6512413917829751,
+   "ci95": [
+    -5.821303621602009,
+    1.3741882369866243
+   ],
+   "positive": 4,
+   "negative": 9,
+   "p": 0.1420914670232697,
+   "p_method": "normal approximation with continuity correction (0 zeros, 1 ties)",
+   "p_exact": false,
+   "ties": 1,
+   "zeros": 0,
+   "p_floor": 0.000244140625,
+   "values": [
+    8.59375,
+    7.578125,
+    -3.984375,
+    -2.34375,
+    -3.046875,
+    -1.953125,
+    -2.734375,
+    -3.046875,
+    -11.171875,
+    0.3125,
+    1.25,
+    -11.640625,
+    -6.71875
+   ]
+  },
+  "cell_mt": {
+   "n": 13,
+   "mean": 1.2800480769230769,
+   "sem": 1.190803936309946,
+   "ci95": [
+    -1.3144908171272707,
+    3.874586970973424
+   ],
+   "positive": 7,
+   "negative": 6,
+   "p": 0.44148821101397284,
+   "p_method": "normal approximation with continuity correction (0 zeros, 2 ties)",
+   "p_exact": false,
+   "ties": 2,
+   "zeros": 0,
+   "p_floor": 0.000244140625,
+   "values": [
+    6.25,
+    6.25,
+    1.40625,
+    4.84375,
+    -0.625,
+    -0.703125,
+    1.328125,
+    -1.484375,
+    -1.953125,
+    6.25,
+    5.3125,
+    -7.421875,
+    -2.8125
+   ]
+  },
+  "discordant": {
+   "n": 6,
+   "cells": [
+    "dpp_b66",
+    "dpp_b99",
+    "hdac_b125",
+    "jak_b200",
+    "pi3k_b130",
+    "pi3k_b195"
+   ],
+   "labels": [
+    "DPP $b66$",
+    "DPP $b99$",
+    "HDAC $b125$",
+    "JAK $b200$",
+    "PI3K $b130$",
+    "PI3K $b195$"
+   ],
+   "families": [
+    "dpp",
+    "hdac",
+    "jak",
+    "pi3k"
+   ],
+   "n_families": 4,
+   "quantum_points": 0.078125,
+   "min_decline_points": 0.625,
+   "min_decline_steps": 8,
+   "detail": [
+    {
+     "cell": "dpp_b66",
+     "label": "DPP $b66$",
+     "gain_from": 4.6875,
+     "gain_to": 7.109375,
+     "mt_from": 74.375,
+     "mt_to": 73.75,
+     "stl_from": 69.6875,
+     "stl_to": 66.640625
+    },
+    {
+     "cell": "dpp_b99",
+     "label": "DPP $b99$",
+     "gain_from": 3.046875,
+     "gain_to": 4.296875,
+     "mt_from": 88.125,
+     "mt_to": 87.421875,
+     "stl_from": 85.078125,
+     "stl_to": 83.125
+    },
+    {
+     "cell": "hdac_b125",
+     "label": "HDAC $b125$",
+     "gain_from": 22.890625,
+     "gain_to": 24.453125,
+     "mt_from": 83.4375,
+     "mt_to": 81.953125,
+     "stl_from": 60.546875,
+     "stl_to": 57.5
+    },
+    {
+     "cell": "jak_b200",
+     "label": "JAK $b200$",
+     "gain_from": 4.453125,
+     "gain_to": 13.671875,
+     "mt_from": 73.359375,
+     "mt_to": 71.40625,
+     "stl_from": 68.90625,
+     "stl_to": 57.734375
+    },
+    {
+     "cell": "pi3k_b130",
+     "label": "PI3K $b130$",
+     "gain_from": 4.296875,
+     "gain_to": 8.515625,
+     "mt_from": 77.34375,
+     "mt_to": 69.921875,
+     "stl_from": 73.046875,
+     "stl_to": 61.40625
+    },
+    {
+     "cell": "pi3k_b195",
+     "label": "PI3K $b195$",
+     "gain_from": 3.515625,
+     "gain_to": 7.421875,
+     "mt_from": 91.5625,
+     "mt_to": 88.75,
+     "stl_from": 88.046875,
+     "stl_to": 81.328125
+    }
+   ]
+  }
+ }
+}

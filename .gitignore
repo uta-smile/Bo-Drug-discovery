@@ -42,6 +42,11 @@ data/cache/*.npz
 # TDC's raw ZINC dump, auto-downloaded on first use (~12 MB)
 data/cache/tdc/
 
+# BindingDB REST responses, one per UniProt id, refilled by
+# `scripts/pairwise_complete_audit.py --fetch` (~72 MB). These carry the
+# partially observed measurements the complete-case blocks drop.
+data/cache/bindingdb_rest/
+
 # Legacy LLM and PMO prompt caches are not part of the RECOMB paper.
 data/cache/llm/
 data/cache/llm_init/
@@ -204,6 +209,10 @@ report/explain_paper.md
 /results/FINDINGS.md
 /.graphifyignore
 
+# The RECOMB 2027 reviews themselves. Working material for the revision, and
+# not something a reviewer of the next submission should find in the clone.
+/reviews/
+
 # Superseded manuscript under an earlier title. A stale title in the clone is
 # the mismatch RECOMB Reviewer 4 flagged, so keep only paper.tex and
 # supplement.tex, which now share the submitted title.
@@ -211,3 +220,9 @@ report/explain_paper.md
 
 # Editor backups
 *.bak
+
+# Local drafts, run logs and snapshots
+/scripts/*_PROSE.tex
+/table_design_cells.tex
+/results/_*.log
+/results/crossed_auxiliary_v1_pre_q0_*/

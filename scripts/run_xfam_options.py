@@ -52,7 +52,18 @@ SOURCE = Path("data/cache/tdc/kiba_score.csv")
 # library, the low end of the operating window. KIBA runs keep censored values
 # (the filter leaves 25-99 of ~900 rows there, so applying it would measure a
 # correlation no campaign sees).
-BASE = ["--source", str(SOURCE), "--keep-censored", "--acquisition", "ei",
+# --potency is passed explicitly even though dense_block_campaign now resolves
+# it from --source. These blocks are reached by --blocks-from, so their labels
+# are k01..k18 and no PANEL_FAMILIES entry matches them; under the old guard,
+# which was keyed on the family name and gated on `not --blocks-from`, that
+# meant --potency silently kept its BindingDB default on a KIBA dump. The
+# stored results are unaffected -- build_block returned a cached CSV holding
+# raw KIBA scores before any transform ran -- but the provenance they carry
+# records "nanomolar", and a cache miss would have inverted the objective.
+# Saying it here as well as resolving it there is the cheap half of not
+# repeating that.
+BASE = ["--source", str(SOURCE), "--potency", "identity",
+        "--keep-censored", "--acquisition", "ei",
         "--budget", "95", "--batch", "10", "--n-init", "10", "--k", "10",
         "--history", "50", "--repeats", "32", "--seed", "0", "--audit"]
 

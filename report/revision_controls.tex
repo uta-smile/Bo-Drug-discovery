@@ -5,13 +5,15 @@ fixed batch. Both weight families equally. Only the original two campaign
 contrasts were planned primary tests.
 
 \subsection{Cutoff ties and alternative objectives}
-For each of the 768 archived target--repeat cases we scored both budgets.
+For each of the \cutoffCases{} archived target--repeat cases we scored
+both budgets.
 Different sort orders can assign different compounds to the last top-ten
 slots. Let $a$ compounds exceed the cutoff, $b$ equal it and $s$ of these
 $b$ be selected. Of the $10-a$ remaining slots, at least
 $\max(0,10-a-b+s)$ and at most $\min(s,10-a)$ belong to selected compounds.
 We validate the archived hit count against this range plus selected strict
-hits. The range had positive width in 1,723 of 7,680 checks. This verifies
+hits. The range had positive width in \cutoffTieAmbiguous{} of
+\cutoffTieChecks{} checks. This verifies
 feasibility per check. A binary feasibility test additionally requires
 one common top-ten set per target consistent with every recorded campaign
 and replay batch. Multiple sets can satisfy these constraints.
@@ -19,50 +21,82 @@ We therefore also recomputed all scores from the trajectories, giving
 each compound at rank cutoff $k$ credit $(k-a)/b$, with $a,b$ defined
 at that cutoff. This is the expected credit under uniform tie breaking.
 
-\begin{table}[ht]
-\centering
-\caption{Sensitivity of campaign contrasts to the objective. Recall
-differences are in percentage points. Best activity uses the highest
-observed primary pIC$_{50}$ at the same budget.}\label{tab:robust}
-\begin{tabular}{lrrrr}
-\toprule
-Contrast & Recall@5 & Recall@10 & Recall@20 & Best activity\\
-\midrule
-$MM-PP$ & 11.15 & 12.74 & 11.10 & 0.041\\
-$MM-MP-PM+PP$ & 13.22 & 12.32 & 12.20 & 0.062\\
-\bottomrule
-\end{tabular}
+\begin{table}[htbp]
+  \caption{Sensitivity of campaign contrasts to the objective. Recall
+  differences are in percentage points. Best activity uses the highest
+  observed primary pIC$_{50}$ at the same budget.}
+  \label{tab:robust}
+  \centering\small
+  \input{generated/table_robust}
 \end{table}
-All six families had positive contrasts at each recall cutoff
+At each recall cutoff both contrasts were positive in
+\cutoffRecallMinPositive{} of \cutoffFamilies{} families
 (Table~\ref{tab:robust}). Leaving out one family at a time gave
-10.19--14.63 points for C1 at ten. For best activity, five of six
-contrasts were positive for each test. The family-level 95\% $t$ interval
-for C1 was $[-0.003,0.085]$. Recovering more hits and improving the
-single best hit give different levels of evidence.
+\cutoffLooCOneRecallTen{} points for C1 at ten, and returns the test to
+the \cutoffFamilies{}-family floor whichever family goes, so the spread
+describes the stability of the effect rather than its resolution. Best
+activity is weaker and splits the two contrasts, positive in
+\cutoffCOneBestPositive{} families for C1 and \cutoffCTwoBestPositive{}
+for C2, with a family-level 95\% $t$ interval for C1 of
+\cutoffCOneBestCi{}. Recovering more hits and improving the single best
+hit give different levels of evidence.
 
 \subsection{Paired history-design contrasts}
 For model $m$ define $D_m$ as its gain over the primary-only model under
 preferential history minus its gain under uniform history. We computed
 $D_{\rm Basis}-D_m$ within each family before averaging, and enumerated
-all $2^6$ family sign flips for a two-sided test of symmetry about zero.
-With randomized responses the Basis minus MT contrast was 3.40 points
-(95\% family $t$ interval $[1.24,5.55]$). With measured responses it was
-5.95 points ($[0.42,11.49]$). Leaving out one family gave ranges
-2.73--3.84 and 4.16--7.03 respectively. The corresponding Basis minus
-Pooled estimates were 21.88 and 16.50 points. All four adjusted
-$p$ values were 0.09375. Holm adjustment covered MT, Pooled and the
-primary-only avoidance rule within each response condition and metric.
-The unadjusted intervals and discrete adjusted tests answer different
-questions. As a separate ablation, substituting a chemistry-only trend
-of equal rank for the auxiliary trend gave Basis minus chemistry contrasts
-of 0.43 and 3.96 points (unadjusted $p=0.188$ and $0.063$). This holds
-rank fixed but leaves the MT versus Basis covariance difference unresolved.
+all $2^{\histFamilies{}}$ family sign flips for a two-sided test of
+symmetry about zero. Holm adjustment covered the \histContrasts{}
+architecture contrasts within each response condition, and
+Table~\ref{tab:history-design} reports all of them.
+
+Adding \histExLateFamily{} made every one of these contrasts smaller while
+extending the agreement to all \histFamilies{} families, and the adjusted
+$p$ fell from \histExLateHolmFloor{} to \histHolmFloor{} because that is
+where the floor moved, not because any effect grew. An exact two-sided
+sign-flip test cannot return less than $2/2^{n}$, which Holm over
+\histContrasts{} contrasts triples, and every contrast here sits on that
+floor at both \histExLateFamilies{} and \histFamilies{} families. We
+therefore do not read the smaller adjusted values as significance these
+contrasts have acquired. As in the expanded campaign analysis,
+we interpret these comparisons as exploratory.
+
+\begin{table}[htbp]
+  \caption{Paired history-design contrasts over \histFamilies{} families,
+  in percentage points of \histMetric{}. $D_m$ is a model's gain over the
+  primary-only model under preferential history minus its gain under
+  uniform history. Intervals are family-level 95\% $t$ intervals and $p$
+  values are Holm adjusted across the \histContrasts{} architecture
+  contrasts within each response condition.}
+  \label{tab:history-design}
+  \centering\small
+  \input{generated/table_history_design}
+\end{table}
+
+As a separate ablation we substituted a chemistry-only trend of equal rank
+for the auxiliary trend. This comparison cannot answer the question it was
+set up to answer. The substituted arm reads no auxiliary assay, so its
+selections do not respond to how historical locations were chosen, and its
+recall is identical campaign by campaign under preferential and uniform
+histories in every family under both response qualities. Its history-design
+effect is exactly zero rather than small, so the Basis minus chemistry
+contrast reduces to the Basis history-design effect, and the estimate and
+interval it returns are the ones Table~\ref{tab:decomp-families} already
+reports for \basis{} alone.
+
+Equal rank is held fixed in how the comparator is built, but the quantity
+being differenced is a response to history design, which an arm blind to the
+auxiliary assay cannot have. The ablation therefore carries no information
+about what the auxiliary trend contributes beyond its rank, and we withdraw
+it as evidence on that question. Separating the trend's auxiliary content
+from its rank structure needs a comparator that reads an auxiliary assay and
+still holds rank fixed, which this one does not.
 
 \subsection{Fixed-state replays}
-We used all four primary rotations and eight seeds per family. Each state
-had 12 random primary observations and eight disjoint locations per
-auxiliary assay. We ranked all untested compounds and scored a single
-batch of ten. Uniform histories used independent Gumbel keys. Preferential
+We used all \replayRotations{} primary rotations and \replaySeeds{} seeds
+per family. Each state had \replayObserved{} random primary observations
+and \replayHistory{} disjoint locations per auxiliary assay. We ranked all
+untested compounds and scored a single batch of \replayBatch{}. Uniform histories used independent Gumbel keys. Preferential
 histories added the standardized activity of the corresponding auxiliary
 target to each key before selecting the largest remaining keys in assay
 order. This retrospective stress test uses auxiliary outcomes to assign
@@ -71,53 +105,49 @@ labels within each realized assay. Boundary ties in this replay follow
 source row order. The history sizes and states differ from the full
 campaigns, so these estimates do not measure cumulative recall.
 
-\begin{table}[ht]
-\centering
-\caption{Mean number of top-ten compounds in the next ten selections.
-Each column averages 192 states from the six original families. EI uses
-the fitted predictive standard deviation unless scaled as indicated.}
-\label{tab:next}
-\begin{tabular}{lrrrr}
-\toprule
-&\multicolumn{2}{c}{Uniform}&\multicolumn{2}{c}{Preferential}\\
-Rule & Measured & Permuted & Measured & Permuted\\
-\midrule
-Shared EI &0.964&0.771&0.958&0.776\\
-Shared EI, half SD &0.964&0.745&1.005&0.776\\
-Shared EI, double SD &0.958&0.760&0.828&0.703\\
-Pairwise EI &0.964&0.724&0.938&0.818\\
-\bottomrule
-\end{tabular}
+\begin{table}[htbp]
+  \caption{Mean number of top-ten compounds in the next ten selections.
+  Each column averages \replayStates{} states from the \replayFamilies{}
+  study blocks. EI uses the fitted predictive standard deviation unless
+  scaled as indicated.}
+  \label{tab:next}
+  \centering\small
+  \input{generated/table_next}
 \end{table}
 
-The shared grid was $\{0,0.5,0.9\}$. The pairwise fit also allowed
+The shared grid was \replayRhoGrid{}. The pairwise fit also allowed
 $-0.5$ and used one coordinate sweep from each of the shared and identity
 starts, rejecting indefinite task matrices. The measured advantage
 persisted in both fits (Table~\ref{tab:next}). Doubling uncertainty
 under preferential histories reduced the fraction of measured shared
-EI selections at historical locations from 12.2\% to 8.2\%. It also
+EI selections at historical locations from \replayHistShareNative{}\%
+to \replayHistShareDoubleSd{}\%. It also
 reduced recovery. This change in historical coverage need not benefit
 screening when historical compounds are enriched for hits.
 
 Holding primary observations, measured auxiliary labels, fitted noise
 ratio and signal variance fixed, we set $r$ to $0,0.5,0.9$. Uniform
-histories yielded 0.813, 1.005 and 1.026 hits per batch. Preferential
-histories yielded 0.854, 1.359 and 1.021. Coupling alone can change
+histories yielded \replayRhoUniformZero{}, \replayRhoUniformOne{} and
+\replayRhoUniformTwo{} hits per batch. Preferential histories yielded
+\replayRhoPrefZero{}, \replayRhoPrefOne{} and \replayRhoPrefTwo{}. Coupling alone can change
 decisions. The nonmonotone result under preferential sampling cautions
 against attributing the entire sequential interaction to larger $r$.
 
 For measured shared fits, upper confidence bound ($\mu+2\sigma$),
 probability of improvement, posterior mean, and probability of exceeding
-the observed primary 80th percentile yielded respectively 1.016, 0.984,
-0.891 and 0.927 hits under uniform sampling and 0.964, 1.052, 1.224 and
-1.198 under preferential sampling. The probability rules add 0.01 to
+the observed primary 80th percentile yielded respectively
+\replayRuleUcbUniform{}, \replayRulePiUniform{}, \replayRuleMeanUniform{}
+and \replayRuleThresholdUniform{} hits under uniform sampling and
+\replayRuleUcbPref{}, \replayRulePiPref{}, \replayRuleMeanPref{} and
+\replayRuleThresholdPref{} under preferential sampling. The probability rules add 0.01 to
 their reference level. The percentile rule targets a fixed threshold
 within each state, without access to the full library cutoff.
-In three additional blocks (cathepsins, FGFR and SSTR), shared EI with
-uniform history yielded 2.010 measured versus 1.792 permuted hits.
-ABC retained only 11 compounds and could not support the replay.
-The additional pools were smaller, so absolute hit counts cannot be
-compared directly across groups.
+In \replayExtraCount{} additional blocks (\replayExtraBlocks{}), shared EI
+with uniform history yielded \replayExtraMeasured{} measured versus
+\replayExtraPermuted{} permuted hits. \replayDroppedBlock{} retained only
+\replayDroppedPool{} compounds and could not support the replay, which
+needs \replayMinPool{}. The additional pools were smaller, so absolute hit
+counts cannot be compared directly across groups.
 
 \subsection{Synthetic separation of structure and relatedness}
 We drew 128 independent standard Gaussian feature vectors in 12 dimensions
@@ -132,3 +162,89 @@ and $c=0$, the corresponding counts were 3.042 and 2.792. A finite
 measured advantage can thus occur even at zero population correlation.
 These small simulations illustrate ambiguity in the permutation contrast.
 They do not estimate its magnitude in the assay data.
+
+\subsection{What the relatedness slope does and does not establish}
+
+The gain rises with relatedness (\slopeTotalSlope{} points per unit,
+\slopeTotalSlopeCi{}; Table~\ref{tab:transferslope}). Reading that slope as
+cross target transfer requires the permutation artefact to be flat in
+relatedness, and these panels cannot support the reading.
+
+The pairing contrast can remain positive at zero target correlation. In the synthetic design of
+Section~S8.4, which varies the primary to auxiliary loading with the
+predictable variance fraction $s$ held fixed, the contrast at zero correlation
+is \sEightFourAtZero{} hits at $s=\sEightFourStructLow{}$ and
+\sEightFourInterceptHigh{} at $s=\sEightFourStructHigh{}$.
+
+The slope is also not a transportable quantity. Table~\ref{tab:s84structure}
+fits the contrast against correlation separately at each structure level: the
+slope falls by a factor of \sEightFourSlopeRatio{} between them while the
+relatedness independent share rises from \sEightFourShare{} to
+\sEightFourShareHigh{}. What a slope of a given size means therefore depends
+on a property of the data that retrospective panels do not control.
+
+The value at zero relatedness is not estimable here. Only \slopeNearZeroN{} of
+\slopeTargets{} targets lie below correlation $0.10$, with nothing between
+\slopeGapLow{} and \slopeGapHigh{}; those two carry leverage
+\slopeLeverageTop{} and \slopeLeverageNext{} against a mean of
+\slopeLeverageMean{}, and the fitted value at zero changes sign between a
+linear and a quadratic fit (\slopeIntercept{} and \slopeQuadIntercept{}).
+
+Two readings that would dismiss the slope are not supported. The first is that
+it is a structure effect in disguise. Three proxies for structure, none of
+which reads an auxiliary response, are each related to relatedness across
+families, most strongly the replay measurement at fifty observations
+(\structNfiftyVsRho{}). Controlling for any of them leaves between
+\structRetainedMin{} and \structRetainedMax{} of the slope, and
+\structRetainedBoth{} with two of them in the model together. The second is
+that the decomposition recovers the transfer fraction. A pre-registered
+attempt to do so, regressing the $MM-PP$ contrast rather than the gain, failed
+its own falsification test, because that contrast carries the same slope as
+the gain (\slopeDiff{}, \slopeDiffCi{}); the permuted arm does not respond to
+relatedness, so the decomposition does not enter the estimate. The plan and
+the decision rule were fixed before any contrast was computed.
+
+None of this is a clean pass. The coefficient on the cross validated proxy is
+\structCoef{} (\structCoefCi{}), an interval wide enough to be consistent with
+a large structure effect, and the wild cluster $p$ on the relatedness slope
+moves between \structPmin{} and \structPmax{} depending on which proxy is
+used, which is the instability to expect at seven clusters. The two proxy
+families fail in opposite ways, one noisy and wide, one clean and narrow, and
+agree anyway, which is worth more than either alone. All three nonetheless
+measure one thing, how well a Tanimoto kernel predicts the primary target from
+its own data, so a difference between these panels of another kind, in library
+composition, scaffold diversity or assay provenance, would not appear in any
+of them. Seven families is the binding constraint rather than the choice of
+proxy, and no family level control can be strong at that number. The controls
+show that the obvious confound does not account for the slope, not that no
+confound does.
+
+\begin{table}[htbp]
+  \caption{The pairing contrast against correlation at each fixed structure
+  level of the synthetic design, in hits per batch.}
+  \label{tab:s84structure}
+  \centering\small
+  \input{generated/table_s84_structure}
+\end{table}
+
+\begin{table}[htbp]
+  \caption{The first regression models the measured versus shuffled
+  contrast. The fitted change is the slope times mean relatedness,
+  relative to the fitted value at zero. Family fixed effects compare
+  targets within the same family. Relatedness slope estimates over \slopeTargets{} primary targets,
+  with intervals from a cluster bootstrap over the \slopeFamilies{} families
+  and $p$ values from an enumerated wild cluster bootstrap.}
+  \label{tab:transferslope}
+  \centering\small
+  \input{generated/table_transferslope}
+\end{table}
+
+\paragraph{The permuted arm does not respond to relatedness.}
+Across \slopeTargets{} primary targets the advantage of $PP$ over \stl{} is
+\splitBMean{} points (\splitBMeanCi{}) and does not vary with the mean
+auxiliary activity correlation. The fitted slope is \splitBSlope{}
+(\splitBSlopeCi{}, $p=\splitBSlopeP{}$), which moves the component by
+\splitBMoves{} points across the whole observed range of relatedness.
+Permuting the historical responses removes the relatedness dependent signal,
+which is what the control intends. This is a check on the permutation and not
+a decomposition of the gain.

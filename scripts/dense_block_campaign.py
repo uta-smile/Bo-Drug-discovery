@@ -40,7 +40,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 
-from molbo.acquisition import ACQUISITIONS, BETA, EI_XI, acquisition_scores  # noqa: E402
+from molbo.acquisition import (  # noqa: E402
+    ACQUISITIONS, BETA, EI_XI, EXTRA_ACQUISITIONS, acquisition_scores, incumbent)
 
 ACQ_PORTFOLIO = ACQUISITIONS
 """The action space the `oracle` ceiling chooses from, per round.
@@ -56,6 +57,7 @@ from molbo.audit import Audit  # noqa: E402
 from molbo.metrics import auc_top_k, degrade_to_rho  # noqa: E402
 from molbo.surrogate import (  # noqa: E402
     BasisTransferGP, CoregionalisedGP, SelectionAwareGP, TanimotoGP)
+from molbo import representations  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from dense_block_h1 import (  # noqa: E402
@@ -84,6 +86,21 @@ def _z(v):
     sd = v.std()
     return (v - v.mean()) / (sd if sd > 1e-12 else 1.0)
 
+
+SIGNED_RHO_GRID = (-0.6, -0.3, 0.0, 0.3, 0.6, 0.8, 0.95, 0.999)
+"""Task-correlation candidates for the `mt_free` arm, negatives included.
+
+The default `TASK_RHO_GRID` in `molbo.surrogate` starts at 0.0, and that single
+fact is the whole of the nonnegativity restriction: the fit is a grid search, so
+a correlation it is never offered is a correlation it can never choose. This
+grid offers both signs, and `CoregionalisedGP` rejects any resulting matrix
+outside the positive-semidefinite cone rather than repairing it, so a candidate
+that is not a valid covariance cannot win.
+
+0.0 is present so the fit can still fall back to independence. The grid stops at
+0.999 rather than 1.0 because a unit correlation makes the matrix singular, and
+the pairwise coordinate ascent can walk into that corner and not leave it.
+"""
 
 FAMILIES = {
     "jak": {"P23458": "JAK1", "O60674": "JAK2", "P52333": "JAK3", "P29597": "TYK2"},
@@ -149,6 +166,56 @@ objective and optimises for the weakest binders, which no audit check catches
 because every invariant still holds. Writing the pair down once is cheaper than
 getting it right at each call site.
 """
+
+DEFAULT_POTENCY = "nanomolar"
+"""The direction of the BindingDB IC50 dump, and so of any source not in PANELS.
+
+It lives here rather than in ``add_argument(default=...)`` because the parsers
+now default ``--potency`` to ``None``. That is the whole point: with a string
+baked into the parser, "the caller typed nanomolar" and "the caller typed
+nothing" arrive as the same value, and a resolver cannot check the first while
+filling in the second.
+"""
+
+
+def panel_for_source(source):
+    """The ``PANELS`` entry cut from ``source``, or None if it is not a panel."""
+    source = Path(source)
+    for panel in PANELS.values():
+        if Path(panel["source"]) == source:
+            return panel
+    return None
+
+
+def resolve_potency(source, requested):
+    """The transform ``source`` needs. Raises ValueError on a conflict.
+
+    WHY THIS IS KEYED ON THE SOURCE. The direction of ``Y`` is a property of the
+    dump, not of the route taken to a block, so every route has to pass through
+    here. The previous guard keyed on the *family name* and was additionally
+    gated on ``not --blocks-from``, which left a legitimate way around it:
+    ``scripts/run_xfam_options.py`` reaches KIBA blocks through ``--blocks-from``,
+    so their labels are ``k01``..``k18``, no ``PANEL_FAMILIES`` entry matches, and
+    ``--potency`` silently kept its BindingDB default on a KIBA dump. Nothing was
+    computed wrongly, because ``build_block`` returns a cached CSV before
+    applying the transform and those caches hold raw KIBA values; the records
+    say ``nanomolar`` and the campaigns ran on raw scores. A cache miss would
+    not have been so lucky, and ``9 - log10`` on a KIBA score is a strictly
+    decreasing map, so it would have inverted the objective in full silence.
+
+    ``requested`` is None when the caller passed no ``--potency``.
+    """
+    panel = panel_for_source(source)
+    if panel is None:
+        return requested or DEFAULT_POTENCY
+    if requested is None:
+        return panel["potency"]
+    if requested != panel["potency"]:
+        raise ValueError(
+            f"{Path(source).stem} needs --potency {panel['potency']}; "
+            f"--potency {requested} would invert the objective")
+    return requested
+
 
 PANEL_FAMILIES = {
     "kiba_prkc": {"O94806": "PRKD3", "Q05513": "PRKCZ", "Q05655": "PRKCD",
@@ -506,20 +573,165 @@ def audit_campaign(trace, *, arm, budget, k, y, aux_idx, eligible, excl_top,
         audit.disjoint(top, hist, f"{arm} primary top-k", "the free history")
 
 
-def shuffle_auxiliary_responses(vals, aux_idx, others, rng, scope="library"):
+def neighbour_groups(K, radius):
+    """Partition the pool into chemical neighbourhoods at a Tanimoto radius.
+
+    Reuses :func:`molbo.clusters._sphere` -- the greedy sphere-exclusion pass
+    that `cluster_library(method="sphere")` already runs -- over the Gram
+    matrix the campaign has *already* built, so no fingerprint is recomputed.
+
+    Sphere exclusion makes every member within ``radius`` of its group's
+    *centre*, not of every other member; that is the standard cheminformatics
+    reading of "chemical neighbourhood" and is the weaker of the two possible
+    claims, so it is the honest one to make. Centres are taken densest-first,
+    which is what makes the partition deterministic given ``K`` and ``radius``.
+    """
+    from molbo.clusters import _sphere  # noqa: PLC0415  (private by name only)
+
+    return np.asarray(_sphere(np.asarray(K, dtype=np.float64), float(radius)),
+                      dtype=np.intp)
+
+
+def group_size_summary(labels):
+    """Readable statistics for a neighbourhood partition.
+
+    ``singleton_fraction`` is the fraction of *compounds* that are alone in
+    their group, not the fraction of groups that are singletons. Those two
+    differ by an order of magnitude on a diverse library, and only the first
+    one says how close this null is to the identity permutation -- a compound
+    in a singleton group cannot be permuted at all.
+    """
+    labels = np.asarray(labels, dtype=np.intp)
+    sizes = np.bincount(labels)
+    per_compound = sizes[labels]
+    return {"n_groups": int(len(sizes)),
+            "n_singleton_groups": int((sizes == 1).sum()),
+            "singleton_fraction": float((per_compound == 1).mean()),
+            "size_max": int(sizes.max()),
+            "size_mean": float(sizes.mean()),
+            "size_median": float(np.median(sizes)),
+            "size_histogram": {str(s): int(c) for s, c
+                               in zip(*np.unique(sizes, return_counts=True))}}
+
+
+def _within_group_order(labels, perm):
+    """A uniform permutation of the pool that never leaves a group.
+
+    ``perm`` is one whole-library permutation drawn from the caller's rng --
+    exactly the draw ``library`` scope makes, so the two scopes consume the
+    same number of values from the same stream and stay comparable. It is used
+    here only as a random *ranking*: within each group, members are reassigned
+    to the group's own positions in order of that rank. Reordering a set by a
+    uniformly random ranking is a uniformly random permutation of that set, so
+    this is a correct within-group shuffle and not an approximation.
+    """
+    n = len(labels)
+    rank = np.empty(n, dtype=np.intp)
+    rank[perm] = np.arange(n, dtype=np.intp)
+    order = np.arange(n, dtype=np.intp)
+    for members in _group_members(labels):
+        if len(members) > 1:
+            order[members] = members[np.argsort(rank[members], kind="stable")]
+    return order
+
+
+def _rate_matched_order(n, fraction, perm):
+    """A permutation that moves a set fraction of positions, chemistry-blind.
+
+    THE CONFOUND THIS EXISTS TO REMOVE. Under the neighbourhood scope the
+    fraction of auxiliary values that actually move is not a free parameter:
+    it falls as the radius tightens, because more compounds end up alone in
+    their group. So "the gain is retained at a tighter radius" and "less of
+    the column was permuted at a tighter radius" are the same sentence twice,
+    and the retained-fraction curve on its own cannot separate them. CYP at
+    radius 0.5 is the clearest case: 96% retained, but only 45% of its values
+    could move at all.
+
+    This control fixes the first quantity and discards the second. It moves the
+    same fraction of positions, choosing each value's replacement at random
+    across the whole library rather than from a chemical neighbourhood. Compare
+    the two at equal moved fraction and what is left is the effect of
+    similarity -- which is the question.
+
+    ``perm`` is one whole-library permutation from the caller's rng, the same
+    single draw ``library`` and ``neighbour`` scopes make, so all three stay on
+    the same stream. Its first ``m`` entries are the moved set, in random
+    order, and they are arranged into a single ``m``-cycle. A cycle rather than
+    a free permutation of that set because a free permutation leaves fixed
+    points -- one on average, more often several -- and the whole point here is
+    that the moved fraction is exactly what was asked for. ``m < 2`` cannot be
+    deranged, so it is treated as zero and the caller sees an achieved fraction
+    of zero rather than a silent near-miss.
+    """
+    if fraction is None:
+        raise ValueError("rate_matched scope needs a move fraction")
+    m = int(round(float(fraction) * n))
+    m = max(0, min(n, m))
+    order = np.arange(n, dtype=np.intp)
+    if m >= 2:
+        moved = np.asarray(perm[:m], dtype=np.intp)
+        order[moved] = np.roll(moved, -1)
+    return order
+
+
+def _group_members(labels):
+    """Index arrays of each group, cheaply, without a Python loop per compound."""
+    order = np.argsort(labels, kind="stable")
+    boundaries = np.flatnonzero(np.diff(labels[order])) + 1
+    return np.split(order, boundaries)
+
+
+def shuffle_auxiliary_responses(vals, aux_idx, others, rng, scope="library",
+                                groups=None, move_fraction=None):
     """Return permuted histories and explicit source-index provenance.
 
     Library scope reproduces the original full-column permutation. History
     scope permutes only the responses actually observed at each auxiliary task.
-    Neither mode changes the historical locations or the primary responses.
+    Neighbour scope is library scope confined to chemical neighbourhoods: a
+    compound's auxiliary value can only be replaced by that of a chemically
+    similar compound, so chemistry-level information survives and
+    compound-level identity does not. Rate-matched scope is the control for
+    neighbour scope: it moves the same *fraction* of values but picks their
+    replacements at random across the whole library, so a difference between
+    the two is the effect of chemical similarity and not of how much of the
+    column was permuted.
+
+    ``groups`` is the per-compound neighbourhood label from
+    :func:`neighbour_groups`, required for neighbour scope; ``move_fraction``
+    is required for rate-matched scope. Each is ignored by the other scopes.
+    No mode changes the historical locations or the primary responses.
     """
-    if scope not in ("library", "history"):
-        raise ValueError("permutation scope must be library or history")
+    if scope not in ("library", "history", "neighbour", "rate_matched"):
+        raise ValueError("permutation scope must be library, history, "
+                         "neighbour or rate_matched")
+    if scope == "neighbour" and groups is None:
+        raise ValueError("neighbour scope needs per-compound group labels")
+    if scope == "rate_matched" and move_fraction is None:
+        raise ValueError("rate_matched scope needs a move fraction")
     responses, records = [], []
     for idx, target in zip(aux_idx, others):
         idx = np.asarray(idx, dtype=np.intp)
         if scope == "library":
             order = rng.permutation(len(vals))
+            full = vals[order, target]
+            response = full[idx]
+            source_idx = order[idx]
+            correlation = float(spearmanr(full, vals[:, target]).statistic)
+        elif scope == "neighbour":
+            # Same single draw from the same stream as library scope; only its
+            # interpretation differs, so the two nulls stay draw-for-draw
+            # comparable and the stored seeds keep meaning what they meant.
+            order = _within_group_order(groups, rng.permutation(len(vals)))
+            full = vals[order, target]
+            response = full[idx]
+            source_idx = order[idx]
+            correlation = float(spearmanr(full, vals[:, target]).statistic)
+        elif scope == "rate_matched":
+            # Same single draw from the same stream again, so the control and
+            # the condition it controls for differ in one thing only: whether
+            # a value's replacement was chosen for chemical similarity.
+            order = _rate_matched_order(len(vals), move_fraction,
+                                        rng.permutation(len(vals)))
             full = vals[order, target]
             response = full[idx]
             source_idx = order[idx]
@@ -532,9 +744,32 @@ def shuffle_auxiliary_responses(vals, aux_idx, others, rng, scope="library"):
             assert np.array_equal(np.sort(original), np.sort(response))
             correlation = float(spearmanr(response, original).statistic)
         responses.append(response)
-        records.append({"scope": scope, "target_column": int(target),
-                        "locations": idx.tolist(), "source_indices": source_idx.tolist(),
-                        "achieved_correlation": correlation})
+        record = {"scope": scope, "target_column": int(target),
+                  "locations": idx.tolist(), "source_indices": source_idx.tolist(),
+                  "achieved_correlation": correlation}
+        if scope == "neighbour":
+            # The two numbers that decide whether this null means anything.
+            # A history value whose source is itself was not permuted, and a
+            # history location sitting in a singleton group never could be, so
+            # the condition is the identity there however the rng falls. Added
+            # only under this scope, so stored library/history artefacts keep
+            # their exact bytes.
+            g = np.asarray(groups, dtype=np.intp)
+            sizes = np.bincount(g)
+            record["moved_fraction"] = float((source_idx != idx).mean())
+            record["history_singleton_fraction"] = float((sizes[g[idx]] == 1).mean())
+            record["pool_moved_fraction"] = float(
+                (order != np.arange(len(vals), dtype=np.intp)).mean())
+        elif scope == "rate_matched":
+            # The target is matched over the pool; what the model is actually
+            # fed is the history sites, where the realised fraction is a
+            # binomial draw around the target. Both are stored, so the quality
+            # of the match is auditable per run rather than asserted.
+            record["moved_fraction"] = float((source_idx != idx).mean())
+            record["pool_moved_fraction"] = float(
+                (order != np.arange(len(vals), dtype=np.intp)).mean())
+            record["target_move_fraction"] = float(move_fraction)
+        records.append(record)
     return responses, records
 
 
@@ -691,9 +926,21 @@ def run_campaign(K, y, aux_idx, aux_val, *, arm, budget, batch, n_init, k,
             # while the shared hyperparameters are still fitted on the joint
             # data. Any gain it shows cannot be transfer; it is what refitting
             # on more rows does on its own.
-            grid = {"pooled": (1.0,), "mt_r0": (0.0,)}.get(arm)
-            model = (CoregionalisedGP(rho_grid=grid) if grid is not None
-                     else CoregionalisedGP())
+            if arm == "mt_free":
+                # `mt` restricts every pair of targets to one shared,
+                # nonnegative correlation. This arm lifts both halves of that
+                # restriction at once: `structure="free"` fits each pair
+                # separately, and the signed grid lets a pair come out
+                # negative. It is the same model and the same data as `mt`,
+                # differing only in which task covariances the fit may choose
+                # from, so a difference between the two arms is attributable to
+                # the restriction and to nothing else.
+                model = CoregionalisedGP(rho_grid=SIGNED_RHO_GRID,
+                                         structure="free", passes=1)
+            else:
+                grid = {"pooled": (1.0,), "mt_r0": (0.0,)}.get(arm)
+                model = (CoregionalisedGP(rho_grid=grid) if grid is not None
+                         else CoregionalisedGP())
             model.fit_gram(K, [obs] + aux_idx, [y[obs]] + aux_val)
             mu, sd = model.predict_gram(K, cand, return_std=True)
         if sd_scale != 1.0:
@@ -747,8 +994,12 @@ def run_campaign(K, y, aux_idx, aux_val, *, arm, budget, batch, n_init, k,
                 if v > best_val:
                     best_val, scores = v, s
         else:
+            # `incumbent` returns the running maximum for every rule but
+            # `threshold`, so this is byte-identical to the previous
+            # `float(y[obs].max())` for every acquisition already on record.
             scores = acquisition_scores(acquisition, mu, sd,
-                                        best=float(y[obs].max()), rng=rng)
+                                        best=incumbent(acquisition, y[obs]),
+                                        rng=rng)
         if arm == "stl_avoid":
             # History avoidance with no auxiliary *values* anywhere in the run.
             # `stl` above fitted on the primary observations alone, so the only
@@ -803,20 +1054,46 @@ def main(argv=None) -> int:
     p.add_argument("--source", type=Path, default=SOURCE,
                    help="dump to cut the block from; any ID1,X1,ID2,X2,Y file")
     p.add_argument("--potency", choices=["nanomolar", "identity"],
-                   default="nanomolar",
+                   default=None,
                    help="how Y becomes 'higher is better'. nanomolar = pIC50 "
                         "from IC50/nM (BindingDB); identity = already a potency "
-                        "(KIBA score). Getting this wrong inverts the objective.")
+                        "(KIBA score). Getting this wrong inverts the objective. "
+                        "Left unset it is resolved from --source, which is where "
+                        "the direction of Y actually lives; a registered panel's "
+                        "dump refuses a value that would invert it.")
     p.add_argument("--history", type=int, default=50,
                    help="free historical observations per auxiliary target")
     p.add_argument("--budget", type=int, default=60)
     p.add_argument("--batch", type=int, default=5)
     p.add_argument("--n-init", type=int, default=10)
     p.add_argument("--k", type=int, default=10)
+    p.add_argument("--representation",
+                   default=representations.DEFAULT,
+                   choices=sorted(representations.REPRESENTATIONS),
+                   help="which molecular representation builds the "
+                        "similarity matrix. The default is the "
+                        "study's own ECFP4, and is the same "
+                        "computation this flag replaced, so every "
+                        "stored run reproduces bit for bit. The "
+                        "alternatives vary one axis each and nothing "
+                        "else: `ecfp6` the neighbourhood size, "
+                        "`rdkit` the shape of a feature, `maccs` "
+                        "what counts as a feature at all, "
+                        "`ecfp4_count` how multiplicity enters. A "
+                        "representation reaches a campaign only "
+                        "through the similarity matrix, never "
+                        "through the task covariance or the "
+                        "acquisition, so a difference between two "
+                        "runs is attributable to it.")
     p.add_argument("--acquisition", default="ei",
-                   choices=[*ACQ_PORTFOLIO, "oracle", "switch_random",
-                            "switch_rr"],
-                   help="one of the fixed acquisitions; `oracle`, the per-round "
+                   choices=[*ACQ_PORTFOLIO, *EXTRA_ACQUISITIONS, "oracle",
+                            "switch_random", "switch_rr"],
+                   help="one of the fixed acquisitions; `logei`, the stable log "
+                        "EI, which ranks as EI does except where EI has "
+                        "underflowed to zero; `threshold`, PI against the 80th "
+                        "percentile of observed primary values rather than the "
+                        "running maximum, for recovering many actives rather "
+                        "than one record holder; `oracle`, the per-round "
                         "hindsight ceiling over all of them; or the two free "
                         "switching controls, `switch_random` and `switch_rr`. "
                         "`oracle` READS THE TRUE VALUES and is a reference "
@@ -848,8 +1125,8 @@ def main(argv=None) -> int:
                         "auxiliary history is drawn from. Tests whether the "
                         "campaign gain needs the history to point at the answer")
     p.add_argument("--arms", nargs="+", default=["stl", "mt", "pooled"],
-                   choices=["stl", "mt", "pooled", "mt_r0", "stl_avoid",
-                            "basis", "basis_chem", "selaware",
+                   choices=["stl", "mt", "pooled", "mt_r0", "mt_free",
+                            "stl_avoid", "basis", "basis_chem", "selaware",
                             "random", "similarity", "qed_only"],
                    help="which surrogates to run; stl alone is the budget ladder")
     p.add_argument("--basis-rank", type=int, default=None,
@@ -901,10 +1178,43 @@ def main(argv=None) -> int:
                         "--aux-quality 0, which preserves neither; the two "
                         "together separate the information in a column from "
                         "its shape")
-    p.add_argument("--aux-permutation-scope", choices=["library", "history"],
+    p.add_argument("--aux-permutation-scope",
+                   choices=["library", "history", "neighbour", "rate_matched"],
                    default="library",
                    help="with --aux-shuffle: preserve the full library column "
-                        "(legacy default) or the observed historical responses")
+                        "(legacy default), the observed historical responses, "
+                        "or -- under `neighbour` -- the chemistry, by letting a "
+                        "compound's auxiliary value be replaced only by that of "
+                        "a chemical neighbour. `library` destroys chemistry-level "
+                        "and compound-level information together and so cannot "
+                        "tell them apart; `neighbour` keeps the first and "
+                        "destroys the second, which is what separates genuine "
+                        "cross-target transfer from a chemistry readout")
+    p.add_argument("--aux-permutation-move-fraction", type=float, default=None,
+                   metavar="F",
+                   help="with --aux-permutation-scope rate_matched: the "
+                        "fraction of the auxiliary column to permute, with "
+                        "replacements drawn at random rather than from a "
+                        "chemical neighbourhood. The control for the "
+                        "neighbourhood scope, whose moved fraction is not a "
+                        "free parameter -- it falls as the radius tightens, so "
+                        "retention and moved fraction move together and the "
+                        "radius curve alone cannot say which is responsible. "
+                        "Set this to the moved fraction the matching "
+                        "neighbourhood run achieved and the two differ in one "
+                        "thing only: whether similarity chose the replacement")
+    p.add_argument("--aux-permutation-radius", type=float, default=0.4,
+                   metavar="T",
+                   help="with --aux-permutation-scope neighbour: the Tanimoto "
+                        "similarity threshold defining a neighbourhood, by "
+                        "greedy sphere exclusion over the Gram matrix the run "
+                        "already computes. Tight thresholds leave most "
+                        "compounds alone in their own group, where the null "
+                        "degenerates to the identity permutation and matches "
+                        "the real condition for trivial reasons; the run "
+                        "reports the singleton and moved fractions so that "
+                        "cannot be read as a result. Loose thresholds approach "
+                        "the whole-library permutation")
     p.add_argument("--aux-quality", type=float, default=None,
                    help="corrupt every AUXILIARY column to approximately this "
                         "Spearman correlation with its own true values, leaving "
@@ -962,8 +1272,6 @@ def main(argv=None) -> int:
                          "nulls; run them separately so each is reported "
                          "against its own baseline.")
 
-    from molbo.surrogate import fingerprint_matrix, tanimoto_gram
-
     # Resolved before anything is read from disk: cutting a block takes seconds
     # to minutes, and a flag conflict should cost none of it.
     # --scaffold-split predates --seed-pool and is still passed by stored
@@ -991,25 +1299,27 @@ def main(argv=None) -> int:
         p.error(f"unknown family {args.family!r}; choose from "
                 + ", ".join(sorted(families)))
     mapping = families[args.family]
-    # A panel family carries its own dump and its own scale. Filling them in is
-    # not a convenience: the wrong `--potency` here inverts the objective
-    # silently (see PANELS), and the default is the one that is wrong. Anything
-    # the caller set explicitly is left alone and checked instead, because a
-    # flag that overrides what the user typed is worse than the trap it closes.
+    # A panel family carries its own dump. Filling the SOURCE in from the family
+    # name is a convenience and stays keyed on the name, because a name is all
+    # there is to go on before a source is known.
     if args.family in PANEL_FAMILIES and not args.blocks_from:
         panel = PANELS[args.family.split("_")[0]]
         if args.source == SOURCE:
             args.source = panel["source"]
             print(f"[0] {args.family} is a {panel['source'].stem} block; "
                   f"--source {args.source}")
-        if args.potency == p.get_default("potency"):
-            args.potency = panel["potency"]
-            print(f"[0] {args.family} reports a panel score; "
-                  f"--potency {args.potency}")
-        elif args.potency != panel["potency"]:
-            p.error(f"{args.family} is a {panel['source'].stem} block and needs "
-                    f"--potency {panel['potency']}; --potency {args.potency} "
-                    "would invert the objective")
+    # Resolving the POTENCY is not a convenience, and it is deliberately no
+    # longer tied to the family name or gated on --blocks-from. The direction of
+    # Y belongs to the dump, so this runs on every route into a block. See
+    # resolve_potency for the bypass this closes.
+    requested_potency = args.potency
+    try:
+        args.potency = resolve_potency(args.source, args.potency)
+    except ValueError as exc:
+        p.error(str(exc))
+    if requested_potency is None and args.potency != DEFAULT_POTENCY:
+        print(f"[0] {Path(args.source).stem} is a panel score; "
+              f"--potency {args.potency}")
     potency = {"nanomolar": nanomolar_potency, "identity": lambda y: y}
     block, block_csv = build_block(mapping, source=args.source,
                                    potency=potency[args.potency])
@@ -1063,13 +1373,47 @@ def main(argv=None) -> int:
             f"needs at least {need} distinct ones. Relax "
             "--qed-min/--subsample, or lower --budget/--history.")
 
-    X = fingerprint_matrix(block.smiles.tolist())
-    K = tanimoto_gram(X, X)
+    # The representation enters the campaign here and nowhere else.
+    # `ecfp4` is the same two calls this line replaced, so the default
+    # path stays bit-identical to every run already on disk.
+    K = representations.gram(block.smiles.tolist(), args.representation)
     vals = block[targets].to_numpy(float)
     n_pool = len(block)
     print(f"{args.family}: {n_pool:,} compounds x {len(targets)} targets, "
           f"budget {args.budget}, batch {args.batch}, H={args.history} "
           f"({time.time() - t0:.0f}s)")
+
+    # The neighbourhood partition for `--aux-permutation-scope neighbour`.
+    # Built once, from the Gram matrix above rather than from fresh
+    # fingerprints, and shared by every target and repeat: the chemistry does
+    # not depend on which history was drawn, and holding it fixed means a
+    # difference between repeats is the permutation and not a re-clustering.
+    aux_groups, neighbour_diagnostics = None, None
+    if args.aux_shuffle and args.aux_permutation_scope == "rate_matched":
+        if args.aux_permutation_move_fraction is None:
+            raise SystemExit("--aux-permutation-scope rate_matched needs "
+                             "--aux-permutation-move-fraction; it is the "
+                             "quantity the control exists to hold fixed, so "
+                             "there is no sensible default for it")
+        print(f"    rate-matched random permutation, target moved fraction "
+              f"{args.aux_permutation_move_fraction:.1%} "
+              f"({int(round(args.aux_permutation_move_fraction * n_pool))} of "
+              f"{n_pool:,} compounds), replacements drawn at random")
+    if args.aux_shuffle and args.aux_permutation_scope == "neighbour":
+        aux_groups = neighbour_groups(K, args.aux_permutation_radius)
+        neighbour_diagnostics = group_size_summary(aux_groups)
+        neighbour_diagnostics["radius"] = float(args.aux_permutation_radius)
+        print(f"    neighbourhoods at Tanimoto {args.aux_permutation_radius:g}: "
+              f"{neighbour_diagnostics['n_groups']} groups, "
+              f"{neighbour_diagnostics['singleton_fraction']:.1%} of compounds "
+              f"alone in theirs, largest {neighbour_diagnostics['size_max']}")
+        if neighbour_diagnostics["singleton_fraction"] > 0.6:
+            # Not fatal -- the run is still well defined -- but at this point
+            # the "null" is mostly the identity, and a gain that survives it
+            # says nothing. Printed, and stored, so it cannot be quoted away.
+            print("    WARNING: most compounds are alone in their "
+                  "neighbourhood; this null is close to the identity "
+                  "permutation and should not be read as evidence")
 
     arms = tuple(args.arms)
     qed_all = (compute_qed(block)
@@ -1179,7 +1523,9 @@ def main(argv=None) -> int:
                 # and differ only in what they do with the column.
                 gq = np.random.default_rng(args.seed + 7717 * r + 131 * ti)
                 aux_val, permutation_records = shuffle_auxiliary_responses(
-                    vals, aux_idx, others, gq, args.aux_permutation_scope)
+                    vals, aux_idx, others, gq, args.aux_permutation_scope,
+                    groups=aux_groups,
+                    move_fraction=args.aux_permutation_move_fraction)
                 achieved.extend(p["achieved_correlation"] for p in permutation_records)
                 permutation_provenance.append({"target": t, "repeat": r,
                                                "permutations": permutation_records})
@@ -1313,6 +1659,10 @@ def main(argv=None) -> int:
     base = np.asarray(acc["stl"]["auc"]) if "stl" in arms else None
     report = {"aux_permutation_scope": args.aux_permutation_scope if args.aux_shuffle else None,
               "aux_permutations": permutation_provenance,
+              # Recorded only where it had an effect, so every artefact written
+              # before this flag existed stays byte-identical to a rerun.
+              **({"aux_permutation_radius": float(args.aux_permutation_radius)}
+                 if neighbour_diagnostics is not None else {}),
               "family": args.family, "scaffold_split": bool(args.scaffold_split),
               "pile_frac": args.pile_frac,
               "history": args.history,
@@ -1328,6 +1678,13 @@ def main(argv=None) -> int:
               # when two runs of the same cell had to be told apart.
               "seed": int(args.seed),
               "acquisition": args.acquisition, "repeats": args.repeats,
+              # Recorded only where it is not the study's own
+              # representation, so every artefact written before this
+              # flag existed stays byte-identical to a rerun. Same rule
+              # as the permutation radius above.
+              **({"representation": args.representation}
+                 if args.representation != representations.DEFAULT
+                 else {}),
               # The acquisition's own hyperparameters, read off the module that
               # supplies them rather than retyped: `run_campaign` never passes
               # either, so what a campaign ran with *is* the library default,
@@ -1343,6 +1700,51 @@ def main(argv=None) -> int:
                   args, targets=targets, block_csv=block_csv,
                   n_block=n_block, n_pool=n_pool),
               "arms": {}}
+    if args.aux_shuffle and args.aux_permutation_scope == "rate_matched":
+        per_perm = [p for cell in permutation_provenance
+                    for p in cell["permutations"]]
+        if per_perm:
+            got = float(np.mean([p["moved_fraction"] for p in per_perm]))
+            want = float(args.aux_permutation_move_fraction)
+            report["rate_matched_null"] = {
+                "target_move_fraction": want,
+                "moved_fraction": got,
+                "pool_moved_fraction": float(np.mean(
+                    [p["pool_moved_fraction"] for p in per_perm])),
+                "match_error": got - want,
+                "achieved_correlation_mean": float(np.mean(achieved)),
+                "achieved_correlation_min": float(np.min(achieved)),
+                "achieved_correlation_max": float(np.max(achieved)),
+                "n_permutations": len(per_perm)}
+            print(f"    rate-matched null: asked for {want:.1%} moved, got "
+                  f"{got:.1%} at the history sites (miss {got - want:+.1%}), "
+                  f"achieved Spearman "
+                  f"{report['rate_matched_null']['achieved_correlation_mean']:+.3f}")
+
+    if neighbour_diagnostics is not None:
+        # Everything a reader needs to decide whether the neighbourhood null
+        # was a null at all, in one place and beside the number it qualifies.
+        per_perm = [p for cell in permutation_provenance
+                    for p in cell["permutations"]]
+        if per_perm:
+            neighbour_diagnostics.update(
+                moved_fraction=float(np.mean([p["moved_fraction"] for p in per_perm])),
+                history_singleton_fraction=float(np.mean(
+                    [p["history_singleton_fraction"] for p in per_perm])),
+                pool_moved_fraction=float(np.mean(
+                    [p["pool_moved_fraction"] for p in per_perm])),
+                achieved_correlation_mean=float(np.mean(achieved)),
+                achieved_correlation_min=float(np.min(achieved)),
+                achieved_correlation_max=float(np.max(achieved)),
+                n_permutations=len(per_perm))
+            print(f"    neighbourhood null: "
+                  f"{neighbour_diagnostics['moved_fraction']:.1%} of history "
+                  f"values moved, "
+                  f"{neighbour_diagnostics['history_singleton_fraction']:.1%} "
+                  f"of history sites unpermutable, achieved Spearman "
+                  f"{neighbour_diagnostics['achieved_correlation_mean']:+.3f}")
+        report["neighbour_null"] = neighbour_diagnostics
+
     if achieved:
         # The requested rho is a Pearson target; what the auxiliary actually
         # ended up correlating at is the number the threshold is stated in.

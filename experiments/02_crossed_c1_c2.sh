@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 # C1 and C2: measured (M) and permuted (P) auxiliary responses crossed over GP
-# fitting and posterior conditioning (MM, MP, PM, PP) on all six families,
+# fitting and posterior conditioning (MM, MP, PM, PP) on all seven families,
 # then the C2 numbers, Fig. 3, and the fitted coupling r.
+#
+# History per auxiliary target is 50 for the six original families and 20 for
+# cathepsin, whose 167-compound pool would otherwise sit at 0.90 coverage. The
+# table lives in HISTORY/history_for() in scripts/crossed_auxiliary.py, beside
+# BUDGETS; this script does not pass it.
 # Protocol: results/crossed_auxiliary_v1/README.md
 #
 # Finished checkpoints in results/crossed_auxiliary_v1/ are checked and reused.

@@ -1,0 +1,1036 @@
+{
+ "plan": "scripts/transfer_slope_PLAN.md",
+ "structure_control": {
+  "primary_proxy": "cv_pool",
+  "proxy_notes": {
+   "cv_pool": "five fold cross validated Spearman on the censoring filtered pool, project fingerprints, Gram and GP. A population property of the target, which is what the synthetic design's s is.",
+   "replay_n10": "single task predictive rank correlation at the shared ten observation state; a small sample estimate of one trajectory state",
+   "replay_n50": "the same measurement with five times the data, at the largest state every family reaches; isolates the noise objection from the definition"
+  },
+  "no_auxiliary_response_enters_any_proxy": true,
+  "by_proxy": {
+   "replay_n10": {
+    "min": 0.10214379644378807,
+    "max": 0.7845975007440276,
+    "spread": 0.6824537043002394,
+    "vs_relatedness_target_pearson": -0.4016104885364802,
+    "vs_relatedness_family_pearson": -0.8581463428711816,
+    "vs_relatedness_family_spearman": -0.9285714285714288,
+    "total_slope_controlled": 27.861770015601103,
+    "total_retained_fraction": 0.9201924898469845,
+    "total_coef_structure": -5.974949998767324,
+    "total_wild_p_rho": 0.0625,
+    "total_wild_p_structure": 0.484375,
+    "pairing_slope_controlled": 27.89728971441539,
+    "pairing_retained_fraction": 0.9417835486725651,
+    "pairing_coef_structure": -4.263999415478975
+   },
+   "replay_n50": {
+    "min": 0.18492536509369217,
+    "max": 0.7055694677168405,
+    "spread": 0.5206441026231483,
+    "vs_relatedness_target_pearson": -0.4379655312774287,
+    "vs_relatedness_family_pearson": -0.920721715764887,
+    "vs_relatedness_family_spearman": -0.9642857142857145,
+    "total_slope_controlled": 26.664364959341334,
+    "total_retained_fraction": 0.8806457151999298,
+    "total_coef_structure": -9.448490882177781,
+    "total_wild_p_rho": 0.078125,
+    "total_wild_p_structure": 0.390625,
+    "pairing_slope_controlled": 25.935974056702587,
+    "pairing_retained_fraction": 0.8755715675411738,
+    "pairing_coef_structure": -9.636624969109597
+   },
+   "cv_pool": {
+    "min": 0.5365526753429695,
+    "max": 0.8710734665550772,
+    "spread": 0.33452079121210776,
+    "vs_relatedness_target_pearson": -0.2568230714047624,
+    "vs_relatedness_family_pearson": -0.5066167311271952,
+    "vs_relatedness_family_spearman": -0.642857142857143,
+    "total_slope_controlled": 28.433521445823285,
+    "total_retained_fraction": 0.9390757615075834,
+    "total_coef_structure": -14.009902018913742,
+    "total_wild_p_rho": 0.046875,
+    "total_wild_p_structure": 0.234375,
+    "pairing_slope_controlled": 26.851313313956023,
+    "pairing_retained_fraction": 0.9064724709178198,
+    "pairing_coef_structure": -21.040949958255396
+   }
+  },
+  "both_proxies_total_slope": 27.905770373629743,
+  "both_proxies_retained_fraction": 0.9216456925324515,
+  "total_gain": {
+   "slope_rho_uncontrolled": 30.27819757606817,
+   "slope_rho_controlled": 28.433521445823285,
+   "coef_structure": -14.009902018913742,
+   "retained_fraction": 0.9390757615075834
+  },
+  "pairing": {
+   "slope_rho_uncontrolled": 29.621763677796615,
+   "slope_rho_controlled": 26.851313313956023,
+   "coef_structure": -21.040949958255396,
+   "retained_fraction": 0.9064724709178198
+  },
+  "vs_relatedness_family_pearson": -0.5066167311271952,
+  "vs_relatedness_target_pearson": -0.2568230714047624,
+  "wild_p_rho_controlled_total": 0.046875,
+  "wild_p_rho_controlled_pair": 0.09375,
+  "wild_p_structure_total": 0.234375,
+  "caveat": "Neither proxy removes much of the slope, but neither is a strong control. The cross validated proxy varies little across families, six of seven lying close together, so there is little structure variation for it to absorb; the replay proxy varies more but is a noisier measurement. Their weaknesses differ and their answers agree, which is worth more than either alone, and is still not exogeneity.",
+  "direction_of_bias": "Structure is negatively related to relatedness across these panels. S8.4 puts the relatedness independent part of the contrast HIGHER at high structure, so across the panels that part is largest where relatedness is lowest. A gradient in that direction flattens a pooled slope rather than steepening it, so it cannot manufacture the positive slope observed here."
+ },
+ "artefacts": "results/crossed_auxiliary_v1/full",
+ "pools": {
+  "cathepsin": {
+   "n_pool": 167,
+   "block_csv": "block_ctsb-ctsk-ctsl-ctss.csv",
+   "targets": [
+    "CTSB",
+    "CTSK",
+    "CTSL",
+    "CTSS"
+   ]
+  },
+  "cyp": {
+   "n_pool": 335,
+   "block_csv": "block_cyp2c19-cyp2c9-cyp2d6-cyp3a4.csv",
+   "targets": [
+    "CYP3A4",
+    "CYP2D6",
+    "CYP2C9",
+    "CYP2C19"
+   ]
+  },
+  "dpp": {
+   "n_pool": 300,
+   "block_csv": "block_dpp4-dpp7-dpp8-dpp9.csv",
+   "targets": [
+    "DPP4",
+    "DPP7",
+    "DPP8",
+    "DPP9"
+   ]
+  },
+  "hdac": {
+   "n_pool": 378,
+   "block_csv": "block_hdac1-hdac2-hdac3-hdac6.csv",
+   "targets": [
+    "HDAC1",
+    "HDAC2",
+    "HDAC3",
+    "HDAC6"
+   ]
+  },
+  "jak": {
+   "n_pool": 904,
+   "block_csv": "block_jak1-jak2-jak3-tyk2.csv",
+   "targets": [
+    "JAK1",
+    "JAK2",
+    "JAK3",
+    "TYK2"
+   ]
+  },
+  "mmp": {
+   "n_pool": 248,
+   "block_csv": "block_mmp1-mmp2-mmp3-mmp9.csv",
+   "targets": [
+    "MMP1",
+    "MMP2",
+    "MMP3",
+    "MMP9"
+   ]
+  },
+  "pi3k": {
+   "n_pool": 590,
+   "block_csv": "block_pik3ca-pik3cb-pik3cd-pik3cg.csv",
+   "targets": [
+    "PIK3CA",
+    "PIK3CB",
+    "PIK3CD",
+    "PIK3CG"
+   ]
+  }
+ },
+ "n_targets": 28,
+ "n_families": 7,
+ "rows": [
+  {
+   "family": "cathepsin",
+   "target": "CTSB",
+   "rho": 0.4907386947791729,
+   "rho_history": 0.5129941341256098,
+   "pair": 5.312500000000001,
+   "total": 5.624999999999999,
+   "budgets": [
+    37,
+    55
+   ],
+   "repeats": 32,
+   "structure": 0.4683924254798551,
+   "structure_mid": 0.5774289064452917,
+   "structure_trajectory": 0.4937067411311373,
+   "structure_cv": 0.7482443069295971
+  },
+  {
+   "family": "cathepsin",
+   "target": "CTSK",
+   "rho": 0.01548554287669623,
+   "rho_history": 0.015081396567600045,
+   "pair": -0.4687499999999994,
+   "total": -2.1875,
+   "budgets": [
+    37,
+    55
+   ],
+   "repeats": 32,
+   "structure": 0.26838540798619265,
+   "structure_mid": 0.3308020405700822,
+   "structure_trajectory": 0.28834921864553353,
+   "structure_cv": 0.6267757965924327
+  },
+  {
+   "family": "cathepsin",
+   "target": "CTSL",
+   "rho": 0.5047218157754806,
+   "rho_history": 0.45634462171101564,
+   "pair": 11.875,
+   "total": 9.53125,
+   "budgets": [
+    37,
+    55
+   ],
+   "repeats": 32,
+   "structure": 0.6547662878222773,
+   "structure_mid": 0.7055694677168405,
+   "structure_trajectory": 0.6670495187683987,
+   "structure_cv": 0.8300122520659644
+  },
+  {
+   "family": "cathepsin",
+   "target": "CTSS",
+   "rho": 0.41702074631813285,
+   "rho_history": 0.42042466390473576,
+   "pair": 15.625,
+   "total": 7.968750000000001,
+   "budgets": [
+    37,
+    55
+   ],
+   "repeats": 32,
+   "structure": 0.7845975007440276,
+   "structure_mid": 0.6952624939203016,
+   "structure_trajectory": 0.7258323792486885,
+   "structure_cv": 0.8610621014511708
+  },
+  {
+   "family": "cyp",
+   "target": "CYP3A4",
+   "rho": 0.627434338652054,
+   "rho_history": 0.6151245379912642,
+   "pair": 14.84375,
+   "total": 13.593749999999998,
+   "budgets": [
+    74,
+    111
+   ],
+   "repeats": 32,
+   "structure": 0.10214379644378807,
+   "structure_mid": 0.20307936522624975,
+   "structure_trajectory": 0.20418953685888983,
+   "structure_cv": 0.5365526753429695
+  },
+  {
+   "family": "cyp",
+   "target": "CYP2D6",
+   "rho": 0.5594963046144219,
+   "rho_history": 0.5437742418174824,
+   "pair": 14.0625,
+   "total": 12.5,
+   "budgets": [
+    74,
+    111
+   ],
+   "repeats": 32,
+   "structure": 0.22499142826787866,
+   "structure_mid": 0.3287632761873513,
+   "structure_trajectory": 0.3450163977168903,
+   "structure_cv": 0.6470557222056692
+  },
+  {
+   "family": "cyp",
+   "target": "CYP2C9",
+   "rho": 0.6303435127494267,
+   "rho_history": 0.6398672561740691,
+   "pair": 18.125,
+   "total": 15.937500000000002,
+   "budgets": [
+    74,
+    111
+   ],
+   "repeats": 32,
+   "structure": 0.10805511614795854,
+   "structure_mid": 0.226551652802003,
+   "structure_trajectory": 0.24596209937825161,
+   "structure_cv": 0.5734231931863717
+  },
+  {
+   "family": "cyp",
+   "target": "CYP2C19",
+   "rho": 0.6938464437569277,
+   "rho_history": 0.6824250835452073,
+   "pair": 24.53125,
+   "total": 20.0,
+   "budgets": [
+    74,
+    111
+   ],
+   "repeats": 32,
+   "structure": 0.13360409379625462,
+   "structure_mid": 0.24608974797830474,
+   "structure_trajectory": 0.2521697467656506,
+   "structure_cv": 0.6001586392867788
+  },
+  {
+   "family": "dpp",
+   "target": "DPP4",
+   "rho": 0.03943739260727038,
+   "rho_history": 0.04598268581421181,
+   "pair": 6.093750000000001,
+   "total": 4.687500000000001,
+   "budgets": [
+    66,
+    99
+   ],
+   "repeats": 32,
+   "structure": 0.5782852064483268,
+   "structure_mid": 0.6289050617114875,
+   "structure_trajectory": 0.6337348143454018,
+   "structure_cv": 0.8710734665550772
+  },
+  {
+   "family": "dpp",
+   "target": "DPP7",
+   "rho": 0.3404561419254554,
+   "rho_history": 0.3548734279020706,
+   "pair": 4.21875,
+   "total": 2.6562499999999996,
+   "budgets": [
+    66,
+    99
+   ],
+   "repeats": 32,
+   "structure": 0.25067644235085207,
+   "structure_mid": 0.3834688296439691,
+   "structure_trajectory": 0.38354795275267584,
+   "structure_cv": 0.7733299742125694
+  },
+  {
+   "family": "dpp",
+   "target": "DPP8",
+   "rho": 0.3930847003738382,
+   "rho_history": 0.38449991691716606,
+   "pair": 3.4375000000000004,
+   "total": 3.5937500000000004,
+   "budgets": [
+    66,
+    99
+   ],
+   "repeats": 32,
+   "structure": 0.34319388659099986,
+   "structure_mid": 0.3785508538893925,
+   "structure_trajectory": 0.3888764020306697,
+   "structure_cv": 0.7344169952420548
+  },
+  {
+   "family": "dpp",
+   "target": "DPP9",
+   "rho": 0.4543835929215079,
+   "rho_history": 0.422045464378423,
+   "pair": 6.562499999999999,
+   "total": 4.53125,
+   "budgets": [
+    66,
+    99
+   ],
+   "repeats": 32,
+   "structure": 0.3999383251579281,
+   "structure_mid": 0.533105877959477,
+   "structure_trajectory": 0.5057980816622379,
+   "structure_cv": 0.7968056010981844
+  },
+  {
+   "family": "hdac",
+   "target": "HDAC1",
+   "rho": 0.7165037531912942,
+   "rho_history": 0.6994688555565908,
+   "pair": 23.4375,
+   "total": 20.78125,
+   "budgets": [
+    83,
+    125
+   ],
+   "repeats": 32,
+   "structure": 0.1613304693785636,
+   "structure_mid": 0.20410701136009685,
+   "structure_trajectory": 0.2532847782636581,
+   "structure_cv": 0.7191030109517152
+  },
+  {
+   "family": "hdac",
+   "target": "HDAC2",
+   "rho": 0.7113690833817113,
+   "rho_history": 0.6990703681471735,
+   "pair": 24.218750000000004,
+   "total": 19.531250000000004,
+   "budgets": [
+    83,
+    125
+   ],
+   "repeats": 32,
+   "structure": 0.1190258240369206,
+   "structure_mid": 0.18492536509369217,
+   "structure_trajectory": 0.23165145954271013,
+   "structure_cv": 0.7079934238267152
+  },
+  {
+   "family": "hdac",
+   "target": "HDAC3",
+   "rho": 0.6762013655624654,
+   "rho_history": 0.6847933990166358,
+   "pair": 31.874999999999996,
+   "total": 30.625000000000004,
+   "budgets": [
+    83,
+    125
+   ],
+   "repeats": 32,
+   "structure": 0.2874338494787335,
+   "structure_mid": 0.26478769023223775,
+   "structure_trajectory": 0.3348867907377076,
+   "structure_cv": 0.7574705718695914
+  },
+  {
+   "family": "hdac",
+   "target": "HDAC6",
+   "rho": 0.39039240180726487,
+   "rho_history": 0.390409147782707,
+   "pair": 26.718750000000004,
+   "total": 21.875,
+   "budgets": [
+    83,
+    125
+   ],
+   "repeats": 32,
+   "structure": 0.29948790374402395,
+   "structure_mid": 0.36310894827439405,
+   "structure_trajectory": 0.3766969860370284,
+   "structure_cv": 0.8136163547953414
+  },
+  {
+   "family": "jak",
+   "target": "JAK1",
+   "rho": 0.5770092332975275,
+   "rho_history": 0.5573133116047726,
+   "pair": 12.031250000000002,
+   "total": 15.625,
+   "budgets": [
+    200,
+    300
+   ],
+   "repeats": 32,
+   "structure": 0.4584140456990458,
+   "structure_mid": 0.5497245256496509,
+   "structure_trajectory": 0.6749950067214654,
+   "structure_cv": 0.844638581691388
+  },
+  {
+   "family": "jak",
+   "target": "JAK2",
+   "rho": 0.6095334001867837,
+   "rho_history": 0.6023163753250828,
+   "pair": 7.500000000000001,
+   "total": 11.562500000000002,
+   "budgets": [
+    200,
+    300
+   ],
+   "repeats": 32,
+   "structure": 0.16837335439265527,
+   "structure_mid": 0.279353353761777,
+   "structure_trajectory": 0.44407112599025644,
+   "structure_cv": 0.751778941028925
+  },
+  {
+   "family": "jak",
+   "target": "JAK3",
+   "rho": 0.45572634437597453,
+   "rho_history": 0.44454325748374013,
+   "pair": -2.5000000000000013,
+   "total": -2.5000000000000013,
+   "budgets": [
+    200,
+    300
+   ],
+   "repeats": 32,
+   "structure": 0.26600775344259303,
+   "structure_mid": 0.36805954959044596,
+   "structure_trajectory": 0.5569508264056616,
+   "structure_cv": 0.8329196314873955
+  },
+  {
+   "family": "jak",
+   "target": "TYK2",
+   "rho": 0.47716071169518065,
+   "rho_history": 0.4769208830161082,
+   "pair": 0.4687499999999999,
+   "total": 0.78125,
+   "budgets": [
+    200,
+    300
+   ],
+   "repeats": 32,
+   "structure": 0.1304137077476763,
+   "structure_mid": 0.23807692125486724,
+   "structure_trajectory": 0.41475270810031734,
+   "structure_cv": 0.7923634727196138
+  },
+  {
+   "family": "mmp",
+   "target": "MMP1",
+   "rho": 0.536392506802697,
+   "rho_history": 0.5255436991090148,
+   "pair": 25.78125,
+   "total": 17.96875,
+   "budgets": [
+    55,
+    82
+   ],
+   "repeats": 32,
+   "structure": 0.22383138671276825,
+   "structure_mid": 0.29992326687966714,
+   "structure_trajectory": 0.2688974957244853,
+   "structure_cv": 0.6912602274797758
+  },
+  {
+   "family": "mmp",
+   "target": "MMP2",
+   "rho": 0.6230147726105558,
+   "rho_history": 0.6110063524267988,
+   "pair": 9.687499999999998,
+   "total": 10.9375,
+   "budgets": [
+    55,
+    82
+   ],
+   "repeats": 32,
+   "structure": 0.2900561407345507,
+   "structure_mid": 0.34171120715798636,
+   "structure_trajectory": 0.33771702880632903,
+   "structure_cv": 0.7597002854985844
+  },
+  {
+   "family": "mmp",
+   "target": "MMP3",
+   "rho": 0.5436080882450842,
+   "rho_history": 0.5485355719759221,
+   "pair": 30.000000000000004,
+   "total": 27.187499999999996,
+   "budgets": [
+    55,
+    82
+   ],
+   "repeats": 32,
+   "structure": 0.22502837233719855,
+   "structure_mid": 0.29859830011369853,
+   "structure_trajectory": 0.29640283974613946,
+   "structure_cv": 0.7445640622252424
+  },
+  {
+   "family": "mmp",
+   "target": "MMP9",
+   "rho": 0.651036615274628,
+   "rho_history": 0.6503241835188105,
+   "pair": 9.062499999999998,
+   "total": 8.28125,
+   "budgets": [
+    55,
+    82
+   ],
+   "repeats": 32,
+   "structure": 0.41800737498401985,
+   "structure_mid": 0.4622018998615329,
+   "structure_trajectory": 0.44730779936742204,
+   "structure_cv": 0.8014975309621524
+  },
+  {
+   "family": "pi3k",
+   "target": "PIK3CA",
+   "rho": 0.5301693724269164,
+   "rho_history": 0.5153789649366715,
+   "pair": 8.28125,
+   "total": 10.625,
+   "budgets": [
+    130,
+    195
+   ],
+   "repeats": 32,
+   "structure": 0.24466430033165334,
+   "structure_mid": 0.3590685227149913,
+   "structure_trajectory": 0.4505984831459698,
+   "structure_cv": 0.7977176138686264
+  },
+  {
+   "family": "pi3k",
+   "target": "PIK3CB",
+   "rho": 0.4761497535259329,
+   "rho_history": 0.46532060977350437,
+   "pair": -7.500000000000001,
+   "total": -7.34375,
+   "budgets": [
+    130,
+    195
+   ],
+   "repeats": 32,
+   "structure": 0.47830672939433405,
+   "structure_mid": 0.4573919161725977,
+   "structure_trajectory": 0.48511030027018115,
+   "structure_cv": 0.8012030592198288
+  },
+  {
+   "family": "pi3k",
+   "target": "PIK3CD",
+   "rho": 0.5742519351260061,
+   "rho_history": 0.5571138793774635,
+   "pair": 9.375,
+   "total": 9.843750000000002,
+   "budgets": [
+    130,
+    195
+   ],
+   "repeats": 32,
+   "structure": 0.22592434485646853,
+   "structure_mid": 0.3000053445570193,
+   "structure_trajectory": 0.3934844303373241,
+   "structure_cv": 0.817566249554822
+  },
+  {
+   "family": "pi3k",
+   "target": "PIK3CG",
+   "rho": 0.4927230210751481,
+   "rho_history": 0.47780363111672497,
+   "pair": 3.7500000000000004,
+   "total": 2.5,
+   "budgets": [
+    130,
+    195
+   ],
+   "repeats": 32,
+   "structure": 0.3020451207957663,
+   "structure_mid": 0.32205793973781116,
+   "structure_trajectory": 0.3684671029337929,
+   "structure_cv": 0.7746110266433963
+  }
+ ],
+ "predictor": {
+  "mean": 0.5074175566405555,
+  "min": 0.01548554287669623,
+  "max": 0.7165037531912942,
+  "argmin": "CTSK",
+  "argmax": "HDAC1",
+  "near_zero": [
+   {
+    "target": "CTSK",
+    "family": "cathepsin",
+    "rho": 0.01548554287669623
+   },
+   {
+    "target": "DPP4",
+    "family": "dpp",
+    "rho": 0.03943739260727038
+   }
+  ],
+  "support_reaches_zero": true,
+  "near_zero_families": [
+   "cathepsin",
+   "dpp"
+  ]
+ },
+ "outcome": {
+  "pair_mean": 12.014508928571429,
+  "total_mean": 10.597098214285714
+ },
+ "fit": {
+  "intercept": -3.0160940202000797,
+  "slope": 29.621763677796615,
+  "transfer_at_observed_rho": 15.030602948771515,
+  "transfer_share_pct": 141.83696937439996,
+  "intercept_share_pct": -28.461508605574213,
+  "r2": 0.23500986928115442,
+  "wild_cluster": {
+   "t_observed": 5.274878442145401,
+   "p": 0.078125,
+   "draws": 128,
+   "p_floor": 0.015625
+  },
+  "within_family_slope": 11.061929329677426
+ },
+ "total_gain_fit": {
+  "intercept": -4.7665908192427855,
+  "slope": 30.27819757606817,
+  "wild_cluster": {
+   "t_observed": 6.001209502877499,
+   "p": 0.046875,
+   "draws": 128,
+   "p_floor": 0.015625
+  },
+  "slope_difference": -0.6564338982715547,
+  "zero_crossing_rho": 0.15742650490563845
+ },
+ "bootstrap": {
+  "draws": 10000,
+  "degenerate": 0,
+  "seed": 20261222,
+  "b0": {
+   "ci_low": -28.233296169695056,
+   "ci_high": 4.4141953817339346,
+   "n": 10000
+  },
+  "b1": {
+   "ci_low": 12.601451634978677,
+   "ci_high": 70.56769799033793,
+   "n": 10000
+  },
+  "transfer": {
+   "ci_low": 6.394197798745014,
+   "ci_high": 35.807288892005914,
+   "n": 10000
+  },
+  "b1_total": {
+   "ci_low": 16.521458547079614,
+   "ci_high": 68.45513082375751,
+   "n": 10000
+  },
+  "b1_diff": {
+   "ci_low": -6.393822955713226,
+   "ci_high": 4.4860954141249945,
+   "n": 10000
+  },
+  "share": {
+   "ci_low": 68.69068321156742,
+   "ci_high": 331.0236473406166,
+   "n": 10000
+  },
+  "within": {
+   "ci_low": -16.71436375788202,
+   "ci_high": 35.539156854999945,
+   "n": 10000
+  },
+  "mean_A": {
+   "ci_low": 6.356026785714286,
+   "ci_high": 18.543526785714285,
+   "n": 10000
+  },
+  "mean_B": {
+   "ci_low": -2.6785714285714275,
+   "ci_high": 0.01674107142857176,
+   "n": 10000
+  },
+  "mean_total": {
+   "ci_low": 5.8984375,
+   "ci_high": 16.1328125,
+   "n": 10000
+  },
+  "share_A": {
+   "ci_low": 99.71671388101984,
+   "ci_high": 124.33687002652519,
+   "n": 10000
+  },
+  "share_B": {
+   "ci_low": -24.3368700265252,
+   "ci_high": 0.2832861189801756,
+   "n": 10000
+  },
+  "b1_B": {
+   "ci_low": -4.4860954141250255,
+   "ci_high": 6.393822955713226,
+   "n": 10000
+  },
+  "b0_B": {
+   "ci_low": -4.1619642435258655,
+   "ci_high": 1.800655370890354,
+   "n": 10000
+  },
+  "artefact_share": {
+   "ci_low": -257.2214095058594,
+   "ci_high": 35.55277859518362,
+   "n": 10000
+  },
+  "crossing": {
+   "ci_low": -0.055946742802453944,
+   "ci_high": 0.41193323939603965,
+   "n": 10000
+  },
+  "b1_ctrl_total": {
+   "ci_low": 11.57175646174717,
+   "ci_high": 62.58558346746726,
+   "n": 10000
+  },
+  "b1_ctrl_pair": {
+   "ci_low": 4.913585560865478,
+   "ci_high": 56.26302368885846,
+   "n": 10000
+  },
+  "coef_struct": {
+   "ci_low": -67.4589458054801,
+   "ci_high": 22.623456309316776,
+   "n": 10000
+  }
+ },
+ "linearity": {
+  "quadratic_coef": 69.7535081126402,
+  "r2_linear": 0.23500986928115442,
+  "r2_quadratic": 0.3126768753751258,
+  "intercept_linear": -3.0160940202000797,
+  "intercept_quadratic": 4.214969994755182
+ },
+ "leave_one_family_out": {
+  "cathepsin": {
+   "b0": -4.738550816605333,
+   "b1": 32.69144888394822,
+   "transfer": 17.40782164993867,
+   "wild_p": 0.15625
+  },
+  "cyp": {
+   "b0": -2.1817558731916047,
+   "b1": 27.119562761758058,
+   "transfer": 13.2169121231916,
+   "wild_p": 0.125
+  },
+  "dpp": {
+   "b0": -5.4551555789181485,
+   "b1": 34.4380683868859,
+   "transfer": 18.625728495584816,
+   "wild_p": 0.09375
+  },
+  "hdac": {
+   "b0": -2.0944916532145528,
+   "b1": 23.940806234683937,
+   "transfer": 11.684335403214554,
+   "wild_p": 0.125
+  },
+  "jak": {
+   "b0": -1.6609931431066274,
+   "b1": 29.679211826308553,
+   "transfer": 14.948753559773289,
+   "wild_p": 0.0625
+  },
+  "mmp": {
+   "b0": -4.0481452671191045,
+   "b1": 30.288628508657716,
+   "transfer": 14.959603600452432,
+   "wild_p": 0.125
+  },
+  "pi3k": {
+   "b0": -1.391522256116008,
+   "b1": 29.3295595463947,
+   "transfer": 14.829022256116009,
+   "wild_p": 0.0625
+  }
+ },
+ "history_predictor": {
+  "b0": -3.4538194583246806,
+  "b1": 30.93820385852839,
+  "rho_mean": 0.49997499717916355,
+  "transfer": 15.468328386896118,
+  "wild_p": 0.046875,
+  "spearman_vs_pool": 0.9923371647509577
+ },
+ "leverage": {
+  "mean_hat": 0.07142857142857142,
+  "top": [
+   {
+    "target": "CTSK",
+    "rho": 0.01548554287669623,
+    "hat": 0.3504565820077724,
+    "pair": -0.4687499999999994
+   },
+   {
+    "target": "DPP4",
+    "rho": 0.03943739260727038,
+    "hat": 0.32055353138786363,
+    "pair": 6.093750000000001
+   },
+   {
+    "target": "HDAC1",
+    "rho": 0.7165037531912942,
+    "hat": 0.09257282016381596,
+    "pair": 23.4375
+   }
+  ],
+  "n_below_010": 2,
+  "n_below_030": 2,
+  "gap_low": 0.03943739260727038,
+  "gap_high": 0.3404561419254554,
+  "drop_near_zero": {
+   "b0": -13.620621667528424,
+   "b1": 48.394588385636084,
+   "rho_min": 0.3404561419254554,
+   "n": 26,
+   "intercept_becomes_extrapolation": true
+  }
+ },
+ "per_family": {
+  "cathepsin": {
+   "slope": 22.275901671559893,
+   "rho_min": 0.01548554287669623,
+   "rho_max": 0.5047218157754806,
+   "residual_from_pooled_line": 0.5273077497204066
+  },
+  "cyp": {
+   "slope": 77.68042718265194,
+   "rho_min": 0.5594963046144219,
+   "rho_max": 0.6938464437569277,
+   "residual_from_pooled_line": 2.310763776970661
+  },
+  "dpp": {
+   "slope": -2.1892344905594165,
+   "rho_min": 0.03943739260727038,
+   "rho_max": 0.4543835929215079,
+   "residual_from_pooled_line": -0.9949364825678306
+  },
+  "hdac": {
+   "slope": -3.443142897467873,
+   "rho_min": 0.39039240180726487,
+   "rho_max": 0.7165037531912942,
+   "residual_from_pooled_line": 11.105968959163178
+  },
+  "jak": {
+   "slope": 78.69258362021121,
+   "rho_min": 0.45572634437597453,
+   "rho_max": 0.6095334001867837,
+   "residual_from_pooled_line": -8.304217328729388
+  },
+  "mmp": {
+   "slope": -182.05026828411883,
+   "rho_min": 0.536392506802697,
+   "rho_max": 0.651036615274628,
+   "residual_from_pooled_line": 4.216113639277879
+  },
+  "pi3k": {
+   "slope": 147.78689056002924,
+   "rho_min": 0.4761497535259329,
+   "rho_max": 0.5742519351260061,
+   "residual_from_pooled_line": -8.861000313834955
+  }
+ },
+ "predictor_variance": {
+  "total": 0.02745977866150987,
+  "between_family": 0.014006778934356515,
+  "between_fraction": 0.5100834608688851
+ },
+ "pair_minus_total": {
+  "intercept": 1.750496799042702,
+  "slope": -0.6564338982715557,
+  "mean": 1.4174107142857142,
+  "wild_p": 0.6875
+ },
+ "components": {
+  "identity": "A + B = MM - stl, exactly",
+  "A": {
+   "name": "MM - PP, the pairing contrast",
+   "mean": 12.014508928571429,
+   "slope": 29.621763677796615,
+   "intercept": -3.0160940202000797,
+   "wild_p_slope": 0.078125,
+   "within_family_slope": 11.061929329677426,
+   "range_over_observed_rho": 20.765395759770946,
+   "quadratic_coef": 69.7535081126402
+  },
+  "B": {
+   "name": "PP - stl, the permuted arm against single task",
+   "mean": -1.4174107142857142,
+   "slope": 0.6564338982715557,
+   "intercept": -1.750496799042702,
+   "wild_p_slope": 0.6875,
+   "within_family_slope": 3.058449898465552,
+   "range_over_observed_rho": 0.46017211655616086,
+   "quadratic_coef": -4.154822500243979,
+   "is_transfer_by_construction": false
+  },
+  "lofo_slope_B": {
+   "cathepsin": -0.645617257665809,
+   "cyp": 1.7982643758190884,
+   "dpp": 1.3784844591136105,
+   "hdac": 1.8215280118713075,
+   "jak": -0.43885913984404507,
+   "mmp": 0.5511514791818989,
+   "pi3k": 0.4344471833387159
+  }
+ },
+ "s84_reconciliation": {
+  "source": "results/synthetic_separation.json, provenance checked against the cells quoted in report/revision_controls.tex",
+  "seeds": 24,
+  "units": "hits in the top-10 per batch, mean over seeds",
+  "by_structure": {
+   "0.25": {
+    "correlation": [
+     -0.2,
+     0.0,
+     0.2
+    ],
+    "pairing_contrast_hits": [
+     -0.12499999999999989,
+     0.20833333333333337,
+     0.4999999999999999
+    ],
+    "intercept_at_zero_correlation": 0.19444444444444448,
+    "slope": 1.5625000000000002,
+    "observed_at_zero_correlation": 0.20833333333333337,
+    "relatedness_independent_share_pct": 38.8888888888889
+   },
+   "0.75": {
+    "correlation": [
+     -0.6000000000000001,
+     0.0,
+     0.6000000000000001
+    ],
+    "pairing_contrast_hits": [
+     0.4166666666666665,
+     0.25,
+     0.5
+    ],
+    "intercept_at_zero_correlation": 0.3888888888888889,
+    "slope": 0.06944444444444456,
+    "observed_at_zero_correlation": 0.25,
+    "relatedness_independent_share_pct": 77.77777777777779
+   }
+  },
+  "low_structure": "0.25",
+  "high_structure": "0.75",
+  "slope_ratio_low_over_high": 22.499999999999964,
+  "here_artefact_share_of_contrast_pct": -25.103764441238006,
+  "units_comparable": false,
+  "finding": "The pairing contrast's slope in relatedness is a function of structure, not a property of transfer. At the low structure level the contrast rises steeply with correlation; at the high structure level it is nearly flat and sits at a larger relatedness independent value. The restriction that the artefact does not depend on relatedness is therefore not safe, because what the slope measures changes with a quantity the panels do not hold fixed."
+ },
+ "verdict": {
+  "criterion_evidence_for_met": false,
+  "slope_positive": true,
+  "cluster_ci_excludes_zero": true,
+  "wild_p_below_005": false,
+  "decomposition_adds_nothing": true,
+  "within_family_slope_spans_zero": true,
+  "intercept_spans_zero": true,
+  "intercept_sign_flips_under_quadratic": true,
+  "intercept_support": {
+   "reaches_zero": true,
+   "n_targets_below_010": 2,
+   "gap": [
+    0.03943739260727038,
+    0.3404561419254554
+   ]
+  },
+  "summary": "The slope is positive and the cluster bootstrap interval excludes zero, but the wild cluster p is above 0.05, so the pre-registered EVIDENCE FOR criterion is not met. The slope on the pairing contrast is indistinguishable from the slope on the total gain, so the decomposition contributes nothing to this estimate. The intercept, which is the estimand, is carried by two of 28 targets and is not determined to a useful precision."
+ }
+}

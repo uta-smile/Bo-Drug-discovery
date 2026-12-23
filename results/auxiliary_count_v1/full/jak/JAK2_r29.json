@@ -1,0 +1,180 @@
+{
+ "version": "auxcount-v1",
+ "family": "jak",
+ "target": "JAK2",
+ "target_index": 1,
+ "repeat": 29,
+ "seed": 29358,
+ "budgets": [
+  200,
+  300
+ ],
+ "n_pool": 904,
+ "design": "per_target",
+ "history_per_target_at_k3": 50,
+ "stl": {
+  "recall": {
+   "200": 0.7,
+   "300": 0.7
+  }
+ },
+ "stl_invariance_max_drift": 0.0,
+ "subsets": {
+  "0": {
+   "auxiliary_columns": [
+    0
+   ],
+   "auxiliary_targets": [
+    "JAK1"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.727508456285849
+   ],
+   "mt": {
+    "recall": {
+     "200": 0.7,
+     "300": 0.8
+    }
+   }
+  },
+  "2": {
+   "auxiliary_columns": [
+    2
+   ],
+   "auxiliary_targets": [
+    "JAK3"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.5497006426676043
+   ],
+   "mt": {
+    "recall": {
+     "200": 0.8,
+     "300": 0.8
+    }
+   }
+  },
+  "3": {
+   "auxiliary_columns": [
+    3
+   ],
+   "auxiliary_targets": [
+    "TYK2"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.5513911016068979
+   ],
+   "mt": {
+    "recall": {
+     "200": 0.6,
+     "300": 0.7
+    }
+   }
+  },
+  "02": {
+   "auxiliary_columns": [
+    0,
+    2
+   ],
+   "auxiliary_targets": [
+    "JAK1",
+    "JAK3"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.727508456285849,
+    0.5497006426676043
+   ],
+   "mt": {
+    "recall": {
+     "200": 0.8,
+     "300": 0.8
+    }
+   }
+  },
+  "03": {
+   "auxiliary_columns": [
+    0,
+    3
+   ],
+   "auxiliary_targets": [
+    "JAK1",
+    "TYK2"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.727508456285849,
+    0.5513911016068979
+   ],
+   "mt": {
+    "recall": {
+     "200": 0.6,
+     "300": 0.8
+    }
+   }
+  },
+  "23": {
+   "auxiliary_columns": [
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "JAK3",
+    "TYK2"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.5497006426676043,
+    0.5513911016068979
+   ],
+   "mt": {
+    "recall": {
+     "200": 0.9,
+     "300": 0.9
+    }
+   }
+  },
+  "023": {
+   "auxiliary_columns": [
+    0,
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "JAK1",
+    "JAK3",
+    "TYK2"
+   ],
+   "n_auxiliary": 3,
+   "history_per_target": 50,
+   "history_rows": 150,
+   "coupling": [
+    0.727508456285849,
+    0.5497006426676043,
+    0.5513911016068979
+   ],
+   "mt": {
+    "recall": {
+     "200": 0.6,
+     "300": 0.6
+    }
+   }
+  }
+ },
+ "seconds": 161.87619679991622
+}

@@ -49,6 +49,18 @@ CHECKS = (
     # from, so they are checked in the package rather than described in it.
     ("summaries", ["scripts/summaries.py", "--json", "results/summaries.json",
                    "--tex-dir", "report/generated"]),
+    # Supplement S8.4. The simulation is deterministic and takes seconds, and
+    # the numbers it reports were typed into the prose with nothing in the
+    # package that produced them. Running it here gives a reviewer who asks
+    # where they come from a command rather than a description.
+    ("synthetic_separation", ["scripts/synthetic_separation.py",
+                              "--json", "results/synthetic_separation.json",
+                              "--tex-dir", "report/generated"]),
+    # The paper was rejected once with a reproduction failure against it. An
+    # audit that is not in this list is an audit a reviewer never runs, so the
+    # manuscript-against-artefacts comparison is captured here with the rest.
+    ("family_inference", ["scripts/family_inference_audit.py",
+                          "--out", "results/family_inference_audit.json"]),
     ("block_level_mt", ["scripts/block_level.py", "results/winleak_*.json",
                         "--arm", "mt", "--against", "results/win32_*.json"]),
     ("block_level_pooled", ["scripts/block_level.py", "results/winleak_*.json",
@@ -57,6 +69,15 @@ CHECKS = (
 )
 
 # Artefact groups the manuscript draws numbers from, plus the derived files.
+# The manuscript itself. ``tables`` and ``family_inference`` compare rendered
+# numbers against it, so without these the package lists commands in its own
+# README that cannot run inside it. Sources and the table of contents are what
+# the checks read; the figures, bibliography and build script are here so the
+# document can also be rebuilt. Editor backups and regenerable build noise
+# (.aux, .log, .blg, .out) are left behind.
+REPORT_SUFFIXES = (".tex", ".toc", ".bib", ".pdf", ".png", ".sh")
+
+
 ARTEFACT_GLOBS = (
     "results/auxq_*.json", "results/sdref_*.json", "results/sdscale_*.json",
     "results/shuf_*.json", "results/win32_*.json", "results/winleak_*.json",
@@ -69,6 +90,19 @@ ARTEFACT_GLOBS = (
     "results/selection_diagnosis_*.json", "results/scale_protocol_*.json",
     "results/null_mechanism_*.json", "results/mech_*.json",
     "results/summaries.json", "results/experiment_inventory.json",
+    "results/synthetic_separation.json",
+    # the uniform-history reference arms the family audit reads. The existing
+    # sdref_* pattern does not match these: sdrefu_ is a different prefix, not
+    # a longer one, so leaving it out made the audit see partial coverage.
+    "results/sdrefu_*.json",
+    "results/gain_decomposition.json",
+    # the derived crossed summary only. The 958 raw campaign artefacts behind
+    # it stay in the repository; this is the file the macros are computed from.
+    "results/crossed_auxiliary_v1/full/summary.json",
+    "results/family_inference_audit.json",
+    # the reviewed pairing of each hand-typed Supplement~SX.Y number with the
+    # section it denotes; the audit fails if a section moves out from under one
+    "results/supplement_citations.json",
     "results/preprocessing_audit.json", "results/degradation_audit.json",
 )
 
@@ -85,6 +119,9 @@ below at build time; `MANIFEST.sha256` covers every file in this package.
 
     scripts/            the audit scripts and the campaign driver
     src/molbo/          the library they import (surrogate, metrics, audit)
+    report/             the manuscript sources, its table of contents, the
+                        figures and the build script; the checks that compare
+                        rendered numbers against the prose read these
     results/            every campaign artefact the manuscript cites
     results/audited/    re-runs of the artefacts that were executed without
                         the runtime audit; same parameters, audit enabled
@@ -108,6 +145,8 @@ Each exits nonzero on a mismatch.
 | `inventory` | every campaign artefact | seeds per target x held-out targets equals the stored per-campaign array length; artefacts within a group agree on protocol; groups recorded under both history designs are split |
 | `degradation` | the degradation operator | the two closed forms for the variance ratio and the achieved correlation describe the implementation; the achieved values are reported as mean and as per-draw spread |
 | `tables` | the stored artefacts | the null-control, history-design and decision-rule tables, with zero counts, tie counts and exactness for every signed-rank test |
+| `family_inference` | the stored artefacts and the rendered macros | every number the manuscript renders through a generated macro, re-derived and compared: the per-family null comparison, the crossed control cells and their interaction, the gain decomposition and its additivity, the Holm-adjusted confirmatory pair, Supplement S8.4, and the hand-typed `Supplement~SX.Y` section numbers against the built table of contents |
+| `synthetic_separation` | nothing but a seed | the Supplement S8.4 simulation, re-run from `revision_suite.synthetic`; it writes the artefact and the macros the prose renders from |
 | `block_level_*` | the window grid | the between-design contrast at campaign, configuration and block level, with the signed-rank floor |
 
 ## Known limitations of this package
@@ -118,6 +157,15 @@ Each exits nonzero on a mismatch.
   output is in `outputs/` and its products in `results/audited/`.
 * The DOCKSTRING and KIBA analyses in the appendix draw on artefacts that are
   included, but their upstream libraries are not.
+* The crossed auxiliary campaigns are not copied in here. They are version
+  controlled in the repository under `results/crossed_auxiliary_v1/`, so they
+  already travel with it, and duplicating about 176 MB into this package would
+  add size and nothing else. The C1 and C2 contrasts, their interaction and
+  the Holm-adjusted probabilities the manuscript reports are all computed from
+  those files by `scripts/summarize_crossed_auxiliary.py`.
+* Rebuilding the PDF needs a LaTeX installation, which is not included. The
+  sources, figures and `report/build.sh` are, and `outputs/` holds what every
+  check printed at build time, captured rather than transcribed.
 """
 
 
@@ -170,6 +218,16 @@ def main(argv=None) -> int:
             shutil.copy2(f, target)
             n += 1
     print(f"  results/           {n:>4} artefacts")
+
+    n = 0
+    for f in sorted((ROOT / "report").rglob("*")):
+        if (f.is_file() and f.suffix in REPORT_SUFFIXES
+                and "__pycache__" not in f.parts):
+            target = out / "report" / f.relative_to(ROOT / "report")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, target)
+            n += 1
+    print(f"  report/            {n:>4} files")
 
     n = copy_tree(ROOT / "data" / "bindingdb", out / "data" / "bindingdb",
                   "*.csv")

@@ -1,0 +1,41 @@
+{
+  "generated_by": "scripts/synthetic_separation.py",
+  "simulation": "revision_suite.synthetic",
+  "units": "hits in the top-10 per batch, mean over seeds",
+  "seeds": 24,
+  "strengths": [
+    0.25,
+    0.75
+  ],
+  "loadings": [
+    -0.8,
+    0.0,
+    0.8
+  ],
+  "cells": {
+    "0.25|-0.8": {
+      "measured": 0.9583333333333334,
+      "permuted": 1.0833333333333333
+    },
+    "0.25|0": {
+      "measured": 1.1666666666666667,
+      "permuted": 0.9583333333333334
+    },
+    "0.25|0.8": {
+      "measured": 1.4583333333333333,
+      "permuted": 0.9583333333333334
+    },
+    "0.75|-0.8": {
+      "measured": 3.25,
+      "permuted": 2.8333333333333335
+    },
+    "0.75|0": {
+      "measured": 3.0416666666666665,
+      "permuted": 2.7916666666666665
+    },
+    "0.75|0.8": {
+      "measured": 3.125,
+      "permuted": 2.625
+    }
+  }
+}

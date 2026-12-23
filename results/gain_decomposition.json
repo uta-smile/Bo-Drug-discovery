@@ -1,0 +1,2259 @@
+{
+  "generated_by": "scripts/decompose_gain.py",
+  "units": "Recall@10 percentage points relative to stl",
+  "primary_source": "results/crossed_auxiliary_v1/full",
+  "primary_audit": {
+    "code_hash": "43b6468f09f86f2dbdbd4eb8da69761364bab68386509653d4725bcd56d607e5",
+    "checkpoints": 896,
+    "permutation_scope": "history",
+    "has_uninformative_arm": true,
+    "max_uninformative_correlation": 0.26497002714297435,
+    "history_per_target": {
+      "cathepsin": 20,
+      "cyp": 50,
+      "dpp": 50,
+      "hdac": 50,
+      "jak": 50,
+      "mmp": 50,
+      "pi3k": 50
+    }
+  },
+  "primary_ladder": {
+    "unpaired": "D(PP), permutation within the observed history",
+    "pairing": "D(MM) - D(PP)",
+    "total": "D(MM)"
+  },
+  "legacy_split_of_unpaired": {
+    "uninformative": "D(mt, q0)",
+    "distribution": "D(mt, shuf) - D(mt, q0)",
+    "note": "Computed from the legacy campaign artefacts, whose permutation was taken over the full auxiliary column rather than within the observed history. The crossed control has no arm whose auxiliary values carry no information, so this split has no counterpart there; the rung it splits is reported from the verified runs."
+  },
+  "supplementary_subsplit": {
+    "coverage": "D(stl_avoid), under one avoidance policy",
+    "acquisition": "D(mt, q0) - D(stl_avoid)",
+    "caveat": "The split of the uninformative rung into coverage and acquisition depends on how strictly the value-free arm avoids the assayed compounds, which is a tuning choice and not a property of the data; their sum is invariant to it. See the avoidance-weight table.",
+    "note": "Computed from the legacy campaign artefacts, whose permutation was taken over the full auxiliary column rather than within the observed history. The crossed control has no arm whose auxiliary values carry no information, so this split has no counterpart there; the rung it splits is reported from the verified runs."
+  },
+  "shared_arms_max_difference": {
+    "stl": 0.0,
+    "measured": 0.0
+  },
+  "provenance_migration": {
+    "total": {
+      "legacy": 10.597098214285714,
+      "legacy_ci95": [
+        3.5339736703964597,
+        17.660222758174967
+      ],
+      "verified": 10.597098214285714,
+      "verified_ci95": [
+        3.5339736703964597,
+        17.660222758174967
+      ],
+      "difference": 0.0
+    },
+    "pairing": {
+      "legacy": 12.159598214285714,
+      "legacy_ci95": [
+        4.762314306932392,
+        19.556882121639035
+      ],
+      "verified": 12.014508928571429,
+      "verified_ci95": [
+        3.701347250296939,
+        20.32767060684592
+      ],
+      "difference": -0.1450892857142847
+    },
+    "distribution": {
+      "legacy": -0.5970982142857143,
+      "legacy_ci95": [
+        -1.4331593567976837,
+        0.2389629282262551
+      ],
+      "verified": -0.16183035714285715,
+      "verified_ci95": [
+        -1.4914120501193386,
+        1.1677513358336242
+      ],
+      "difference": 0.43526785714285715
+    },
+    "uninformative": {
+      "legacy": -0.9654017857142857,
+      "legacy_ci95": [
+        -2.244329895733803,
+        0.31352632430523164
+      ],
+      "verified": -1.2555803571428572,
+      "verified_ci95": [
+        -2.8969228555084756,
+        0.3857621412227612
+      ],
+      "difference": -0.2901785714285715
+    },
+    "unpaired": {
+      "legacy": -1.5625,
+      "legacy_ci95": [
+        -3.1014615520415756,
+        -0.02353844795842419
+      ],
+      "verified": -1.4174107142857142,
+      "verified_ci95": [
+        -3.2320059542266732,
+        0.39718452565524487
+      ],
+      "difference": 0.1450892857142858
+    }
+  },
+  "provenance_migration_by_family": {
+    "cathepsin": {
+      "legacy": {
+        "pairing": 7.9296875,
+        "unpaired": -2.6953125,
+        "total": 5.234375,
+        "uninformative": -2.8125,
+        "distribution": 0.1171875
+      },
+      "verified": {
+        "uninformative": -3.59375,
+        "distribution": 0.7421875,
+        "pairing": 8.0859375,
+        "unpaired": -2.8515625,
+        "total": 5.234375
+      },
+      "difference": {
+        "pairing": 0.15625,
+        "unpaired": -0.15625,
+        "total": 0.0,
+        "uninformative": -0.78125,
+        "distribution": 0.625
+      }
+    },
+    "cyp": {
+      "legacy": {
+        "pairing": 17.96875,
+        "unpaired": -2.4609375,
+        "total": 15.5078125,
+        "uninformative": -1.640625,
+        "distribution": -0.8203125
+      },
+      "verified": {
+        "uninformative": -2.265625,
+        "distribution": -0.1171875,
+        "pairing": 17.890625,
+        "unpaired": -2.3828125,
+        "total": 15.5078125
+      },
+      "difference": {
+        "pairing": -0.078125,
+        "unpaired": 0.078125,
+        "total": 0.0,
+        "uninformative": -0.625,
+        "distribution": 0.703125
+      }
+    },
+    "dpp": {
+      "legacy": {
+        "pairing": 6.4453125,
+        "unpaired": -2.578125,
+        "total": 3.8671875,
+        "uninformative": -1.8359375,
+        "distribution": -0.7421875
+      },
+      "verified": {
+        "uninformative": -2.0703125,
+        "distribution": 0.859375,
+        "pairing": 5.078125,
+        "unpaired": -1.2109375,
+        "total": 3.8671875
+      },
+      "difference": {
+        "pairing": -1.3671875,
+        "unpaired": 1.3671875,
+        "total": 0.0,
+        "uninformative": -0.234375,
+        "distribution": 1.6015625
+      }
+    },
+    "hdac": {
+      "legacy": {
+        "pairing": 23.984375,
+        "unpaired": -0.78125,
+        "total": 23.203125,
+        "uninformative": -1.09375,
+        "distribution": 0.3125
+      },
+      "verified": {
+        "uninformative": -1.6796875,
+        "distribution": -1.6796875,
+        "pairing": 26.5625,
+        "unpaired": -3.359375,
+        "total": 23.203125
+      },
+      "difference": {
+        "pairing": 2.578125,
+        "unpaired": -2.578125,
+        "total": 0.0,
+        "uninformative": -0.5859375,
+        "distribution": -1.9921875
+      }
+    },
+    "jak": {
+      "legacy": {
+        "pairing": 4.8046875,
+        "unpaired": 1.5625,
+        "total": 6.3671875,
+        "uninformative": 1.4453125,
+        "distribution": 0.1171875
+      },
+      "verified": {
+        "uninformative": 1.9140625,
+        "distribution": 0.078125,
+        "pairing": 4.375,
+        "unpaired": 1.9921875,
+        "total": 6.3671875
+      },
+      "difference": {
+        "pairing": -0.4296875,
+        "unpaired": 0.4296875,
+        "total": 0.0,
+        "uninformative": 0.46875,
+        "distribution": -0.0390625
+      }
+    },
+    "mmp": {
+      "legacy": {
+        "pairing": 19.2578125,
+        "unpaired": -3.1640625,
+        "total": 16.09375,
+        "uninformative": -0.859375,
+        "distribution": -2.3046875
+      },
+      "verified": {
+        "uninformative": -0.0390625,
+        "distribution": -2.5,
+        "pairing": 18.6328125,
+        "unpaired": -2.5390625,
+        "total": 16.09375
+      },
+      "difference": {
+        "pairing": -0.625,
+        "unpaired": 0.625,
+        "total": 0.0,
+        "uninformative": 0.8203125,
+        "distribution": -0.1953125
+      }
+    },
+    "pi3k": {
+      "legacy": {
+        "pairing": 4.7265625,
+        "unpaired": -0.8203125,
+        "total": 3.90625,
+        "uninformative": 0.0390625,
+        "distribution": -0.859375
+      },
+      "verified": {
+        "uninformative": -1.0546875,
+        "distribution": 1.484375,
+        "pairing": 3.4765625,
+        "unpaired": 0.4296875,
+        "total": 3.90625
+      },
+      "difference": {
+        "pairing": -1.25,
+        "unpaired": 1.25,
+        "total": 0.0,
+        "uninformative": -1.09375,
+        "distribution": 2.34375
+      }
+    }
+  },
+  "families": [
+    "cathepsin",
+    "cyp",
+    "dpp",
+    "hdac",
+    "jak",
+    "mmp",
+    "pi3k"
+  ],
+  "n_families": 7,
+  "n_cells": 14,
+  "additivity_residual_max": {
+    "primary 2-way (verified)": 0.0,
+    "legacy 3-way": 0.0,
+    "sub-split of the uninformative rung": 0.0
+  },
+  "value_free_max_drift": {
+    "stl": 0.0,
+    "stl_avoid": 0.0
+  },
+  "cells": {
+    "cathepsin_b37": {
+      "family": "cathepsin",
+      "budget": 37,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": -3.828125,
+          "sem": 1.7507067391459774,
+          "ci95": [
+            -7.292457694957994,
+            -0.36379230504200644
+          ]
+        },
+        "distribution": {
+          "mean": 0.15625,
+          "sem": 1.6857743984123497,
+          "ci95": [
+            -3.179593310680309,
+            3.492093310680309
+          ]
+        },
+        "pairing": {
+          "mean": 8.828125,
+          "sem": 2.0620931170776493,
+          "ci95": [
+            4.747614857550448,
+            12.908635142449551
+          ]
+        },
+        "unpaired": {
+          "mean": -3.671875,
+          "sem": 1.6183278139063157,
+          "ci95": [
+            -6.874253691710782,
+            -0.4694963082892176
+          ]
+        },
+        "total": {
+          "mean": 5.15625,
+          "sem": 1.6034855880250178,
+          "ci95": [
+            1.983241394801602,
+            8.329258605198397
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": -3.046875
+        },
+        "distribution": {
+          "mean": 0.078125
+        },
+        "pairing": {
+          "mean": 8.125
+        },
+        "total": {
+          "mean": 5.15625
+        },
+        "coverage": {
+          "mean": -4.0625
+        },
+        "acquisition": {
+          "mean": 1.015625
+        }
+      }
+    },
+    "cathepsin_b55": {
+      "family": "cathepsin",
+      "budget": 55,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": -3.359375,
+          "sem": 1.341518559010015,
+          "ci95": [
+            -6.013998130735441,
+            -0.7047518692645593
+          ]
+        },
+        "distribution": {
+          "mean": 1.328125,
+          "sem": 1.5856885386510338,
+          "ci95": [
+            -1.8096664562370868,
+            4.465916456237087
+          ]
+        },
+        "pairing": {
+          "mean": 7.34375,
+          "sem": 1.6507438932440963,
+          "ci95": [
+            4.077225737257139,
+            10.61027426274286
+          ]
+        },
+        "unpaired": {
+          "mean": -2.03125,
+          "sem": 1.382537389500241,
+          "ci95": [
+            -4.767041993800165,
+            0.7045419938001651
+          ]
+        },
+        "total": {
+          "mean": 5.3125,
+          "sem": 1.2594988496867334,
+          "ci95": [
+            2.8201790723041187,
+            7.804820927695881
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": -2.578125
+        },
+        "distribution": {
+          "mean": 0.15625
+        },
+        "pairing": {
+          "mean": 7.734375
+        },
+        "total": {
+          "mean": 5.3125
+        },
+        "coverage": {
+          "mean": -12.03125
+        },
+        "acquisition": {
+          "mean": 9.453125
+        }
+      }
+    },
+    "cyp_b74": {
+      "family": "cyp",
+      "budget": 74,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": -2.109375,
+          "sem": 1.7349335395593664,
+          "ci95": [
+            -5.542495379491241,
+            1.3237453794912408
+          ]
+        },
+        "distribution": {
+          "mean": -0.15625,
+          "sem": 1.9115028632880116,
+          "ci95": [
+            -3.938769206514756,
+            3.626269206514756
+          ]
+        },
+        "pairing": {
+          "mean": 22.03125,
+          "sem": 2.1056009362311463,
+          "ci95": [
+            17.86464573509719,
+            26.19785426490281
+          ]
+        },
+        "unpaired": {
+          "mean": -2.265625,
+          "sem": 1.7047541059885565,
+          "ci95": [
+            -5.6390257267950545,
+            1.107775726795055
+          ]
+        },
+        "total": {
+          "mean": 19.765625,
+          "sem": 2.1805354365915033,
+          "ci95": [
+            15.450738881960916,
+            24.080511118039084
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": -0.546875
+        },
+        "distribution": {
+          "mean": -1.25
+        },
+        "pairing": {
+          "mean": 21.5625
+        },
+        "total": {
+          "mean": 19.765625
+        },
+        "coverage": {
+          "mean": -6.953125
+        },
+        "acquisition": {
+          "mean": 6.40625
+        }
+      }
+    },
+    "cyp_b111": {
+      "family": "cyp",
+      "budget": 111,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": -2.421875,
+          "sem": 1.5117082986449233,
+          "ci95": [
+            -5.41327291213099,
+            0.5695229121309899
+          ]
+        },
+        "distribution": {
+          "mean": -0.078125,
+          "sem": 1.7201335474714776,
+          "ci95": [
+            -3.4819588660342786,
+            3.3257088660342786
+          ]
+        },
+        "pairing": {
+          "mean": 13.75,
+          "sem": 1.6894764599311283,
+          "ci95": [
+            10.40683097766766,
+            17.09316902233234
+          ]
+        },
+        "unpaired": {
+          "mean": -2.5,
+          "sem": 1.6821784713426868,
+          "ci95": [
+            -5.828727619949493,
+            0.8287276199494937
+          ]
+        },
+        "total": {
+          "mean": 11.25,
+          "sem": 1.6563823116070528,
+          "ci95": [
+            7.972318324855694,
+            14.527681675144306
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": -2.734375
+        },
+        "distribution": {
+          "mean": -0.390625
+        },
+        "pairing": {
+          "mean": 14.375
+        },
+        "total": {
+          "mean": 11.25
+        },
+        "coverage": {
+          "mean": -16.40625
+        },
+        "acquisition": {
+          "mean": 13.671875
+        }
+      }
+    },
+    "dpp_b66": {
+      "family": "dpp",
+      "budget": 66,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": -2.578125,
+          "sem": 1.2947030835987523,
+          "ci95": [
+            -5.140108753465233,
+            -0.016141246534767006
+          ]
+        },
+        "distribution": {
+          "mean": 0.546875,
+          "sem": 1.1490142222565545,
+          "ci95": [
+            -1.7268167886526768,
+            2.820566788652677
+          ]
+        },
+        "pairing": {
+          "mean": 6.71875,
+          "sem": 1.2505381469544177,
+          "ci95": [
+            4.244160685915491,
+            9.19333931408451
+          ]
+        },
+        "unpaired": {
+          "mean": -2.03125,
+          "sem": 1.25176732837607,
+          "ci95": [
+            -4.508271642293369,
+            0.4457716422933693
+          ]
+        },
+        "total": {
+          "mean": 4.6875,
+          "sem": 1.234836671115135,
+          "ci95": [
+            2.243981073029927,
+            7.131018926970073
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": -2.96875
+        },
+        "distribution": {
+          "mean": -0.625
+        },
+        "pairing": {
+          "mean": 8.28125
+        },
+        "total": {
+          "mean": 4.6875
+        },
+        "coverage": {
+          "mean": -24.53125
+        },
+        "acquisition": {
+          "mean": 21.5625
+        }
+      }
+    },
+    "dpp_b99": {
+      "family": "dpp",
+      "budget": 99,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": -1.5625,
+          "sem": 0.7719674922269188,
+          "ci95": [
+            -3.0900843537742,
+            -0.03491564622579957
+          ]
+        },
+        "distribution": {
+          "mean": 1.171875,
+          "sem": 0.6526472982706361,
+          "ci95": [
+            -0.11959622308897466,
+            2.4633462230889744
+          ]
+        },
+        "pairing": {
+          "mean": 3.4375,
+          "sem": 0.8183842048163645,
+          "ci95": [
+            1.8180653486171166,
+            5.056934651382884
+          ]
+        },
+        "unpaired": {
+          "mean": -0.390625,
+          "sem": 0.7473900103914113,
+          "ci95": [
+            -1.8695749526042935,
+            1.0883249526042935
+          ]
+        },
+        "total": {
+          "mean": 3.046875,
+          "sem": 0.8560130193209956,
+          "ci95": [
+            1.3529797154076424,
+            4.740770284592358
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": -0.703125
+        },
+        "distribution": {
+          "mean": -0.859375
+        },
+        "pairing": {
+          "mean": 4.609375
+        },
+        "total": {
+          "mean": 3.046875
+        },
+        "coverage": {
+          "mean": -34.765625
+        },
+        "acquisition": {
+          "mean": 34.0625
+        }
+      }
+    },
+    "hdac_b83": {
+      "family": "hdac",
+      "budget": 83,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": -2.5,
+          "sem": 1.6563823116070528,
+          "ci95": [
+            -5.777681675144306,
+            0.7776816751443056
+          ]
+        },
+        "distribution": {
+          "mean": -1.953125,
+          "sem": 1.9499728500722004,
+          "ci95": [
+            -5.81176936786307,
+            1.9055193678630697
+          ]
+        },
+        "pairing": {
+          "mean": 27.96875,
+          "sem": 2.046336314131061,
+          "ci95": [
+            23.91941972702562,
+            32.01808027297438
+          ]
+        },
+        "unpaired": {
+          "mean": -4.453125,
+          "sem": 1.4955996551942388,
+          "ci95": [
+            -7.412646813793213,
+            -1.4936031862067876
+          ]
+        },
+        "total": {
+          "mean": 23.515625,
+          "sem": 2.0857297876101333,
+          "ci95": [
+            19.388342152165436,
+            27.642907847834564
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": -2.65625
+        },
+        "distribution": {
+          "mean": 0.9375
+        },
+        "pairing": {
+          "mean": 25.234375
+        },
+        "total": {
+          "mean": 23.515625
+        },
+        "coverage": {
+          "mean": -9.375
+        },
+        "acquisition": {
+          "mean": 6.71875
+        }
+      }
+    },
+    "hdac_b125": {
+      "family": "hdac",
+      "budget": 125,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": -0.859375,
+          "sem": 1.663894550644472,
+          "ci95": [
+            -4.151922040500908,
+            2.4331720405009083
+          ]
+        },
+        "distribution": {
+          "mean": -1.40625,
+          "sem": 1.6591074370566994,
+          "ci95": [
+            -4.689324206618583,
+            1.8768242066185823
+          ]
+        },
+        "pairing": {
+          "mean": 25.15625,
+          "sem": 1.5368840189477053,
+          "ci95": [
+            22.115033880733648,
+            28.197466119266352
+          ]
+        },
+        "unpaired": {
+          "mean": -2.265625,
+          "sem": 1.5733964299134435,
+          "ci95": [
+            -5.379092591344452,
+            0.8478425913444516
+          ]
+        },
+        "total": {
+          "mean": 22.890625,
+          "sem": 1.492897982679323,
+          "ci95": [
+            19.936449308555673,
+            25.844800691444327
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": 0.46875
+        },
+        "distribution": {
+          "mean": -0.3125
+        },
+        "pairing": {
+          "mean": 22.734375
+        },
+        "total": {
+          "mean": 22.890625
+        },
+        "coverage": {
+          "mean": -9.84375
+        },
+        "acquisition": {
+          "mean": 10.3125
+        }
+      }
+    },
+    "jak_b200": {
+      "family": "jak",
+      "budget": 200,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": 0.9375,
+          "sem": 1.2422867337052896,
+          "ci95": [
+            -1.5207612563582296,
+            3.3957612563582296
+          ]
+        },
+        "distribution": {
+          "mean": 0.390625,
+          "sem": 1.1224399116175123,
+          "ci95": [
+            -1.8304810236388782,
+            2.611731023638878
+          ]
+        },
+        "pairing": {
+          "mean": 3.125,
+          "sem": 1.3573491273593934,
+          "ci95": [
+            0.4390510313693605,
+            5.8109489686306395
+          ]
+        },
+        "unpaired": {
+          "mean": 1.328125,
+          "sem": 1.1222686317307153,
+          "ci95": [
+            -0.8926420916529825,
+            3.5488920916529825
+          ]
+        },
+        "total": {
+          "mean": 4.453125,
+          "sem": 1.4496495034827674,
+          "ci95": [
+            1.584530244036007,
+            7.3217197559639935
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": 0.703125
+        },
+        "distribution": {
+          "mean": 0.234375
+        },
+        "pairing": {
+          "mean": 3.515625
+        },
+        "total": {
+          "mean": 4.453125
+        },
+        "coverage": {
+          "mean": -8.28125
+        },
+        "acquisition": {
+          "mean": 8.984375
+        }
+      }
+    },
+    "jak_b300": {
+      "family": "jak",
+      "budget": 300,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": 2.890625,
+          "sem": 0.8744538773076518,
+          "ci95": [
+            1.1602385853869661,
+            4.621011414613034
+          ]
+        },
+        "distribution": {
+          "mean": -0.234375,
+          "sem": 0.8110400553201188,
+          "ci95": [
+            -1.8392769048939344,
+            1.3705269048939344
+          ]
+        },
+        "pairing": {
+          "mean": 5.625,
+          "sem": 0.86453243928882,
+          "ci95": [
+            3.914246320750974,
+            7.335753679249025
+          ]
+        },
+        "unpaired": {
+          "mean": 2.65625,
+          "sem": 0.957283870623909,
+          "ci95": [
+            0.7619579765534494,
+            4.550542023446551
+          ]
+        },
+        "total": {
+          "mean": 8.28125,
+          "sem": 1.076030538590943,
+          "ci95": [
+            6.151979750299409,
+            10.41052024970059
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": 2.1875
+        },
+        "distribution": {
+          "mean": 0.0
+        },
+        "pairing": {
+          "mean": 6.09375
+        },
+        "total": {
+          "mean": 8.28125
+        },
+        "coverage": {
+          "mean": -8.28125
+        },
+        "acquisition": {
+          "mean": 10.46875
+        }
+      }
+    },
+    "mmp_b55": {
+      "family": "mmp",
+      "budget": 55,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": 0.46875,
+          "sem": 1.943022593466291,
+          "ci95": [
+            -3.376141064320098,
+            4.313641064320098
+          ]
+        },
+        "distribution": {
+          "mean": -2.578125,
+          "sem": 2.090608963546183,
+          "ci95": [
+            -6.715062856490073,
+            1.5588128564900732
+          ]
+        },
+        "pairing": {
+          "mean": 19.140625,
+          "sem": 2.4098595453719445,
+          "ci95": [
+            14.371947855727857,
+            23.909302144272143
+          ]
+        },
+        "unpaired": {
+          "mean": -2.109375,
+          "sem": 1.499066079630061,
+          "ci95": [
+            -5.075756242182388,
+            0.8570062421823885
+          ]
+        },
+        "total": {
+          "mean": 17.03125,
+          "sem": 2.2983630317015034,
+          "ci95": [
+            12.483204335030191,
+            21.57929566496981
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": -0.625
+        },
+        "distribution": {
+          "mean": -1.09375
+        },
+        "pairing": {
+          "mean": 18.75
+        },
+        "total": {
+          "mean": 17.03125
+        },
+        "coverage": {
+          "mean": -12.578125
+        },
+        "acquisition": {
+          "mean": 11.953125
+        }
+      }
+    },
+    "mmp_b82": {
+      "family": "mmp",
+      "budget": 82,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": -0.546875,
+          "sem": 1.5180532439449452,
+          "ci95": [
+            -3.5508284138372943,
+            2.4570784138372943
+          ]
+        },
+        "distribution": {
+          "mean": -2.421875,
+          "sem": 1.3842570180435976,
+          "ci95": [
+            -5.161069828354192,
+            0.3173198283541918
+          ]
+        },
+        "pairing": {
+          "mean": 18.125,
+          "sem": 1.8585234063547609,
+          "ci95": [
+            14.447317577802709,
+            21.80268242219729
+          ]
+        },
+        "unpaired": {
+          "mean": -2.96875,
+          "sem": 1.4854915765218337,
+          "ci95": [
+            -5.9082697502579435,
+            -0.029230249742056014
+          ]
+        },
+        "total": {
+          "mean": 15.15625,
+          "sem": 1.795336447615821,
+          "ci95": [
+            11.603603166093787,
+            18.708896833906213
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": -1.09375
+        },
+        "distribution": {
+          "mean": -3.515625
+        },
+        "pairing": {
+          "mean": 19.765625
+        },
+        "total": {
+          "mean": 15.15625
+        },
+        "coverage": {
+          "mean": -25.78125
+        },
+        "acquisition": {
+          "mean": 24.6875
+        }
+      }
+    },
+    "pi3k_b130": {
+      "family": "pi3k",
+      "budget": 130,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": -2.1875,
+          "sem": 1.5124869850419407,
+          "ci95": [
+            -5.180438791984815,
+            0.8054387919848152
+          ]
+        },
+        "distribution": {
+          "mean": 2.265625,
+          "sem": 1.7439957590413269,
+          "ci95": [
+            -1.1854278764299089,
+            5.716677876429909
+          ]
+        },
+        "pairing": {
+          "mean": 4.21875,
+          "sem": 2.2666959693832145,
+          "ci95": [
+            -0.26663226344772717,
+            8.704132263447727
+          ]
+        },
+        "unpaired": {
+          "mean": 0.078125,
+          "sem": 1.6985407041042657,
+          "ci95": [
+            -3.282980525769461,
+            3.439230525769461
+          ]
+        },
+        "total": {
+          "mean": 4.296875,
+          "sem": 2.3045754134961913,
+          "ci95": [
+            -0.26346384742217044,
+            8.85721384742217
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": -0.46875
+        },
+        "distribution": {
+          "mean": -2.265625
+        },
+        "pairing": {
+          "mean": 7.03125
+        },
+        "total": {
+          "mean": 4.296875
+        },
+        "coverage": {
+          "mean": -12.34375
+        },
+        "acquisition": {
+          "mean": 11.875
+        }
+      }
+    },
+    "pi3k_b195": {
+      "family": "pi3k",
+      "budget": 195,
+      "n_campaigns": 128,
+      "components": {
+        "uninformative": {
+          "mean": 0.078125,
+          "sem": 0.5142661347563957,
+          "ci95": [
+            -0.9395148734920862,
+            1.0957648734920862
+          ]
+        },
+        "distribution": {
+          "mean": 0.703125,
+          "sem": 0.629253183364698,
+          "ci95": [
+            -0.5420534915160213,
+            1.9483034915160213
+          ]
+        },
+        "pairing": {
+          "mean": 2.734375,
+          "sem": 0.6628763578691356,
+          "ci95": [
+            1.4226623139558747,
+            4.0460876860441255
+          ]
+        },
+        "unpaired": {
+          "mean": 0.78125,
+          "sem": 0.515619407628943,
+          "ci95": [
+            -0.2390677562880661,
+            1.801567756288066
+          ]
+        },
+        "total": {
+          "mean": 3.515625,
+          "sem": 0.7238709963558131,
+          "ci95": [
+            2.0832149318062987,
+            4.948035068193701
+          ]
+        }
+      },
+      "legacy_components": {
+        "uninformative": {
+          "mean": 0.546875
+        },
+        "distribution": {
+          "mean": 0.546875
+        },
+        "pairing": {
+          "mean": 2.421875
+        },
+        "total": {
+          "mean": 3.515625
+        },
+        "coverage": {
+          "mean": -18.828125
+        },
+        "acquisition": {
+          "mean": 19.375
+        }
+      }
+    }
+  },
+  "per_family": {
+    "cathepsin": {
+      "components": {
+        "uninformative": -3.59375,
+        "distribution": 0.7421875,
+        "pairing": 8.0859375,
+        "unpaired": -2.8515625,
+        "total": 5.234375
+      },
+      "legacy_components": {
+        "uninformative": -2.8125,
+        "distribution": 0.1171875,
+        "pairing": 7.9296875,
+        "total": 5.234375,
+        "coverage": -8.046875,
+        "acquisition": 5.234375
+      },
+      "total_ci95": [
+        3.230584514191675,
+        7.2381654858083255
+      ],
+      "total_clearly_positive": true,
+      "pct_of_total": {
+        "uninformative": -68.65671641791045,
+        "distribution": 14.17910447761194,
+        "pairing": 154.47761194029852
+      }
+    },
+    "cyp": {
+      "components": {
+        "uninformative": -2.265625,
+        "distribution": -0.1171875,
+        "pairing": 17.890625,
+        "unpaired": -2.3828125,
+        "total": 15.5078125
+      },
+      "legacy_components": {
+        "uninformative": -1.640625,
+        "distribution": -0.8203125,
+        "pairing": 17.96875,
+        "total": 15.5078125,
+        "coverage": -11.6796875,
+        "acquisition": 10.0390625
+      },
+      "total_ci95": [
+        12.766063266030486,
+        18.249561733969514
+      ],
+      "total_clearly_positive": true,
+      "pct_of_total": {
+        "uninformative": -14.6095717884131,
+        "distribution": -0.7556675062972292,
+        "pairing": 115.36523929471032
+      }
+    },
+    "dpp": {
+      "components": {
+        "uninformative": -2.0703125,
+        "distribution": 0.859375,
+        "pairing": 5.078125,
+        "unpaired": -1.2109375,
+        "total": 3.8671875
+      },
+      "legacy_components": {
+        "uninformative": -1.8359375,
+        "distribution": -0.7421875,
+        "pairing": 6.4453125,
+        "total": 3.8671875,
+        "coverage": -29.6484375,
+        "acquisition": 27.8125
+      },
+      "total_ci95": [
+        2.3871611418284293,
+        5.347213858171571
+      ],
+      "total_clearly_positive": true,
+      "pct_of_total": {
+        "uninformative": -53.535353535353536,
+        "distribution": 22.22222222222222,
+        "pairing": 131.31313131313132
+      }
+    },
+    "hdac": {
+      "components": {
+        "uninformative": -1.6796875,
+        "distribution": -1.6796875,
+        "pairing": 26.5625,
+        "unpaired": -3.359375,
+        "total": 23.203125
+      },
+      "legacy_components": {
+        "uninformative": -1.09375,
+        "distribution": 0.3125,
+        "pairing": 23.984375,
+        "total": 23.203125,
+        "coverage": -9.609375,
+        "acquisition": 8.515625
+      },
+      "total_ci95": [
+        20.68218728958333,
+        25.72406271041667
+      ],
+      "total_clearly_positive": true,
+      "pct_of_total": {
+        "uninformative": -7.239057239057239,
+        "distribution": -7.239057239057239,
+        "pairing": 114.47811447811448
+      }
+    },
+    "jak": {
+      "components": {
+        "uninformative": 1.9140625,
+        "distribution": 0.078125,
+        "pairing": 4.375,
+        "unpaired": 1.9921875,
+        "total": 6.3671875
+      },
+      "legacy_components": {
+        "uninformative": 1.4453125,
+        "distribution": 0.1171875,
+        "pairing": 4.8046875,
+        "total": 6.3671875,
+        "coverage": -8.28125,
+        "acquisition": 9.7265625
+      },
+      "total_ci95": [
+        4.577385213389805,
+        8.156989786610195
+      ],
+      "total_clearly_positive": true,
+      "pct_of_total": {
+        "uninformative": 30.061349693251532,
+        "distribution": 1.2269938650306749,
+        "pairing": 68.71165644171779
+      }
+    },
+    "mmp": {
+      "components": {
+        "uninformative": -0.0390625,
+        "distribution": -2.5,
+        "pairing": 18.6328125,
+        "unpaired": -2.5390625,
+        "total": 16.09375
+      },
+      "legacy_components": {
+        "uninformative": -0.859375,
+        "distribution": -2.3046875,
+        "pairing": 19.2578125,
+        "total": 16.09375,
+        "coverage": -19.1796875,
+        "acquisition": 18.3203125
+      },
+      "total_ci95": [
+        13.22535321912238,
+        18.96214678087762
+      ],
+      "total_clearly_positive": true,
+      "pct_of_total": {
+        "uninformative": -0.24271844660194175,
+        "distribution": -15.533980582524272,
+        "pairing": 115.77669902912622
+      }
+    },
+    "pi3k": {
+      "components": {
+        "uninformative": -1.0546875,
+        "distribution": 1.484375,
+        "pairing": 3.4765625,
+        "unpaired": 0.4296875,
+        "total": 3.90625
+      },
+      "legacy_components": {
+        "uninformative": 0.0390625,
+        "distribution": -0.859375,
+        "pairing": 4.7265625,
+        "total": 3.90625,
+        "coverage": -15.5859375,
+        "acquisition": 15.625
+      },
+      "total_ci95": [
+        1.5319098104773379,
+        6.280590189522663
+      ],
+      "total_clearly_positive": true,
+      "pct_of_total": {
+        "uninformative": -27.0,
+        "distribution": 38.0,
+        "pairing": 89.0
+      }
+    }
+  },
+  "inference": {
+    "primary_unit": "protein family",
+    "secondary_unit": "configuration",
+    "secondary_note": "two budgets on one family are not independent; reported as a secondary figure",
+    "family_level": {
+      "uninformative": {
+        "name": "Uninformative",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": -1.2555803571428572,
+        "sem": 0.6707812124893622,
+        "ci95": [
+          -2.8969228555084756,
+          0.3857621412227612
+        ],
+        "positive": 1,
+        "p": 0.109375,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.109375,
+          "approx": 0.09096894797535775,
+          "approx_cc": 0.10831938073000408,
+          "scipy_auto": 0.109375
+        },
+        "p_ttest": 0.1104002226774286,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.015625,
+        "values": [
+          -3.59375,
+          -2.265625,
+          -2.0703125,
+          -1.6796875,
+          1.9140625,
+          -0.0390625,
+          -1.0546875
+        ],
+        "source": "results/crossed_auxiliary_v1/full (code_hash 43b6468f09f8)",
+        "note": "auxiliary observations exist, values carry nothing"
+      },
+      "distribution": {
+        "name": "Distribution",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": -0.16183035714285715,
+        "sem": 0.5433713079424307,
+        "ci95": [
+          -1.4914120501193386,
+          1.1677513358336242
+        ],
+        "positive": 4,
+        "p": 0.9375,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.9375,
+          "approx": 0.8657723749926214,
+          "approx_cc": 0.932646638965876,
+          "scipy_auto": 0.9375
+        },
+        "p_ttest": 0.7758790970287168,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.015625,
+        "values": [
+          0.7421875,
+          -0.1171875,
+          0.859375,
+          -1.6796875,
+          0.078125,
+          -2.5,
+          1.484375
+        ],
+        "source": "results/crossed_auxiliary_v1/full (code_hash 43b6468f09f8)",
+        "note": "+ real marginal of the values, wrongly paired"
+      },
+      "pairing": {
+        "name": "Pairing",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": 12.014508928571429,
+        "sem": 3.3974095447633426,
+        "ci95": [
+          3.701347250296939,
+          20.32767060684592
+        ],
+        "positive": 7,
+        "p": 0.015625,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.015625,
+          "approx": 0.017960477526078766,
+          "approx_cc": 0.022494271222449652,
+          "scipy_auto": 0.015625
+        },
+        "p_ttest": 0.012272641780680264,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.015625,
+        "values": [
+          8.0859375,
+          17.890625,
+          5.078125,
+          26.5625,
+          4.375,
+          18.6328125,
+          3.4765625
+        ],
+        "source": "results/crossed_auxiliary_v1/full (code_hash 43b6468f09f8)",
+        "note": "+ values on the correct compounds"
+      },
+      "unpaired": {
+        "name": "Unpaired",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": -1.4174107142857142,
+        "sem": 0.7415858642769902,
+        "ci95": [
+          -3.2320059542266732,
+          0.39718452565524487
+        ],
+        "positive": 2,
+        "p": 0.109375,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.109375,
+          "approx": 0.09096894797535775,
+          "approx_cc": 0.10831938073000408,
+          "scipy_auto": 0.109375
+        },
+        "p_ttest": 0.1045159042219591,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.015625,
+        "values": [
+          -2.8515625,
+          -2.3828125,
+          -1.2109375,
+          -3.359375,
+          1.9921875,
+          -2.5390625,
+          0.4296875
+        ],
+        "source": "results/crossed_auxiliary_v1/full (code_hash 43b6468f09f8)",
+        "note": "the two rungs above it, combined"
+      },
+      "total": {
+        "name": "Total",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": 10.597098214285714,
+        "sem": 2.8865463790958468,
+        "ci95": [
+          3.5339736703964597,
+          17.660222758174967
+        ],
+        "positive": 7,
+        "p": 0.015625,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.015625,
+          "approx": 0.017960477526078766,
+          "approx_cc": 0.022494271222449652,
+          "scipy_auto": 0.015625
+        },
+        "p_ttest": 0.010439291889029144,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.015625,
+        "values": [
+          5.234375,
+          15.5078125,
+          3.8671875,
+          23.203125,
+          6.3671875,
+          16.09375,
+          3.90625
+        ],
+        "source": "results/crossed_auxiliary_v1/full (code_hash 43b6468f09f8)",
+        "note": "observed multitask gain"
+      }
+    },
+    "cell_level": {
+      "uninformative": {
+        "name": "UninformativeCell",
+        "unit": "configuration",
+        "n": 14,
+        "estimate": -1.2555803571428572,
+        "sem": 0.49616923866165225,
+        "ci95": [
+          -2.327488828648497,
+          -0.18367188563721748
+        ],
+        "positive": 4,
+        "p": 0.0418701171875,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.0418701171875,
+          "approx": 0.04132685891250041,
+          "approx_cc": 0.044553316911758484,
+          "scipy_auto": 0.0418701171875
+        },
+        "p_ttest": 0.0250988947041649,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.0001220703125,
+        "values": [
+          -3.828125,
+          -3.359375,
+          -2.109375,
+          -2.421875,
+          -2.578125,
+          -1.5625,
+          -2.5,
+          -0.859375,
+          0.9375,
+          2.890625,
+          0.46875,
+          -0.546875,
+          -2.1875,
+          0.078125
+        ],
+        "source": "results/crossed_auxiliary_v1/full (code_hash 43b6468f09f8)",
+        "note": "secondary figure: two budgets on one family are not independent"
+      },
+      "distribution": {
+        "name": "DistributionCell",
+        "unit": "configuration",
+        "n": 14,
+        "estimate": -0.16183035714285715,
+        "sem": 0.3870426640556611,
+        "ci95": [
+          -0.9979851972825653,
+          0.6743244829968509
+        ],
+        "positive": 7,
+        "p": 0.8752607089468505,
+        "p_method": "normal approximation with continuity correction (0 zeros, 1 ties make the exact distribution inapplicable)",
+        "p_alternatives": {
+          "exact": 0.9031982421875,
+          "approx": 0.8505820297917449,
+          "approx_cc": 0.8752607089468505,
+          "scipy_auto": 0.8505820297917449
+        },
+        "p_ttest": 0.6826834865641696,
+        "zeros": 0,
+        "ties": 1,
+        "p_floor": 0.0001220703125,
+        "values": [
+          0.15625,
+          1.328125,
+          -0.15625,
+          -0.078125,
+          0.546875,
+          1.171875,
+          -1.953125,
+          -1.40625,
+          0.390625,
+          -0.234375,
+          -2.578125,
+          -2.421875,
+          2.265625,
+          0.703125
+        ],
+        "source": "results/crossed_auxiliary_v1/full (code_hash 43b6468f09f8)",
+        "note": "secondary figure: two budgets on one family are not independent"
+      },
+      "pairing": {
+        "name": "PairingCell",
+        "unit": "configuration",
+        "n": 14,
+        "estimate": 12.014508928571429,
+        "sem": 2.3662379627597203,
+        "ci95": [
+          6.90256260009296,
+          17.126455257049898
+        ],
+        "positive": 14,
+        "p": 0.0001220703125,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.0001220703125,
+          "approx": 0.0009815397525216685,
+          "approx_cc": 0.0010970505857231026,
+          "scipy_auto": 0.0001220703125
+        },
+        "p_ttest": 0.0002119589929161434,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.0001220703125,
+        "values": [
+          8.828125,
+          7.34375,
+          22.03125,
+          13.75,
+          6.71875,
+          3.4375,
+          27.96875,
+          25.15625,
+          3.125,
+          5.625,
+          19.140625,
+          18.125,
+          4.21875,
+          2.734375
+        ],
+        "source": "results/crossed_auxiliary_v1/full (code_hash 43b6468f09f8)",
+        "note": "secondary figure: two budgets on one family are not independent"
+      },
+      "unpaired": {
+        "name": "UnpairedCell",
+        "unit": "configuration",
+        "n": 14,
+        "estimate": -1.4174107142857142,
+        "sem": 0.538648457838022,
+        "ci95": [
+          -2.5810899594509964,
+          -0.2537314691204322
+        ],
+        "positive": 4,
+        "p": 0.03820531429037617,
+        "p_method": "normal approximation with continuity correction (0 zeros, 2 ties make the exact distribution inapplicable)",
+        "p_alternatives": {
+          "exact": 0.0352783203125,
+          "approx": 0.035374183252677355,
+          "approx_cc": 0.03820531429037617,
+          "scipy_auto": 0.035374183252677355
+        },
+        "p_ttest": 0.020731355545529625,
+        "zeros": 0,
+        "ties": 2,
+        "p_floor": 0.0001220703125,
+        "values": [
+          -3.671875,
+          -2.03125,
+          -2.265625,
+          -2.5,
+          -2.03125,
+          -0.390625,
+          -4.453125,
+          -2.265625,
+          1.328125,
+          2.65625,
+          -2.109375,
+          -2.96875,
+          0.078125,
+          0.78125
+        ],
+        "source": "results/crossed_auxiliary_v1/full (code_hash 43b6468f09f8)",
+        "note": "secondary figure: two budgets on one family are not independent"
+      },
+      "total": {
+        "name": "TotalCell",
+        "unit": "configuration",
+        "n": 14,
+        "estimate": 10.597098214285714,
+        "sem": 2.02606929843398,
+        "ci95": [
+          6.220041606127387,
+          14.97415482244404
+        ],
+        "positive": 14,
+        "p": 0.0001220703125,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.0001220703125,
+          "approx": 0.0009815397525216685,
+          "approx_cc": 0.0010970505857231026,
+          "scipy_auto": 0.0001220703125
+        },
+        "p_ttest": 0.00016229436527592333,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.0001220703125,
+        "values": [
+          5.15625,
+          5.3125,
+          19.765625,
+          11.25,
+          4.6875,
+          3.046875,
+          23.515625,
+          22.890625,
+          4.453125,
+          8.28125,
+          17.03125,
+          15.15625,
+          4.296875,
+          3.515625
+        ],
+        "source": "results/crossed_auxiliary_v1/full (code_hash 43b6468f09f8)",
+        "note": "secondary figure: two budgets on one family are not independent"
+      }
+    },
+    "legacy_family_level": {
+      "uninformative": {
+        "name": "Uninformative",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": -0.9654017857142857,
+        "sem": 0.5226702831248584,
+        "ci95": [
+          -2.244329895733803,
+          0.31352632430523164
+        ],
+        "positive": 2,
+        "p": 0.15625,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.15625,
+          "approx": 0.12819017434510785,
+          "approx_cc": 0.15078556502797127,
+          "scipy_auto": 0.15625
+        },
+        "p_ttest": 0.11425522315972604,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.015625,
+        "values": [
+          -2.8125,
+          -1.640625,
+          -1.8359375,
+          -1.09375,
+          1.4453125,
+          -0.859375,
+          0.0390625
+        ],
+        "source": "coverage_*, winleak_*, sdrefu_*_q0, sdrefu_*_shuf (legacy)",
+        "note": "auxiliary observations exist, values carry nothing; Computed from the legacy campaign artefacts, whose permutation was taken over the full auxiliary column rather than within the observed history. The crossed control has no arm whose auxiliary values carry no information, so this split has no counterpart there; the rung it splits is reported from the verified runs."
+      },
+      "distribution": {
+        "name": "Distribution",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": -0.5970982142857143,
+        "sem": 0.34168012309914353,
+        "ci95": [
+          -1.4331593567976837,
+          0.2389629282262551
+        ],
+        "positive": 3,
+        "p": 0.2040841777655732,
+        "p_method": "normal approximation with continuity correction (0 zeros, 1 ties make the exact distribution inapplicable)",
+        "p_alternatives": {
+          "exact": 0.21875,
+          "approx": 0.17552335081205495,
+          "approx_cc": 0.2040841777655732,
+          "scipy_auto": 0.203125
+        },
+        "p_ttest": 0.13113675452372528,
+        "zeros": 0,
+        "ties": 1,
+        "p_floor": 0.015625,
+        "values": [
+          0.1171875,
+          -0.8203125,
+          -0.7421875,
+          0.3125,
+          0.1171875,
+          -2.3046875,
+          -0.859375
+        ],
+        "source": "coverage_*, winleak_*, sdrefu_*_q0, sdrefu_*_shuf (legacy)",
+        "note": "+ real marginal of the values, wrongly paired; Computed from the legacy campaign artefacts, whose permutation was taken over the full auxiliary column rather than within the observed history. The crossed control has no arm whose auxiliary values carry no information, so this split has no counterpart there; the rung it splits is reported from the verified runs."
+      },
+      "pairing": {
+        "name": "Pairing",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": 12.159598214285714,
+        "sem": 3.023110090333628,
+        "ci95": [
+          4.762314306932392,
+          19.556882121639035
+        ],
+        "positive": 7,
+        "p": 0.015625,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.015625,
+          "approx": 0.017960477526078766,
+          "approx_cc": 0.022494271222449652,
+          "scipy_auto": 0.015625
+        },
+        "p_ttest": 0.006941355215734057,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.015625,
+        "values": [
+          7.9296875,
+          17.96875,
+          6.4453125,
+          23.984375,
+          4.8046875,
+          19.2578125,
+          4.7265625
+        ],
+        "source": "coverage_*, winleak_*, sdrefu_*_q0, sdrefu_*_shuf (legacy)",
+        "note": "+ values on the correct compounds; Computed from the legacy campaign artefacts, whose permutation was taken over the full auxiliary column rather than within the observed history. The crossed control has no arm whose auxiliary values carry no information, so this split has no counterpart there; the rung it splits is reported from the verified runs."
+      },
+      "total": {
+        "name": "Total",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": 10.597098214285714,
+        "sem": 2.8865463790958468,
+        "ci95": [
+          3.5339736703964597,
+          17.660222758174967
+        ],
+        "positive": 7,
+        "p": 0.015625,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.015625,
+          "approx": 0.017960477526078766,
+          "approx_cc": 0.022494271222449652,
+          "scipy_auto": 0.015625
+        },
+        "p_ttest": 0.010439291889029144,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.015625,
+        "values": [
+          5.234375,
+          15.5078125,
+          3.8671875,
+          23.203125,
+          6.3671875,
+          16.09375,
+          3.90625
+        ],
+        "source": "coverage_*, winleak_*, sdrefu_*_q0, sdrefu_*_shuf (legacy)",
+        "note": "observed multitask gain; Computed from the legacy campaign artefacts, whose permutation was taken over the full auxiliary column rather than within the observed history. The crossed control has no arm whose auxiliary values carry no information, so this split has no counterpart there; the rung it splits is reported from the verified runs."
+      },
+      "coverage": {
+        "name": "Coverage",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": -14.575892857142858,
+        "sem": 2.9467561878195494,
+        "ci95": [
+          -21.786345495553313,
+          -7.365440218732404
+        ],
+        "positive": 0,
+        "p": 0.015625,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.015625,
+          "approx": 0.017960477526078766,
+          "approx_cc": 0.022494271222449652,
+          "scipy_auto": 0.015625
+        },
+        "p_ttest": 0.00258721499782336,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.015625,
+        "values": [
+          -8.046875,
+          -11.6796875,
+          -29.6484375,
+          -9.609375,
+          -8.28125,
+          -19.1796875,
+          -15.5859375
+        ],
+        "source": "coverage_*, winleak_*, sdrefu_*_q0, sdrefu_*_shuf (legacy)",
+        "note": "which compounds were assayed, under one policy; Computed from the legacy campaign artefacts, whose permutation was taken over the full auxiliary column rather than within the observed history. The crossed control has no arm whose auxiliary values carry no information, so this split has no counterpart there; the rung it splits is reported from the verified runs."
+      },
+      "acquisition": {
+        "name": "Acquisition",
+        "unit": "protein family",
+        "n": 7,
+        "estimate": 13.610491071428571,
+        "sem": 2.8945544341555474,
+        "ci95": [
+          6.527771522709115,
+          20.69321062014803
+        ],
+        "positive": 7,
+        "p": 0.015625,
+        "p_method": "exact",
+        "p_alternatives": {
+          "exact": 0.015625,
+          "approx": 0.017960477526078766,
+          "approx_cc": 0.022494271222449652,
+          "scipy_auto": 0.015625
+        },
+        "p_ttest": 0.0033189229989604697,
+        "zeros": 0,
+        "ties": 0,
+        "p_floor": 0.015625,
+        "values": [
+          5.234375,
+          10.0390625,
+          27.8125,
+          8.515625,
+          9.7265625,
+          18.3203125,
+          15.625
+        ],
+        "source": "coverage_*, winleak_*, sdrefu_*_q0, sdrefu_*_shuf (legacy)",
+        "note": "the remainder of the uninformative rung; Computed from the legacy campaign artefacts, whose permutation was taken over the full auxiliary column rather than within the observed history. The crossed control has no arm whose auxiliary values carry no information, so this split has no counterpart there; the rung it splits is reported from the verified runs."
+      }
+    }
+  },
+  "aggregate_pct": {
+    "uninformative": {
+      "pct_of_total": -11.84834123222749,
+      "pct_of_total_family_median": -14.6095717884131,
+      "aggregate_vs_median_gap": 2.761230556185609,
+      "bootstrap_ci": {
+        "lo": -31.38390272148234,
+        "hi": 0.1671309192200557,
+        "point": -11.84834123222749,
+        "min": -66.99889258028793,
+        "max": 24.76808905380334,
+        "resamples": 200000,
+        "fraction_above_100": 0.0,
+        "includes_100": false
+      }
+    },
+    "distribution": {
+      "pct_of_total": -1.5271195365982098,
+      "pct_of_total_family_median": 1.2269938650306749,
+      "aggregate_vs_median_gap": 2.7541134016288846,
+      "bootstrap_ci": {
+        "lo": -8.311094166984368,
+        "hi": 12.637362637362637,
+        "point": -1.5271195365982098,
+        "min": -15.533980582524272,
+        "max": 35.765379113018604,
+        "resamples": 200000,
+        "fraction_above_100": 0.0,
+        "includes_100": false
+      }
+    },
+    "pairing": {
+      "pct_of_total": 113.3754607688257,
+      "pct_of_total_family_median": 115.36523929471032,
+      "aggregate_vs_median_gap": 1.989778525884617,
+      "bootstrap_ci": {
+        "lo": 99.91356957649091,
+        "hi": 124.26882389545736,
+        "point": 113.3754607688257,
+        "min": 70.59369202226345,
+        "max": 151.93798449612405,
+        "resamples": 200000,
+        "fraction_above_100": 0.97428,
+        "includes_100": true
+      }
+    },
+    "unpaired": {
+      "pct_of_total": -13.375460768825697,
+      "pct_of_total_family_median": -15.365239294710328,
+      "aggregate_vs_median_gap": 1.9897785258846312,
+      "bootstrap_ci": {
+        "lo": -24.26882389545737,
+        "hi": 0.08643042350907519,
+        "point": -13.375460768825697,
+        "min": -51.93798449612403,
+        "max": 29.406307977736546,
+        "resamples": 200000,
+        "fraction_above_100": 0.0,
+        "includes_100": false
+      }
+    },
+    "total": {
+      "pct_of_total": 100.0,
+      "pct_of_total_family_median": 100.0,
+      "aggregate_vs_median_gap": null,
+      "bootstrap_ci": null
+    },
+    "coverage": {
+      "pct_of_total": -137.5460768825698,
+      "pct_of_total_family_median": -130.06134969325154,
+      "aggregate_vs_median_gap": 7.484727189318249,
+      "bootstrap_ci": null
+    },
+    "acquisition": {
+      "pct_of_total": 128.43601895734596,
+      "pct_of_total_family_median": 113.83495145631068,
+      "aggregate_vs_median_gap": 14.601067501035288,
+      "bootstrap_ci": null
+    }
+  },
+  "pairing_share_note": "Shares are signed and unclipped; no rung has been rescaled. Pairing's point estimate exceeds 100\\% of the total, which is the same statement as the distribution and uninformative auxiliary rungs summing below zero; their intervals include zero, so that is where the point estimates fell rather than an established sign. The share's bootstrap 95\\% interval over families is [+99.9\\%, +124.3\\%], which includes 100\\%, so the share does not separate pairing from the whole of the gain.",
+  "primary_secondary_disagreement": [
+    "uninformative",
+    "unpaired"
+  ],
+  "total_clearly_positive": true,
+  "n_families_with_clear_total": 7,
+  "cross_check_vs_family_sweep": [
+    {
+      "family": "cathepsin",
+      "budget": 55,
+      "new": -12.03125,
+      "sweep": -12.03125,
+      "diff": 0.0
+    },
+    {
+      "family": "cyp",
+      "budget": 111,
+      "new": -16.40625,
+      "sweep": -16.40625,
+      "diff": 0.0
+    },
+    {
+      "family": "dpp",
+      "budget": 99,
+      "new": -34.765625,
+      "sweep": -34.765625,
+      "diff": 0.0
+    },
+    {
+      "family": "hdac",
+      "budget": 125,
+      "new": -9.84375,
+      "sweep": -9.84375,
+      "diff": 0.0
+    },
+    {
+      "family": "jak",
+      "budget": 300,
+      "new": -8.28125,
+      "sweep": -8.28125,
+      "diff": 0.0
+    },
+    {
+      "family": "mmp",
+      "budget": 82,
+      "new": -25.78125,
+      "sweep": -25.78125,
+      "diff": 0.0
+    },
+    {
+      "family": "pi3k",
+      "budget": 195,
+      "new": -18.828125,
+      "sweep": -18.828125,
+      "diff": 0.0
+    }
+  ],
+  "cross_check_bar_points": 1.0,
+  "avoid_weight_sweep": [
+    {
+      "family": "dpp",
+      "budget": 99,
+      "policy": "strict",
+      "avoid_weight": null,
+      "coverage": -34.765625,
+      "acquisition": 34.0625,
+      "uninformative": -0.703125
+    },
+    {
+      "family": "dpp",
+      "budget": 99,
+      "policy": "W=0.00",
+      "avoid_weight": 0.0,
+      "coverage": -34.765625,
+      "acquisition": 34.0625,
+      "uninformative": -0.703125
+    },
+    {
+      "family": "dpp",
+      "budget": 99,
+      "policy": "W=0.25",
+      "avoid_weight": 0.25,
+      "coverage": -2.65625,
+      "acquisition": 1.953125,
+      "uninformative": -0.703125
+    },
+    {
+      "family": "dpp",
+      "budget": 99,
+      "policy": "W=0.50",
+      "avoid_weight": 0.5,
+      "coverage": -1.640625,
+      "acquisition": 0.9375,
+      "uninformative": -0.703125
+    },
+    {
+      "family": "dpp",
+      "budget": 99,
+      "policy": "W=1.00",
+      "avoid_weight": 1.0,
+      "coverage": 0.0,
+      "acquisition": -0.703125,
+      "uninformative": -0.703125
+    },
+    {
+      "family": "jak",
+      "budget": 300,
+      "policy": "strict",
+      "avoid_weight": null,
+      "coverage": -8.28125,
+      "acquisition": 10.46875,
+      "uninformative": 2.1875
+    },
+    {
+      "family": "jak",
+      "budget": 300,
+      "policy": "W=0.00",
+      "avoid_weight": 0.0,
+      "coverage": -8.28125,
+      "acquisition": 10.46875,
+      "uninformative": 2.1875
+    },
+    {
+      "family": "jak",
+      "budget": 300,
+      "policy": "W=0.25",
+      "avoid_weight": 0.25,
+      "coverage": 1.015625,
+      "acquisition": 1.171875,
+      "uninformative": 2.1875
+    },
+    {
+      "family": "jak",
+      "budget": 300,
+      "policy": "W=0.50",
+      "avoid_weight": 0.5,
+      "coverage": 0.859375,
+      "acquisition": 1.328125,
+      "uninformative": 2.1875
+    },
+    {
+      "family": "jak",
+      "budget": 300,
+      "policy": "W=1.00",
+      "avoid_weight": 1.0,
+      "coverage": 0.0,
+      "acquisition": 2.1875,
+      "uninformative": 2.1875
+    }
+  ]
+}

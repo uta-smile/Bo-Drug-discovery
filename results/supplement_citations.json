@@ -1,0 +1,127 @@
+{
+ "note": "Reviewed baseline for the hand-typed Supplement~SX.Y numbers in the prose. These are plain text, not \\ref commands, so LaTeX cannot check them. Each number is recorded with the section it denoted when the pairing was last confirmed by hand. Regenerate deliberately, with scripts/family_inference_audit.py --update-citations, and only after checking that every pairing is still the intended one.",
+ "source": "supplement.toc",
+ "sections": {
+  "S1": "Model, data, and statistical details",
+  "S1.1": "Gaussian-process posterior",
+  "S1.2": "Construction of degraded auxiliary responses",
+  "S1.3": "The seven protein families",
+  "S1.4": "Datasets and preprocessing",
+  "S1.5": "Campaign settings and statistical tests",
+  "S1.6": "The mean-transfer arm (control C5)",
+  "S2": "Further transfer diagnostics",
+  "S2.1": "The C4 history-design comparison, per budget cell",
+  "S2.2": "Null comparisons under uniformly sampled histories",
+  "S2.3": "Verified historical-response permutation and crossed fits",
+  "S2.4": "Uncertainty trajectory behind the C3 scale",
+  "S2.5": "High-coverage CYP history-design ladder",
+  "S2.6": "Where real panels sit on the history-design axis",
+  "S2.7": "Per-family decomposition of the history design effect",
+  "S2.8": "Decomposition of the multitask gain",
+  "S3": "Assay allocation and library overlap",
+  "S4": "Secondary study: initial-design use of history",
+  "S4.1": "Held-out choice between seeding and transfer",
+  "S4.2": "Dependence on historical sample size",
+  "S5": "Additional acquisition diagnostic",
+  "S6": "Reproducibility and provenance",
+  "S7": "Panel selection and data exclusions",
+  "S8": "Additional controls for interpreting recovery",
+  "S8.1": "Cutoff ties and alternative objectives",
+  "S8.2": "Paired history-design contrasts",
+  "S8.3": "Fixed-state replays",
+  "S8.4": "Synthetic separation of structure and relatedness",
+  "S8.5": "What the relatedness slope does and does not establish"
+ },
+ "citations": {
+  "S1": {
+   "title": "Model, data, and statistical details",
+   "page": 2,
+   "times": 1,
+   "quote": "Auxiliary observations may also influence shared parameter fitting when $r=0$ (Supplement~S1)"
+  },
+  "S1.1": {
+   "title": "Gaussian-process posterior",
+   "page": 2,
+   "times": 1,
+   "quote": "For the multitask GP~\\cite{bonilla2007multitask,alvarez2012kernels}, covariance is defined as \\begin{equation}\\label{eq:task-kernel} k\\big(("
+  },
+  "S1.2": {
+   "title": "Construction of degraded auxiliary responses",
+   "page": 2,
+   "times": 1,
+   "quote": "A complementary Gaussian noise control varies response information from measured ($q=1$) to randomized ($q=0$) (Supplement~S1.2)"
+  },
+  "S1.3": {
+   "title": "The seven protein families",
+   "page": 3,
+   "times": 3,
+   "quote": "36$, third lowest of seven, where 50 would give $0.90$. Its row count, 60 against 150, is not matched (Supplement~S1.3)"
+  },
+  "S1.5": {
+   "title": "Campaign settings and statistical tests",
+   "page": 5,
+   "times": 1,
+   "quote": "Each family is evaluated at two primary assay budgets (14 family and budget settings), starting from 10 random compounds and selecting batch"
+  },
+  "S1.6": {
+   "title": "The mean-transfer arm (control C5)",
+   "page": 5,
+   "times": 1,
+   "quote": "} Preferential sampling reduces the estimated \\mt{} and \\pooled{} advantage under randomized responses, while the \\basis{} contrast is less "
+  },
+  "S2": {
+   "title": "Further transfer diagnostics",
+   "page": 6,
+   "times": 5,
+   "quote": "Unlike withholding, this design uses no primary target outcomes (Supplement~S2)"
+  },
+  "S2.1": {
+   "title": "The C4 history-design comparison, per budget cell",
+   "page": 6,
+   "times": 3,
+   "quote": "The three auxiliary assays share one draw covering $300/335$ of the library, so a uniform history holds about nine of the top ten in expecta"
+  },
+  "S2.5": {
+   "title": "High-coverage CYP history-design ladder",
+   "page": 9,
+   "times": 1,
+   "quote": "The strength of the reversal also grows with the amount of historical coverage (Supplement~S2.5)"
+  },
+  "S2.6": {
+   "title": "Where real panels sit on the history-design axis",
+   "page": 9,
+   "times": 1,
+   "quote": "Real panels nonetheless reach that end of the axis: across the \\panelAlphaTargets{} BindingDB targets where the design curve resolves, the f"
+  },
+  "S2.7": {
+   "title": "Per-family decomposition of the history design effect",
+   "page": 11,
+   "times": 1,
+   "quote": "The \\decompValidityArms{} controls that read no auxiliary response value give identical results at $q=1$ and $q=0$. Supplement~S2.7 reports "
+  },
+  "S2.8": {
+   "title": "Decomposition of the multitask gain",
+   "page": 11,
+   "times": 3,
+   "quote": "The unpaired part $D(\\text{permuted})$ and the pairing part $D(\\text{measured})-D(\\text{permuted})$ sum to $D(\\text{measured})$ by construct"
+  },
+  "S5": {
+   "title": "Additional acquisition diagnostic",
+   "page": 15,
+   "times": 1,
+   "quote": "Campaigns use expected improvement throughout, and the C4 coverage mechanism runs through its variance term; greedy selection, which drops i"
+  },
+  "S8": {
+   "title": "Additional controls for interpreting recovery",
+   "page": 16,
+   "times": 3,
+   "quote": "Even when the population correlation between targets was zero in a simulation, measured labels yielded 1.17 versus 0.96 hits per batch (Supp"
+  },
+  "S8.5": {
+   "title": "What the relatedness slope does and does not establish",
+   "page": 18,
+   "times": 2,
+   "quote": "The slope rests on variation between families rather than within them, and Supplement~S8.5 sets out what it does and does not establish"
+  }
+ }
+}

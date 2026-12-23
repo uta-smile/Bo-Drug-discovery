@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from decimal import Decimal
 import numpy as np
 from scipy.stats import t, wilcoxon
 
@@ -28,12 +29,49 @@ OUT = ROOT / "report" / "generated" / "macros_decomp.tex"
 # Per-family breakdown behind the main-text table, for the supplement only.
 OUT_TABLE = ROOT / "report" / "generated" / "table_decomp_families.tex"
 
-FAMILIES = ("mmp", "dpp", "cyp", "hdac", "pi3k", "jak")
+# Report order, never the list of families.  Which families the sweep holds is
+# a property of results/family_sweep, and ``sweep_families`` reads it from
+# there.  Taking the list from this tuple instead would drop a family whose
+# cells are on disk out of every macro and column below, and each one would
+# still render, so nothing would say so.
+FAMILY_ORDER = ("mmp", "dpp", "cyp", "hdac", "pi3k", "jak")
+# Every cell the decomposition pairs: both history designs under both response
+# qualities.  A family missing any of the four cannot enter it.
+REQUIRED = frozenset((d, q) for d in ("uniform", "pref1") for q in ("q0", "q1"))
 # Arms reported in the decomposition table, in the order they appear there.
 ARMS = ("stl_avoid", "pooled", "mt", "basis")
 # Arms that read no auxiliary *value*; randomizing those values must leave them
 # untouched.  If that ever fails, the q0 column is not measuring an artefact.
 VALUE_FREE = ("stl", "stl_avoid", "basis_chem")
+
+
+def sweep_families(root: Path = SWEEP) -> tuple[str, ...]:
+    """Families under ``root`` with a complete set of the cells this pairs.
+
+    ``FAMILY_ORDER`` fixes the order of the ones it names, so adding a family
+    neither reorders the existing columns nor renames any macro; anything it
+    does not name follows, sorted.  A family with only some of its four cells
+    is an error rather than a silent omission: the decomposition would
+    otherwise report a mean over fewer families than its own n claims.
+    """
+    seen: dict[str, set[tuple[str, str]]] = {}
+    for path in sorted(root.glob("fam_*_*_q*.json")):
+        parts = path.stem.split("_")
+        if len(parts) != 4:
+            continue
+        _, fam, design, q = parts
+        seen.setdefault(fam, set()).add((design, q))
+    complete = {f for f, got in seen.items() if REQUIRED <= got}
+    partial = sorted(set(seen) - complete)
+    if partial:
+        raise SystemExit(
+            f"{root} holds an incomplete cell set for {', '.join(partial)}; "
+            "the decomposition pairs pref1 against uniform under both q0 and "
+            "q1, so a family missing any of the four cannot enter it")
+    if not complete:
+        raise SystemExit(f"{root} holds no complete family cell set")
+    ordered = [f for f in FAMILY_ORDER if f in complete]
+    return tuple(ordered + sorted(complete.difference(ordered)))
 
 
 def recalls(fam: str, design: str, q: str, arm: str) -> np.ndarray:
@@ -47,6 +85,40 @@ def gain(fam: str, design: str, q: str, arm: str) -> float:
     """Mean Recall@10 gain over ``stl`` within one family-design-q cell."""
     return float((recalls(fam, design, q, arm)
                   - recalls(fam, design, q, "stl")).mean())
+
+
+# A floor of 2/2**n has n-1 decimals, so twenty covers every unit in this
+# study. The guard keeps a non-dyadic value that reaches exact() by accident
+# from printing fifty digits of a double's binary expansion. Choosing a fixed
+# width instead would truncate anything deeper without saying so, which is the
+# same defect one unit further down. Shared with
+# scripts/revision_controls_tables.py and scripts/family_inference_audit.py.
+EXACT_MAX_DECIMALS = 20
+
+
+def exact(p: float) -> str:
+    """A probability at full precision, trailing zeros removed.
+
+    A p that equals its floor has to set at the floor's own precision.
+    Rounded to three decimals the exact two-sided floor 2/2**7 reads 0.016
+    beside a floor of 0.015625, and a reader concludes the result is near
+    the floor rather than on it, which inverts what the number means: a p
+    on its floor is the smallest value the test can return, so it says the
+    families were unanimous and says nothing about effect size.
+
+    Convention shared with scripts/revision_controls_tables.py and
+    scripts/history_design_contrasts.py.
+    """
+    text = format(Decimal(p).normalize(), "f")
+    frac = text.split(".")[1] if "." in text else ""
+    return text if len(frac) <= EXACT_MAX_DECIMALS else f"{p:.3f}"
+
+
+def render_p(p: float, floor: float | None) -> str:
+    """Three decimals, unless p sits on the floor it could equal."""
+    if floor is not None and p <= floor * (1.0 + 1e-9):
+        return exact(p)
+    return f"{p:.3f}"
 
 
 def summarise(values: np.ndarray) -> dict[str, str]:
@@ -66,7 +138,7 @@ def summarise(values: np.ndarray) -> dict[str, str]:
     p = wilcoxon(values, alternative="two-sided", method="auto").pvalue
     return {"": f"${mean:+.2f}$",
             "Ci": f"$[{mean - half:+.2f},{mean + half:+.2f}]$",
-            "P": f"{p:.3f}",
+            "P": render_p(p, 2.0 ** (1 - n)),
             "Positive": str(int((values > 0).sum()))}
 
 
@@ -76,6 +148,7 @@ def camel(arm: str) -> str:
 
 
 def main() -> None:
+    FAMILIES = sweep_families()
     lines = ["% Generated by scripts/decompose_design.py; do not edit."]
 
     # Internal validity: value-free arms must be bit-identical across q.
@@ -117,14 +190,24 @@ def main() -> None:
                 f"\\newcommand{{\\decompBasisMinusMt{label}{suffix}}}{{{text}}}")
 
     lines.append("\\newcommand{\\decompFamilies}{%d}" % len(FAMILIES))
+    # The floor the p-values above are rendered against. Without it the file
+    # prints fourteen p-values against a bound it never states, and a reader
+    # cannot tell which of them sit on it; macros_gaindecomp.tex emits a floor
+    # beside every p for the same reason.
+    lines.append("\\newcommand{\\decompFloor}{%s}"
+                 % exact(2.0 ** (1 - len(FAMILIES))))
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)} ({len(lines) - 1} macros)")
 
     # Per-family breakdown, three rows per arm, one column per family.
     pretty = {"stl_avoid": "Avoidance only", "pooled": "\\pooled{}",
               "mt": "\\mt{}", "basis": "\\basis{}"}
+    # Two label columns, one column per family, and the mean.  Counting the
+    # column letters by hand instead hands LaTeX an alignment it cannot set the
+    # moment a family is added.  At six families this is ``llrrrrrrr``.
+    spec = "ll" + "r" * (len(FAMILIES) + 1)
     rows = ["% Generated by scripts/decompose_design.py; do not edit.",
-            "\\begin{tabular}{llrrrrrrr}", "\\toprule",
+            "\\begin{tabular}{" + spec + "}", "\\toprule",
             "Arm & Contrast & " + " & ".join(f.upper() for f in FAMILIES)
             + " & Mean \\\\", "\\midrule"]
     for k, arm in enumerate(ARMS):

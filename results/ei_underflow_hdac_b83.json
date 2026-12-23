@@ -1,0 +1,80 @@
+{
+ "family": "hdac",
+ "budget": 83,
+ "k": 10,
+ "batch": 10,
+ "n_init": 10,
+ "history": 50,
+ "repeats": 32,
+ "seed": 0,
+ "pile_frac": 0.02,
+ "history_excludes_top": false,
+ "n_targets": 4,
+ "n_pool": 378,
+ "acquisition": "ei",
+ "arms": {
+  "stl": {
+   "n_rounds": 1024,
+   "frac_zero_mean": 0.000950945609489922,
+   "frac_zero_max": 0.015723270440251572,
+   "rounds_with_any_zero": 165,
+   "rounds_all_zero": 0,
+   "n_positive_min": 295,
+   "take_max": 10,
+   "rounds_selected_zero": 0,
+   "selected_zero_total": 0,
+   "rounds_boundary_in_zeros": 0,
+   "rounds_logei_disagrees": 0,
+   "negative_scores_total": 0,
+   "auc_mean": 8.382045342208755,
+   "recall_mean": 0.48046875
+  },
+  "mt": {
+   "n_rounds": 1024,
+   "frac_zero_mean": 0.0004750977430703834,
+   "frac_zero_max": 0.013422818791946308,
+   "rounds_with_any_zero": 73,
+   "rounds_all_zero": 0,
+   "n_positive_min": 294,
+   "take_max": 10,
+   "rounds_selected_zero": 0,
+   "selected_zero_total": 0,
+   "rounds_boundary_in_zeros": 0,
+   "rounds_logei_disagrees": 0,
+   "negative_scores_total": 0,
+   "auc_mean": 8.579699489811917,
+   "recall_mean": 0.715625
+  }
+ },
+ "verification": {
+  "artefact": "results/generality/gen_ei_hdac_b83.json",
+  "compared": [
+   {
+    "arm": "stl",
+    "metric": "auc",
+    "n": 128,
+    "max_abs_difference": 0.0
+   },
+   {
+    "arm": "stl",
+    "metric": "recall",
+    "n": 128,
+    "max_abs_difference": 0.0
+   },
+   {
+    "arm": "mt",
+    "metric": "auc",
+    "n": 128,
+    "max_abs_difference": 0.0
+   },
+   {
+    "arm": "mt",
+    "metric": "recall",
+    "n": 128,
+    "max_abs_difference": 0.0
+   }
+  ],
+  "max_abs_difference": 0.0,
+  "reproduces": true
+ }
+}

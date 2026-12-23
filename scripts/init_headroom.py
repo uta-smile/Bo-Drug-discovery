@@ -70,12 +70,14 @@ from scipy.stats import spearmanr  # noqa: E402
 from molbo.surrogate import fingerprint_matrix, tanimoto_gram  # noqa: E402
 
 from dense_block_campaign import (  # noqa: E402
+    DEFAULT_POTENCY,
     FAMILIES,
     PANEL_FAMILIES,
     PANELS,
     SOURCE,
     block_provenance,
     build_block,
+    resolve_potency,
     draw_history,
     drop_censored,
     history_seed_pool,
@@ -185,7 +187,10 @@ def main(argv=None) -> int:
                         "available; this reaches the blocks nothing is pinned to")
     p.add_argument("--source", type=Path, default=SOURCE)
     p.add_argument("--potency", choices=["nanomolar", "identity"],
-                   default="nanomolar")
+                   default=None,
+                   help="how Y becomes 'higher is better'. Left unset it is "
+                        "resolved from --source; a registered panel's dump "
+                        "refuses a value that would invert the objective.")
     p.add_argument("--arm", default="stl", choices=["stl", "mt", "pooled"],
                    help="the surrogate every candidate runs under. Run it twice "
                         "-- stl and mt -- and compare: if seeding helps stl and "
@@ -248,8 +253,18 @@ def main(argv=None) -> int:
         panel = PANELS[args.family.split("_")[0]]
         if args.source == SOURCE:
             args.source = panel["source"]
-        if args.potency == p.get_default("potency"):
-            args.potency = panel["potency"]
+    # Keyed on the source and run on every route, including --blocks-from, for
+    # the reason resolve_potency gives. This script carried the same bypass as
+    # dense_block_campaign and additionally never checked an explicit value, so
+    # a wrong --potency passed through it in silence.
+    requested_potency = args.potency
+    try:
+        args.potency = resolve_potency(args.source, args.potency)
+    except ValueError as exc:
+        p.error(str(exc))
+    if requested_potency is None and args.potency != DEFAULT_POTENCY:
+        print(f"[0] {Path(args.source).stem} is a panel score; "
+              f"--potency {args.potency}")
 
     t0 = time.time()
     mapping = families[args.family]

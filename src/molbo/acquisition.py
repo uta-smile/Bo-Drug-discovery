@@ -17,6 +17,7 @@ proper q-EI would give.
 from __future__ import annotations
 
 import numpy as np
+from scipy.special import erfcx
 from scipy.stats import norm
 
 from .surrogate import tanimoto_gram
@@ -69,7 +70,82 @@ def thompson(mu: np.ndarray, sd: np.ndarray, rng: np.random.Generator) -> np.nda
     return mu + sd * rng.standard_normal(mu.shape)
 
 
+def _log_h(z: np.ndarray) -> np.ndarray:
+    """``log(phi(z) + z * Phi(z))``, accurate into the far negative tail.
+
+    The bracketed quantity is EI measured in units of the posterior standard
+    deviation. Evaluated directly it underflows to zero once ``z`` falls below
+    about -6, which is the ordinary state of a confident GP late in a campaign:
+    every candidate then scores exactly 0.0 and the batch is settled by the
+    tie-break jitter in :func:`select_batch` rather than by the model. Writing
+    the log in two branches keeps the ordering alive all the way down.
+
+    Above ``z = -1`` the direct form is already accurate. Below it we factor out
+    ``phi(z)`` and use the scaled complementary error function, which is what
+    makes the tail representable at all::
+
+        Phi(z) / phi(z) = sqrt(pi / 2) * erfcx(-z / sqrt(2))
+    """
+    z = np.asarray(z, dtype=np.float64)
+    out = np.empty_like(z)
+    upper = z > -1.0
+    if upper.any():
+        zu = z[upper]
+        out[upper] = np.log(norm.pdf(zu) + zu * norm.cdf(zu))
+    lower = ~upper
+    if lower.any():
+        zl = z[lower]
+        ratio = np.sqrt(np.pi / 2.0) * erfcx(-zl / np.sqrt(2.0))
+        out[lower] = (-0.5 * zl * zl - 0.5 * np.log(2.0 * np.pi)
+                      + np.log1p(zl * ratio))
+    return out
+
+
+def log_expected_improvement(
+    mu: np.ndarray, sd: np.ndarray, best: float, xi: float = EI_XI
+) -> np.ndarray:
+    """``log`` EI in the numerically stable form of Ament et al. (2023).
+
+    A strictly increasing function of :func:`expected_improvement`, so by itself
+    it ranks candidates identically wherever EI is representable. It parts
+    company only where EI has underflowed to exactly zero, and that is the whole
+    point of running it: the comparison separates a real property of the EI rule
+    from an artefact of evaluating it in double precision.
+    """
+    sd = np.maximum(sd, 1e-12)
+    z = (mu - best - xi) / sd
+    return np.log(sd) + _log_h(z)
+
+
+THRESHOLD_Q: float = 0.8
+"""Quantile of the observed primary values used as the ``threshold`` incumbent.
+
+EI and PI both improve on the running maximum, so a compound comfortably past a
+useful activity level but below the best seen so far registers only through the
+Gaussian tail. Screening wants many actives rather than one record holder, so
+``threshold`` aims at a quantile of what has been observed instead. The value
+matches the single-batch replay in ``scripts/revision_probe.py``, so the
+campaign and the replay are asking the same question of the same posterior.
+"""
+
+
+def incumbent(kind: str, obs_y: np.ndarray) -> float:
+    """The reference value ``kind`` improves upon, taken from observed values."""
+    obs_y = np.asarray(obs_y, dtype=np.float64)
+    if kind == "threshold":
+        return float(np.quantile(obs_y, THRESHOLD_Q))
+    return float(obs_y.max())
+
+
 ACQUISITIONS = ("ei", "ucb", "pi", "greedy", "ts")
+
+EXTRA_ACQUISITIONS = ("logei", "threshold")
+"""Rules a campaign can select that are deliberately OUTSIDE :data:`ACQUISITIONS`.
+
+``ACQUISITIONS`` is also the portfolio the ``oracle`` and ``switch_*`` arms
+enumerate, so adding a rule to it would change what those arms do and stop every
+stored oracle artefact from reproducing. New rules belong here instead.
+"""
 
 
 def acquisition_scores(
@@ -92,7 +168,17 @@ def acquisition_scores(
         return greedy(mu, sd)
     if kind == "ts":
         return thompson(mu, sd, rng)
-    raise ValueError(f"unknown acquisition {kind!r}; expected one of {ACQUISITIONS}")
+    if kind == "logei":
+        return log_expected_improvement(mu, sd, best, xi=xi)
+    if kind == "threshold":
+        # PI against a quantile incumbent. The caller supplies that incumbent
+        # through `best`; see :func:`incumbent`. Keeping the rule itself as PI
+        # means `threshold` and `pi` differ in exactly one thing, the reference
+        # value, which is what makes the comparison between them readable.
+        return probability_of_improvement(mu, sd, best, xi=xi)
+    raise ValueError(
+        f"unknown acquisition {kind!r}; expected one of "
+        f"{ACQUISITIONS + EXTRA_ACQUISITIONS}")
 
 
 def rank_candidates(scores: np.ndarray, jitter: np.ndarray) -> np.ndarray:

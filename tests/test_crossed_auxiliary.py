@@ -111,11 +111,46 @@ def test_state_fitting_accepts_only_observed_primary_values():
     K,idx,values=panel()
     measured=values[1:]
     permuted=[v[::-1] for v in measured]
-    state=state_posteriors(K,idx[0],values[0],idx[1:],measured,permuted,True)
-    assert set(state["posteriors"])=={"stl","MM","MP","PM","PP"}
+    rng=np.random.default_rng(11)
+    randomized=[rng.normal(size=len(v)) for v in measured]
+    state=state_posteriors(K,idx[0],values[0],idx[1:],measured,permuted,True,
+                           randomized=randomized)
+    assert set(state["posteriors"])=={"stl","MM","MP","PM","PP","QQ"}
     assert set(state["cand"])==set(range(8,40))
     np.testing.assert_array_equal(state["posteriors"]["MM"][1],state["posteriors"]["MP"][1])
     np.testing.assert_array_equal(state["posteriors"]["PM"][1],state["posteriors"]["PP"][1])
+
+
+def test_uninformative_arm_is_required_not_silently_dropped():
+    """A missing QQ must fail loudly: a rung that vanishes corrupts the sum."""
+    from crossed_auxiliary import state_posteriors
+    K,idx,values=panel()
+    with pytest.raises(ValueError,match="randomized"):
+        state_posteriors(K,idx[0],values[0],idx[1:],values[1:],values[1:],False)
+
+
+def test_uninformative_draw_leaves_the_other_streams_untouched():
+    """Adding QQ must not perturb the history, permutation or initial design.
+
+    If it did, the measured arms would stop reproducing the stored legacy
+    campaigns and the whole provenance chain would have to be re-argued.
+    """
+    from crossed_auxiliary import run_case
+    rng=np.random.default_rng(2)
+    x=(rng.random((170,32))<.3).astype(float)
+    K=tanimoto_gram(x,x)
+    values=rng.normal(size=(170,4))
+    out=run_case(K,values,0,["a","b","c","d"],0,0,(14,21),history=50)
+    assert set(out["sequential"])=={"stl","MM","MP","PM","PP","QQ"}
+    # The three corruption streams are distinct, so the noise cannot be a
+    # function of the permutation.
+    assert out["uninformative_seed"] not in (out["seed"], 0)
+    assert out["uninformative_response_hash"]!=out["permuted_response_hash"]
+    assert out["uninformative_response_hash"]!=out["measured_response_hash"]
+    assert len(out["uninformative"])==3
+    for rec,loc in zip(out["uninformative"],out["history"]):
+        assert rec["locations"]==loc
+        assert rec["requested_rho"]==0.0
 
 
 def test_toy_campaign_budget_and_history_eligibility():
@@ -124,7 +159,7 @@ def test_toy_campaign_budget_and_history_eligibility():
     x=(rng.random((170,32))<.3).astype(float)
     K=tanimoto_gram(x,x)
     values=rng.normal(size=(170,4))
-    result=run_case(K,values,0,["a","b","c","d"],0,0,(14,21),verify=True)
+    result=run_case(K,values,0,["a","b","c","d"],0,0,(14,21),history=50,verify=True)
     for arm,run in result["sequential"].items():
         assert len(run["selected"])==21
         assert len(set(run["selected"]))==21

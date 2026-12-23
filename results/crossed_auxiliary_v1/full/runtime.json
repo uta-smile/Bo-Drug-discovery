@@ -1,4614 +1,5382 @@
 {
-  "seconds": 1565.8523535728455,
-  "runner_hash": "3310a34bf9a7a9c52517b6e133ab4cf7083602a55e6fab294024bbc994c0b1f7",
+  "seconds": 2362.6102545261383,
+  "runner_hash": "d1ed5d7cf4602e40c7cca2960303e60fc2c7724d1c3fed39f48b6afaa914324d",
   "cases": [
     {
-      "family": "dpp",
-      "target": "DPP4",
+      "family": "cathepsin",
+      "target": "CTSB",
       "repeat": 0,
-      "seconds": 1.495176076889038
+      "seconds": 1.1456151008605957
     },
     {
-      "family": "cyp",
-      "target": "CYP3A4",
+      "family": "cathepsin",
+      "target": "CTSK",
       "repeat": 0,
-      "seconds": 2.338871955871582
+      "seconds": 1.197770595550537
     },
     {
       "family": "mmp",
       "target": "MMP1",
       "repeat": 0,
-      "seconds": 1.5915613174438477
+      "seconds": 5.935999870300293
     },
     {
-      "family": "hdac",
-      "target": "HDAC1",
+      "family": "dpp",
+      "target": "DPP4",
       "repeat": 0,
-      "seconds": 3.260955810546875
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 0,
-      "seconds": 3.950063705444336
+      "seconds": 5.997070550918579
     },
     {
       "family": "dpp",
       "target": "DPP7",
       "repeat": 0,
-      "seconds": 3.0510363578796387
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 0,
-      "seconds": 10.923173904418945
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 0,
-      "seconds": 5.3109660148620605
+      "seconds": 7.167160987854004
     },
     {
       "family": "mmp",
       "target": "MMP2",
       "repeat": 0,
-      "seconds": 2.514467239379883
+      "seconds": 6.107788562774658
     },
     {
-      "family": "pi3k",
-      "target": "PIK3CB",
+      "family": "cathepsin",
+      "target": "CTSL",
       "repeat": 0,
-      "seconds": 14.127009153366089
+      "seconds": 1.1447150707244873
     },
     {
       "family": "cyp",
-      "target": "CYP2C9",
+      "target": "CYP3A4",
       "repeat": 0,
-      "seconds": 3.377332925796509
+      "seconds": 8.102089405059814
     },
     {
-      "family": "dpp",
-      "target": "DPP8",
+      "family": "cyp",
+      "target": "CYP2D6",
       "repeat": 0,
-      "seconds": 2.4914708137512207
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 0,
-      "seconds": 4.999280691146851
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 0,
-      "seconds": 41.48657751083374
+      "seconds": 10.502459287643433
     },
     {
       "family": "mmp",
       "target": "MMP3",
       "repeat": 0,
-      "seconds": 2.0031120777130127
+      "seconds": 4.384390830993652
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 0,
+      "seconds": 12.849858283996582
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 0,
+      "seconds": 12.909468173980713
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 0,
+      "seconds": 6.53595495223999
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 0,
+      "seconds": 1.235715389251709
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 0,
+      "seconds": 9.153990745544434
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 0,
+      "seconds": 6.7848289012908936
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 0,
+      "seconds": 13.795408964157104
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 0,
+      "seconds": 9.159915685653687
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 1,
+      "seconds": 1.2413442134857178
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 0,
+      "seconds": 6.485814571380615
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 0,
+      "seconds": 13.571605205535889
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 0,
+      "seconds": 29.883323431015015
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 1,
+      "seconds": 7.78513240814209
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 1,
+      "seconds": 10.641547918319702
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 1,
+      "seconds": 1.1078712940216064
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 1,
+      "seconds": 5.393295764923096
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 0,
+      "seconds": 36.847008228302
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 1,
+      "seconds": 14.352833986282349
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 1,
+      "seconds": 8.298909187316895
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 1,
+      "seconds": 11.492063522338867
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 0,
+      "seconds": 38.820557594299316
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 1,
+      "seconds": 1.1200168132781982
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 1,
+      "seconds": 7.040963411331177
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 1,
+      "seconds": 15.131756067276001
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 0,
+      "seconds": 36.65766263008118
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 1,
+      "seconds": 8.109615087509155
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 1,
+      "seconds": 11.299506425857544
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 1,
+      "seconds": 14.250883340835571
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 1,
+      "seconds": 7.133762836456299
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 1,
+      "seconds": 1.4666132926940918
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 1,
+      "seconds": 42.808082580566406
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 1,
+      "seconds": 34.07391166687012
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 1,
+      "seconds": 8.978865146636963
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 1,
+      "seconds": 11.92738652229309
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 1,
+      "seconds": 7.116378545761108
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 2,
+      "seconds": 1.1250548362731934
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 1,
+      "seconds": 13.400639295578003
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 1,
+      "seconds": 30.788870096206665
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 2,
+      "seconds": 9.677561283111572
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 2,
+      "seconds": 8.48863959312439
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 2,
+      "seconds": 6.813753604888916
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 2,
+      "seconds": 14.155069828033447
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 2,
+      "seconds": 1.8110065460205078
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 1,
+      "seconds": 40.34369516372681
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 2,
+      "seconds": 11.820639848709106
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 0,
+      "seconds": 130.88721752166748
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 2,
+      "seconds": 9.415602684020996
     },
     {
       "family": "jak",
       "target": "JAK2",
       "repeat": 0,
-      "seconds": 42.40966606140137
+      "seconds": 151.50089931488037
     },
     {
-      "family": "cyp",
-      "target": "CYP2C19",
+      "family": "jak",
+      "target": "JAK1",
       "repeat": 0,
-      "seconds": 3.223647356033325
+      "seconds": 152.3932409286499
     },
     {
-      "family": "dpp",
-      "target": "DPP9",
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 2,
+      "seconds": 4.563493490219116
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 2,
+      "seconds": 0.9434034824371338
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 2,
+      "seconds": 42.642727851867676
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 2,
+      "seconds": 14.443887710571289
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
       "repeat": 0,
-      "seconds": 2.499293327331543
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 0,
-      "seconds": 12.674641370773315
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 0,
-      "seconds": 5.190607786178589
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 0,
-      "seconds": 2.704035997390747
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 0,
-      "seconds": 41.64387607574463
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 1,
-      "seconds": 4.419523000717163
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 1,
-      "seconds": 3.2403767108917236
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 0,
-      "seconds": 12.72255253791809
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 1,
-      "seconds": 5.238598346710205
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 1,
-      "seconds": 2.1351242065429688
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 0,
-      "seconds": 34.149632930755615
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 1,
-      "seconds": 4.419280529022217
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 1,
-      "seconds": 13.161783218383789
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 1,
-      "seconds": 3.2364017963409424
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 1,
-      "seconds": 2.666379928588867
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 1,
-      "seconds": 5.138066053390503
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 1,
-      "seconds": 10.322124004364014
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 1,
-      "seconds": 42.92532444000244
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 1,
-      "seconds": 4.209226608276367
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 1,
-      "seconds": 3.085456609725952
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 1,
-      "seconds": 2.685079336166382
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 1,
-      "seconds": 5.162839889526367
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 1,
-      "seconds": 42.70620393753052
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 1,
-      "seconds": 10.032119035720825
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 1,
-      "seconds": 3.2357842922210693
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 1,
-      "seconds": 4.454291820526123
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 1,
-      "seconds": 2.6908442974090576
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 1,
-      "seconds": 5.12475323677063
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 1,
-      "seconds": 42.094600200653076
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 1,
-      "seconds": 12.927839279174805
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 2,
-      "seconds": 3.9857051372528076
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 2,
-      "seconds": 3.459153652191162
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 2,
-      "seconds": 5.482610702514648
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 2,
-      "seconds": 2.860445737838745
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 1,
-      "seconds": 43.61798310279846
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 2,
-      "seconds": 13.316379308700562
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 2,
-      "seconds": 4.296278238296509
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 2,
-      "seconds": 3.4239377975463867
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 2,
-      "seconds": 2.3356616497039795
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 2,
-      "seconds": 5.5458478927612305
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 2,
-      "seconds": 43.75167894363403
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 2,
-      "seconds": 3.8236491680145264
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 2,
-      "seconds": 13.025821924209595
+      "seconds": 153.5166130065918
     },
     {
       "family": "dpp",
       "target": "DPP8",
       "repeat": 2,
-      "seconds": 3.3024377822875977
+      "seconds": 7.664247274398804
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 2,
+      "seconds": 8.578237533569336
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 2,
+      "seconds": 0.8868894577026367
     },
     {
       "family": "mmp",
       "target": "MMP3",
       "repeat": 2,
-      "seconds": 2.8604705333709717
+      "seconds": 6.233922719955444
     },
     {
       "family": "hdac",
       "target": "HDAC3",
       "repeat": 2,
-      "seconds": 5.537955284118652
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 2,
-      "seconds": 43.11870265007019
+      "seconds": 14.26285982131958
     },
     {
       "family": "cyp",
       "target": "CYP2C19",
       "repeat": 2,
-      "seconds": 4.5000951290130615
+      "seconds": 11.627120971679688
     },
     {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 2,
-      "seconds": 10.414300918579102
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 1,
+      "seconds": 158.1822395324707
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 2,
-      "seconds": 3.2655184268951416
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 2,
-      "seconds": 4.126413822174072
+      "seconds": 8.613460540771484
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 2,
-      "seconds": 2.1869874000549316
+      "seconds": 5.791484594345093
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 3,
+      "seconds": 1.601771593093872
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 2,
+      "seconds": 38.1368453502655
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 2,
+      "seconds": 11.671022415161133
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 2,
+      "seconds": 33.57139706611633
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 1,
+      "seconds": 162.28801703453064
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 3,
+      "seconds": 8.969970226287842
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 3,
+      "seconds": 12.551969289779663
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 3,
+      "seconds": 1.0044567584991455
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 3,
+      "seconds": 6.960069179534912
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 3,
+      "seconds": 13.926473140716553
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 1,
+      "seconds": 161.73688983917236
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 3,
+      "seconds": 11.676097869873047
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 3,
+      "seconds": 7.050563097000122
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 3,
+      "seconds": 6.908180236816406
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 2,
+      "seconds": 40.758503675460815
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 3,
+      "seconds": 0.9384515285491943
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 3,
+      "seconds": 14.25246787071228
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 1,
+      "seconds": 159.60250091552734
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 3,
+      "seconds": 12.104090929031372
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 3,
+      "seconds": 36.74572825431824
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 3,
+      "seconds": 8.175726175308228
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 3,
+      "seconds": 0.9769959449768066
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 3,
+      "seconds": 6.651722192764282
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 3,
+      "seconds": 11.50922417640686
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 2,
+      "seconds": 154.4469757080078
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 3,
+      "seconds": 32.209080934524536
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 3,
+      "seconds": 7.4068214893341064
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 3,
+      "seconds": 11.098236560821533
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 4,
+      "seconds": 0.950608491897583
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 3,
+      "seconds": 6.116909027099609
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 3,
+      "seconds": 14.179658651351929
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 3,
+      "seconds": 31.085760593414307
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 4,
+      "seconds": 6.62634801864624
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 4,
+      "seconds": 12.905044317245483
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 4,
+      "seconds": 4.974652290344238
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 4,
+      "seconds": 0.9746267795562744
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 2,
+      "seconds": 152.85332918167114
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 4,
+      "seconds": 11.985476016998291
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 4,
+      "seconds": 10.422698974609375
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 4,
+      "seconds": 8.073482990264893
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 3,
+      "seconds": 37.44180226325989
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 4,
+      "seconds": 8.92299199104309
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 4,
+      "seconds": 6.175333023071289
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 4,
+      "seconds": 1.0731782913208008
     },
     {
       "family": "jak",
       "target": "JAK3",
       "repeat": 2,
-      "seconds": 43.29742097854614
+      "seconds": 151.09571838378906
     },
     {
       "family": "pi3k",
-      "target": "PIK3CG",
+      "target": "PIK3CA",
+      "repeat": 4,
+      "seconds": 36.25039839744568
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 4,
+      "seconds": 9.741026878356934
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 4,
+      "seconds": 4.910374641418457
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 4,
+      "seconds": 7.509621620178223
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 4,
+      "seconds": 0.9979195594787598
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
       "repeat": 2,
-      "seconds": 12.989084959030151
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 3,
-      "seconds": 4.55657958984375
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 3,
-      "seconds": 3.376896619796753
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 3,
-      "seconds": 2.8411448001861572
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 3,
-      "seconds": 5.51582932472229
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 2,
-      "seconds": 42.6701238155365
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 3,
-      "seconds": 13.270406246185303
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 3,
-      "seconds": 4.7814836502075195
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 3,
-      "seconds": 2.762026071548462
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 3,
-      "seconds": 34.43610167503357
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 3,
-      "seconds": 2.8443830013275146
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 3,
-      "seconds": 5.516904354095459
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 3,
-      "seconds": 4.746177673339844
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 3,
-      "seconds": 10.779299020767212
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 3,
-      "seconds": 3.4241740703582764
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 3,
-      "seconds": 2.8282949924468994
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 3,
-      "seconds": 4.903180122375488
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 3,
-      "seconds": 9.852330684661865
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 3,
-      "seconds": 4.408698797225952
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 3,
-      "seconds": 43.27922606468201
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 3,
-      "seconds": 3.2375667095184326
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 3,
-      "seconds": 2.681103229522705
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 3,
-      "seconds": 5.1784563064575195
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 3,
-      "seconds": 41.7641077041626
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 3,
-      "seconds": 12.313363552093506
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 4,
-      "seconds": 4.498176097869873
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 4,
-      "seconds": 2.666041612625122
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 4,
-      "seconds": 2.2402689456939697
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 4,
-      "seconds": 5.220945358276367
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 3,
-      "seconds": 41.44076204299927
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 4,
-      "seconds": 4.4747772216796875
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 4,
-      "seconds": 12.361013650894165
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 4,
-      "seconds": 3.258925676345825
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 4,
-      "seconds": 2.7121496200561523
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 4,
-      "seconds": 4.14501428604126
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 4,
-      "seconds": 42.28366780281067
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 4,
-      "seconds": 12.435083389282227
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 4,
-      "seconds": 4.110698938369751
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 4,
-      "seconds": 3.250586986541748
+      "seconds": 153.51721262931824
     },
     {
       "family": "hdac",
       "target": "HDAC3",
       "repeat": 4,
-      "seconds": 4.192871809005737
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 4,
-      "seconds": 2.1946022510528564
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 4,
-      "seconds": 9.827272176742554
+      "seconds": 11.910218715667725
     },
     {
       "family": "jak",
-      "target": "JAK2",
-      "repeat": 4,
-      "seconds": 41.42748141288757
+      "target": "JAK1",
+      "repeat": 3,
+      "seconds": 131.1019926071167
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 4,
-      "seconds": 2.464336395263672
+      "seconds": 7.422772407531738
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 4,
+      "seconds": 38.550589084625244
     },
     {
       "family": "cyp",
       "target": "CYP2C19",
       "repeat": 4,
-      "seconds": 4.247879505157471
+      "seconds": 12.678659677505493
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 5,
+      "seconds": 1.0494070053100586
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 4,
+      "seconds": 7.246699571609497
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 4,
+      "seconds": 14.378706216812134
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 4,
+      "seconds": 31.286316633224487
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 5,
+      "seconds": 6.857792615890503
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 5,
+      "seconds": 10.888654232025146
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 5,
+      "seconds": 5.600048780441284
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 5,
+      "seconds": 1.255852222442627
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 3,
+      "seconds": 147.78787446022034
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 5,
+      "seconds": 13.43217658996582
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 5,
+      "seconds": 9.369808435440063
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 5,
+      "seconds": 8.075161218643188
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 4,
+      "seconds": 35.85956406593323
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 5,
+      "seconds": 6.811697721481323
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 5,
+      "seconds": 0.9266159534454346
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 5,
+      "seconds": 13.282109022140503
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 5,
+      "seconds": 33.5396146774292
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 3,
+      "seconds": 153.777428150177
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 5,
+      "seconds": 9.168680906295776
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 5,
+      "seconds": 13.071156740188599
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 5,
+      "seconds": 12.799901723861694
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 5,
+      "seconds": 1.102231740951538
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 5,
+      "seconds": 6.686714172363281
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 3,
+      "seconds": 157.18586254119873
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 5,
+      "seconds": 35.742676734924316
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 5,
+      "seconds": 10.641967535018921
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 5,
+      "seconds": 8.265671253204346
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 5,
+      "seconds": 6.441033840179443
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 6,
+      "seconds": 1.2358250617980957
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 4,
+      "seconds": 155.77906608581543
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 5,
+      "seconds": 12.398253440856934
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 5,
+      "seconds": 27.673253297805786
     },
     {
       "family": "jak",
       "target": "JAK3",
       "repeat": 4,
-      "seconds": 33.42290925979614
+      "seconds": 123.93648362159729
     },
     {
-      "family": "mmp",
-      "target": "MMP9",
+      "family": "jak",
+      "target": "JAK2",
       "repeat": 4,
-      "seconds": 2.5590085983276367
+      "seconds": 144.39345955848694
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 6,
+      "seconds": 7.600484609603882
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 6,
+      "seconds": 10.471980094909668
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 6,
+      "seconds": 1.1322684288024902
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 6,
+      "seconds": 5.977835655212402
     },
     {
       "family": "hdac",
-      "target": "HDAC6",
+      "target": "HDAC1",
+      "repeat": 6,
+      "seconds": 9.94513750076294
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 6,
+      "seconds": 7.850706577301025
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 6,
+      "seconds": 6.869812726974487
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
       "repeat": 4,
-      "seconds": 4.7635276317596436
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 5,
-      "seconds": 3.706183671951294
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 5,
-      "seconds": 2.4592671394348145
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 4,
-      "seconds": 11.082492351531982
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 5,
-      "seconds": 4.641892194747925
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 5,
-      "seconds": 1.9356815814971924
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 4,
-      "seconds": 32.98372793197632
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 5,
-      "seconds": 3.491959571838379
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 5,
-      "seconds": 11.209179639816284
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 5,
-      "seconds": 3.159364700317383
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 5,
-      "seconds": 2.6128101348876953
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 5,
-      "seconds": 4.971878290176392
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 5,
-      "seconds": 11.735512018203735
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 5,
-      "seconds": 41.19902992248535
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 5,
-      "seconds": 4.406817197799683
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 5,
-      "seconds": 3.1950995922088623
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 5,
-      "seconds": 33.09774613380432
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 5,
-      "seconds": 3.9464848041534424
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 5,
-      "seconds": 2.550220251083374
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 5,
-      "seconds": 3.934795379638672
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 5,
-      "seconds": 3.0106520652770996
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 5,
-      "seconds": 9.500344514846802
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 5,
-      "seconds": 2.5942440032958984
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 5,
-      "seconds": 4.890028476715088
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 5,
-      "seconds": 41.5272159576416
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 5,
-      "seconds": 11.774843692779541
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 6,
-      "seconds": 3.0806586742401123
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 6,
-      "seconds": 4.119897842407227
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 6,
-      "seconds": 2.5757956504821777
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 6,
-      "seconds": 3.926337718963623
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 5,
-      "seconds": 41.55136156082153
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 6,
-      "seconds": 12.674821615219116
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 6,
-      "seconds": 3.56056547164917
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 6,
-      "seconds": 2.5850658416748047
+      "seconds": 122.55253863334656
     },
     {
       "family": "mmp",
       "target": "MMP2",
       "repeat": 6,
-      "seconds": 2.4550368785858154
+      "seconds": 5.970369100570679
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 6,
+      "seconds": 0.9471602439880371
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 5,
+      "seconds": 34.45521140098572
     },
     {
       "family": "hdac",
       "target": "HDAC2",
       "repeat": 6,
-      "seconds": 4.955761194229126
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 6,
-      "seconds": 41.713595151901245
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 6,
-      "seconds": 4.231102228164673
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 6,
-      "seconds": 11.748755931854248
+      "seconds": 12.337605714797974
     },
     {
       "family": "dpp",
       "target": "DPP8",
       "repeat": 6,
-      "seconds": 3.040724754333496
+      "seconds": 7.738569974899292
     },
     {
-      "family": "mmp",
-      "target": "MMP3",
+      "family": "cyp",
+      "target": "CYP2C9",
       "repeat": 6,
-      "seconds": 2.0788216590881348
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 6,
-      "seconds": 33.57955312728882
+      "seconds": 10.09020733833313
     },
     {
       "family": "hdac",
       "target": "HDAC3",
       "repeat": 6,
-      "seconds": 4.888424873352051
+      "seconds": 11.95649790763855
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 6,
+      "seconds": 5.103915214538574
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 6,
+      "seconds": 1.0376403331756592
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 6,
+      "seconds": 33.093573331832886
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 6,
+      "seconds": 7.206922292709351
     },
     {
       "family": "cyp",
       "target": "CYP2C19",
       "repeat": 6,
-      "seconds": 3.1735103130340576
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 6,
-      "seconds": 3.104759454727173
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 6,
-      "seconds": 4.892550706863403
+      "seconds": 7.929049968719482
     },
     {
       "family": "pi3k",
-      "target": "PIK3CD",
+      "target": "PIK3CB",
       "repeat": 6,
-      "seconds": 12.216868877410889
+      "seconds": 32.30290508270264
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 6,
-      "seconds": 2.550431728363037
+      "seconds": 7.342900991439819
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 7,
+      "seconds": 1.0637800693511963
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 5,
+      "seconds": 121.95883703231812
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 6,
+      "seconds": 13.882330417633057
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 5,
+      "seconds": 148.3452479839325
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 7,
+      "seconds": 7.920592308044434
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 6,
+      "seconds": 34.63521695137024
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 7,
+      "seconds": 11.313940525054932
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 7,
+      "seconds": 1.0704600811004639
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 7,
+      "seconds": 6.042303800582886
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 7,
+      "seconds": 11.21793246269226
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 7,
+      "seconds": 7.542330265045166
     },
     {
       "family": "pi3k",
       "target": "PIK3CG",
       "repeat": 6,
-      "seconds": 12.462208032608032
+      "seconds": 33.92378497123718
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 7,
+      "seconds": 8.482831716537476
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 7,
+      "seconds": 4.825920581817627
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 7,
+      "seconds": 0.9785151481628418
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 7,
+      "seconds": 11.416319847106934
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 5,
+      "seconds": 143.54775643348694
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 7,
+      "seconds": 36.60288715362549
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 7,
+      "seconds": 12.153225421905518
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 7,
+      "seconds": 3.708115339279175
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 7,
+      "seconds": 7.677881956100464
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 7,
+      "seconds": 1.4809598922729492
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 7,
+      "seconds": 14.590195178985596
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 5,
+      "seconds": 152.71624064445496
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 7,
+      "seconds": 44.739954710006714
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 7,
+      "seconds": 14.1792631149292
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 6,
+      "seconds": 127.11884593963623
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 7,
+      "seconds": 8.198482513427734
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 8,
+      "seconds": 1.4090423583984375
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 7,
+      "seconds": 7.261652946472168
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 7,
+      "seconds": 16.358395099639893
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 8,
+      "seconds": 11.927675485610962
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 7,
+      "seconds": 44.30598831176758
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 6,
+      "seconds": 156.11097073554993
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 8,
+      "seconds": 8.246410846710205
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 8,
+      "seconds": 1.1795296669006348
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 8,
+      "seconds": 6.654072284698486
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 8,
+      "seconds": 11.756247758865356
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 7,
+      "seconds": 32.28039741516113
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 8,
+      "seconds": 8.70909070968628
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 8,
+      "seconds": 7.748457670211792
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 8,
+      "seconds": 6.798757314682007
     },
     {
       "family": "jak",
       "target": "JAK3",
       "repeat": 6,
-      "seconds": 40.92537021636963
+      "seconds": 153.78998374938965
     },
     {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 7,
-      "seconds": 3.9622693061828613
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 8,
+      "seconds": 1.422428846359253
     },
     {
-      "family": "dpp",
-      "target": "DPP4",
+      "family": "jak",
+      "target": "JAK1",
       "repeat": 7,
-      "seconds": 3.0324690341949463
+      "seconds": 126.89845395088196
     },
     {
       "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 7,
-      "seconds": 3.894876480102539
+      "target": "HDAC2",
+      "repeat": 8,
+      "seconds": 16.551228046417236
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 8,
+      "seconds": 32.14174294471741
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 8,
+      "seconds": 11.436512231826782
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 8,
+      "seconds": 7.718711614608765
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 8,
+      "seconds": 0.9580516815185547
     },
     {
       "family": "mmp",
-      "target": "MMP1",
-      "repeat": 7,
-      "seconds": 2.5183818340301514
+      "target": "MMP3",
+      "repeat": 8,
+      "seconds": 5.477181673049927
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 6,
-      "seconds": 39.310200929641724
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 7,
-      "seconds": 9.190972089767456
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 7,
-      "seconds": 2.1430704593658447
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 7,
-      "seconds": 1.8973362445831299
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 7,
-      "seconds": 29.74239754676819
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 7,
-      "seconds": 2.429705858230591
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 7,
-      "seconds": 1.2701365947723389
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 7,
-      "seconds": 2.6469147205352783
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 7,
-      "seconds": 1.915947675704956
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 7,
-      "seconds": 7.697222709655762
+      "seconds": 162.47076225280762
     },
     {
       "family": "hdac",
       "target": "HDAC3",
-      "repeat": 7,
-      "seconds": 3.1034088134765625
+      "repeat": 8,
+      "seconds": 17.288078546524048
     },
     {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 7,
-      "seconds": 1.1133575439453125
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 8,
+      "seconds": 12.06025505065918
     },
     {
       "family": "jak",
       "target": "JAK2",
       "repeat": 7,
-      "seconds": 24.809056520462036
+      "seconds": 135.14005088806152
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 8,
+      "seconds": 6.585763931274414
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 8,
+      "seconds": 10.326630592346191
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 9,
+      "seconds": 1.239405632019043
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 8,
+      "seconds": 13.142042875289917
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 8,
+      "seconds": 43.277989625930786
     },
     {
       "family": "cyp",
-      "target": "CYP2C19",
+      "target": "CYP3A4",
+      "repeat": 9,
+      "seconds": 10.39240837097168
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 9,
+      "seconds": 7.466647386550903
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 9,
+      "seconds": 6.104302883148193
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 8,
+      "seconds": 40.90713858604431
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 9,
+      "seconds": 13.967674493789673
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 9,
+      "seconds": 1.5351815223693848
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 9,
+      "seconds": 8.107407569885254
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 9,
+      "seconds": 12.814706802368164
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 8,
+      "seconds": 38.98505258560181
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 9,
+      "seconds": 6.00247597694397
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
       "repeat": 7,
-      "seconds": 2.6385867595672607
+      "seconds": 158.60947966575623
     },
     {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 7,
-      "seconds": 8.132458448410034
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 7,
-      "seconds": 1.49155855178833
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 7,
-      "seconds": 1.5315072536468506
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 9,
+      "seconds": 0.9586212635040283
     },
     {
       "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 7,
-      "seconds": 3.0008444786071777
+      "target": "HDAC2",
+      "repeat": 9,
+      "seconds": 11.787912130355835
     },
     {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 7,
-      "seconds": 6.093930244445801
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 9,
+      "seconds": 8.116523265838623
     },
     {
       "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 8,
-      "seconds": 2.6321370601654053
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 8,
-      "seconds": 1.901198387145996
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 7,
-      "seconds": 29.964881896972656
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 8,
-      "seconds": 1.5815715789794922
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 8,
-      "seconds": 2.736085891723633
+      "target": "CYP2C9",
+      "repeat": 9,
+      "seconds": 9.485013484954834
     },
     {
       "family": "pi3k",
       "target": "PIK3CA",
-      "repeat": 8,
-      "seconds": 6.164944887161255
+      "repeat": 9,
+      "seconds": 38.143057107925415
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 9,
+      "seconds": 6.642996311187744
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 9,
+      "seconds": 1.133122444152832
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 7,
-      "seconds": 30.29204797744751
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 8,
-      "seconds": 2.065302610397339
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 8,
-      "seconds": 1.9469473361968994
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 8,
-      "seconds": 1.5999279022216797
+      "seconds": 158.41668915748596
     },
     {
       "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 8,
-      "seconds": 3.096160650253296
+      "target": "HDAC3",
+      "repeat": 9,
+      "seconds": 14.771238088607788
     },
     {
       "family": "jak",
       "target": "JAK1",
       "repeat": 8,
-      "seconds": 24.21225643157959
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 8,
-      "seconds": 2.1308414936065674
+      "seconds": 134.42939066886902
     },
     {
       "family": "dpp",
-      "target": "DPP8",
-      "repeat": 8,
-      "seconds": 1.763918161392212
+      "target": "DPP9",
+      "repeat": 9,
+      "seconds": 7.245672941207886
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 9,
+      "seconds": 11.316376686096191
     },
     {
       "family": "pi3k",
       "target": "PIK3CB",
-      "repeat": 8,
-      "seconds": 7.778700351715088
+      "repeat": 9,
+      "seconds": 36.369089126586914
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 10,
+      "seconds": 1.1401276588439941
     },
     {
       "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 8,
-      "seconds": 3.1026217937469482
+      "target": "HDAC6",
+      "repeat": 9,
+      "seconds": 11.330796003341675
     },
     {
       "family": "mmp",
-      "target": "MMP3",
-      "repeat": 8,
-      "seconds": 1.2567174434661865
+      "target": "MMP9",
+      "repeat": 9,
+      "seconds": 6.483326435089111
     },
     {
       "family": "jak",
       "target": "JAK2",
       "repeat": 8,
-      "seconds": 23.709489107131958
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 8,
-      "seconds": 2.010812520980835
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 8,
-      "seconds": 7.491091251373291
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 8,
-      "seconds": 1.862076759338379
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 8,
-      "seconds": 2.4546172618865967
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 8,
-      "seconds": 1.213059663772583
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 8,
-      "seconds": 7.448849678039551
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 9,
-      "seconds": 2.112366199493408
+      "seconds": 131.24504399299622
     },
     {
       "family": "dpp",
       "target": "DPP4",
-      "repeat": 9,
-      "seconds": 1.55332350730896
+      "repeat": 10,
+      "seconds": 8.020073175430298
     },
     {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 8,
-      "seconds": 29.28667688369751
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 10,
+      "seconds": 14.480070114135742
     },
     {
       "family": "mmp",
       "target": "MMP1",
+      "repeat": 10,
+      "seconds": 7.679983139038086
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
       "repeat": 9,
-      "seconds": 1.2783527374267578
+      "seconds": 40.87211632728577
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 10,
+      "seconds": 1.5134024620056152
     },
     {
       "family": "hdac",
       "target": "HDAC1",
-      "repeat": 9,
-      "seconds": 3.070729970932007
+      "repeat": 10,
+      "seconds": 16.89587903022766
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 10,
+      "seconds": 9.523502826690674
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 10,
+      "seconds": 13.75869631767273
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 8,
-      "seconds": 24.009350776672363
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 9,
-      "seconds": 2.702441930770874
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 9,
-      "seconds": 1.6073832511901855
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 9,
-      "seconds": 7.604114532470703
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 9,
-      "seconds": 2.565810441970825
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 9,
-      "seconds": 1.5516507625579834
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 9,
-      "seconds": 7.764838695526123
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 9,
-      "seconds": 29.556276559829712
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 9,
-      "seconds": 2.3194024562835693
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 9,
-      "seconds": 1.9278981685638428
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 9,
-      "seconds": 1.5006463527679443
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 9,
-      "seconds": 3.072571039199829
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 9,
-      "seconds": 7.609861850738525
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 9,
-      "seconds": 2.6649513244628906
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 9,
-      "seconds": 30.128937244415283
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 9,
-      "seconds": 1.5812571048736572
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 9,
-      "seconds": 2.406832695007324
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 9,
-      "seconds": 1.5802526473999023
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 9,
-      "seconds": 29.532698392868042
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 10,
-      "seconds": 2.5879244804382324
+      "seconds": 128.35060954093933
     },
     {
       "family": "pi3k",
       "target": "PIK3CG",
       "repeat": 9,
-      "seconds": 7.680615425109863
+      "seconds": 39.782429695129395
     },
     {
-      "family": "dpp",
-      "target": "DPP4",
+      "family": "cathepsin",
+      "target": "CTSL",
       "repeat": 10,
-      "seconds": 1.52862548828125
+      "seconds": 1.0109293460845947
     },
     {
       "family": "mmp",
-      "target": "MMP1",
+      "target": "MMP2",
       "repeat": 10,
-      "seconds": 1.3114149570465088
+      "seconds": 6.0794618129730225
     },
     {
       "family": "hdac",
-      "target": "HDAC1",
+      "target": "HDAC2",
       "repeat": 10,
-      "seconds": 2.9543871879577637
+      "seconds": 12.677168846130371
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 8,
+      "seconds": 156.2605164051056
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 10,
+      "seconds": 9.334593057632446
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 10,
+      "seconds": 7.464574575424194
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 10,
+      "seconds": 6.857637643814087
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 10,
+      "seconds": 1.467508316040039
     },
     {
       "family": "pi3k",
       "target": "PIK3CA",
       "repeat": 10,
-      "seconds": 7.7744245529174805
+      "seconds": 41.51761841773987
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 10,
+      "seconds": 12.323876857757568
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 10,
+      "seconds": 6.991367340087891
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 10,
+      "seconds": 11.886244058609009
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 10,
+      "seconds": 36.823983669281006
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 10,
+      "seconds": 5.945621728897095
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 11,
+      "seconds": 1.0903105735778809
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 10,
+      "seconds": 11.265674591064453
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 9,
+      "seconds": 161.30232572555542
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 11,
+      "seconds": 10.549730062484741
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 10,
+      "seconds": 40.537957429885864
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 11,
+      "seconds": 9.04684853553772
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 9,
+      "seconds": 153.8152425289154
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 11,
+      "seconds": 6.586579084396362
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 11,
+      "seconds": 1.5983262062072754
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 11,
+      "seconds": 12.754623889923096
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 10,
+      "seconds": 32.707627296447754
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 11,
+      "seconds": 7.614235162734985
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 11,
+      "seconds": 11.214393854141235
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 11,
+      "seconds": 6.011543273925781
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 11,
+      "seconds": 12.50344204902649
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 11,
+      "seconds": 1.1005592346191406
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 9,
+      "seconds": 153.25756287574768
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 11,
+      "seconds": 8.41272234916687
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 11,
+      "seconds": 11.656049251556396
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 11,
+      "seconds": 6.661222457885742
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 11,
+      "seconds": 39.501534938812256
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 9,
-      "seconds": 30.02060341835022
+      "seconds": 155.09880375862122
     },
     {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 10,
-      "seconds": 1.8132641315460205
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 10,
-      "seconds": 2.619473934173584
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 10,
-      "seconds": 1.3038272857666016
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 11,
+      "seconds": 1.2198715209960938
     },
     {
       "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 10,
-      "seconds": 2.4441192150115967
+      "target": "HDAC3",
+      "repeat": 11,
+      "seconds": 12.516505718231201
     },
     {
       "family": "pi3k",
       "target": "PIK3CB",
-      "repeat": 10,
-      "seconds": 7.72297739982605
+      "repeat": 11,
+      "seconds": 33.15104675292969
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 11,
+      "seconds": 7.2649085521698
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 11,
+      "seconds": 10.03656792640686
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 11,
+      "seconds": 5.266804933547974
     },
     {
       "family": "jak",
       "target": "JAK1",
       "repeat": 10,
-      "seconds": 29.560837984085083
+      "seconds": 154.04790043830872
     },
     {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 10,
-      "seconds": 1.677008867263794
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 10,
-      "seconds": 2.0560057163238525
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 10,
-      "seconds": 1.2905604839324951
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 12,
+      "seconds": 1.5449974536895752
     },
     {
       "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 10,
-      "seconds": 2.4940168857574463
+      "target": "HDAC6",
+      "repeat": 11,
+      "seconds": 12.59780740737915
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 12,
+      "seconds": 8.701180219650269
     },
     {
       "family": "pi3k",
       "target": "PIK3CD",
-      "repeat": 10,
-      "seconds": 7.488304376602173
+      "repeat": 11,
+      "seconds": 28.888147115707397
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 12,
+      "seconds": 7.39134955406189
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 12,
+      "seconds": 6.207259893417358
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 12,
+      "seconds": 0.9827558994293213
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 12,
+      "seconds": 10.371574640274048
     },
     {
       "family": "jak",
       "target": "JAK2",
       "repeat": 10,
-      "seconds": 30.33986759185791
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 10,
-      "seconds": 1.5395591259002686
+      "seconds": 157.14187455177307
     },
     {
       "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 10,
-      "seconds": 2.5243778228759766
+      "target": "CYP2D6",
+      "repeat": 12,
+      "seconds": 7.937242746353149
     },
     {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 10,
-      "seconds": 1.263061761856079
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 10,
-      "seconds": 2.474369525909424
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 12,
+      "seconds": 7.703561067581177
     },
     {
       "family": "pi3k",
       "target": "PIK3CG",
-      "repeat": 10,
-      "seconds": 6.077654600143433
+      "repeat": 11,
+      "seconds": 36.09790325164795
     },
     {
       "family": "jak",
       "target": "JAK3",
       "repeat": 10,
-      "seconds": 29.630974769592285
+      "seconds": 147.32310485839844
     },
     {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 11,
-      "seconds": 2.3435540199279785
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 11,
-      "seconds": 1.8569836616516113
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 11,
-      "seconds": 2.4558403491973877
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 11,
-      "seconds": 1.214118242263794
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 12,
+      "seconds": 0.9849636554718018
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 10,
-      "seconds": 23.51828694343567
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 11,
-      "seconds": 2.6020894050598145
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 11,
-      "seconds": 1.8992712497711182
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 11,
-      "seconds": 7.616466045379639
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 11,
-      "seconds": 1.517507553100586
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 11,
-      "seconds": 2.973139762878418
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 11,
-      "seconds": 7.358842611312866
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 11,
-      "seconds": 29.440171718597412
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 11,
-      "seconds": 2.6397147178649902
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 11,
-      "seconds": 1.8332722187042236
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 11,
-      "seconds": 2.8302080631256104
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 11,
-      "seconds": 1.5411396026611328
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 11,
-      "seconds": 6.194674015045166
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 11,
-      "seconds": 29.91103172302246
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 11,
-      "seconds": 2.627847671508789
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 11,
-      "seconds": 1.9475429058074951
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 11,
-      "seconds": 23.476567029953003
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 11,
-      "seconds": 1.3146634101867676
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 11,
-      "seconds": 2.7269723415374756
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 12,
-      "seconds": 1.8344578742980957
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 12,
-      "seconds": 1.8965566158294678
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 12,
-      "seconds": 2.4574575424194336
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 11,
-      "seconds": 7.408845901489258
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 12,
-      "seconds": 1.5346643924713135
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 12,
-      "seconds": 7.657479286193848
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 12,
-      "seconds": 2.1189539432525635
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 11,
-      "seconds": 29.793965816497803
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 12,
-      "seconds": 1.9541308879852295
+      "seconds": 129.65222692489624
     },
     {
       "family": "mmp",
       "target": "MMP2",
       "repeat": 12,
-      "seconds": 1.253364086151123
+      "seconds": 4.964975118637085
     },
     {
       "family": "hdac",
       "target": "HDAC2",
       "repeat": 12,
-      "seconds": 2.933972120285034
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 12,
-      "seconds": 24.190515279769897
+      "seconds": 11.297639846801758
     },
     {
       "family": "cyp",
       "target": "CYP2C9",
       "repeat": 12,
-      "seconds": 2.159893274307251
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 12,
-      "seconds": 7.770557641983032
+      "seconds": 9.554919481277466
     },
     {
       "family": "dpp",
       "target": "DPP8",
       "repeat": 12,
-      "seconds": 1.9074294567108154
+      "seconds": 8.353490829467773
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 12,
+      "seconds": 34.184309244155884
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 12,
+      "seconds": 1.2346632480621338
     },
     {
       "family": "mmp",
       "target": "MMP3",
       "repeat": 12,
-      "seconds": 1.5713465213775635
+      "seconds": 6.896744251251221
     },
     {
       "family": "hdac",
       "target": "HDAC3",
       "repeat": 12,
-      "seconds": 2.4548983573913574
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 12,
-      "seconds": 7.640290975570679
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 12,
-      "seconds": 29.711762189865112
+      "seconds": 12.365164995193481
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 12,
-      "seconds": 1.4854578971862793
+      "seconds": 6.794202089309692
     },
     {
       "family": "cyp",
       "target": "CYP2C19",
       "repeat": 12,
-      "seconds": 2.56500244140625
+      "seconds": 11.540213823318481
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 12,
-      "seconds": 1.2401537895202637
+      "seconds": 6.161739826202393
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 12,
+      "seconds": 37.47818922996521
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 13,
+      "seconds": 1.280548095703125
     },
     {
       "family": "hdac",
       "target": "HDAC6",
       "repeat": 12,
-      "seconds": 2.9827423095703125
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 12,
-      "seconds": 23.404258012771606
+      "seconds": 13.50070834159851
     },
     {
       "family": "cyp",
       "target": "CYP3A4",
       "repeat": 13,
-      "seconds": 2.216859817504883
+      "seconds": 8.300621509552002
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 12,
+      "seconds": 37.06351923942566
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 11,
+      "seconds": 155.94886589050293
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 11,
+      "seconds": 118.13241052627563
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 13,
+      "seconds": 4.727605819702148
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 13,
+      "seconds": 0.9786455631256104
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 13,
+      "seconds": 7.0590550899505615
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 13,
+      "seconds": 11.538080930709839
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 13,
+      "seconds": 10.989050388336182
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 11,
+      "seconds": 152.58192682266235
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 13,
+      "seconds": 7.425848960876465
     },
     {
       "family": "pi3k",
       "target": "PIK3CG",
       "repeat": 12,
-      "seconds": 7.518987417221069
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 13,
-      "seconds": 1.8407304286956787
+      "seconds": 36.69986963272095
     },
     {
       "family": "mmp",
-      "target": "MMP1",
+      "target": "MMP2",
       "repeat": 13,
-      "seconds": 1.2274787425994873
+      "seconds": 7.606421947479248
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 13,
+      "seconds": 1.8001773357391357
     },
     {
       "family": "hdac",
-      "target": "HDAC1",
+      "target": "HDAC2",
       "repeat": 13,
-      "seconds": 3.05245304107666
+      "seconds": 12.235697031021118
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 13,
+      "seconds": 9.936975002288818
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 13,
+      "seconds": 7.053910493850708
     },
     {
       "family": "pi3k",
       "target": "PIK3CA",
       "repeat": 13,
-      "seconds": 7.72130274772644
+      "seconds": 35.74801182746887
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 13,
+      "seconds": 8.048192024230957
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 13,
+      "seconds": 1.4919342994689941
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 12,
+      "seconds": 128.0358817577362
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 13,
+      "seconds": 14.408953189849854
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 11,
+      "seconds": 149.39035320281982
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 13,
+      "seconds": 9.334239482879639
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 13,
+      "seconds": 13.858105182647705
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 13,
+      "seconds": 43.824010372161865
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 14,
+      "seconds": 1.2292828559875488
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 13,
+      "seconds": 5.004338026046753
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 13,
+      "seconds": 15.712270975112915
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 12,
+      "seconds": 125.4503104686737
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 14,
+      "seconds": 13.101417303085327
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 14,
+      "seconds": 9.012863159179688
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 13,
+      "seconds": 43.11819410324097
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 14,
+      "seconds": 1.2828412055969238
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 14,
+      "seconds": 8.175275325775146
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 14,
+      "seconds": 14.488039016723633
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 12,
+      "seconds": 155.7768955230713
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 14,
+      "seconds": 9.183029174804688
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 14,
+      "seconds": 7.4109532833099365
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 14,
+      "seconds": 7.404330492019653
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 13,
+      "seconds": 41.987221002578735
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 14,
+      "seconds": 1.4476659297943115
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 14,
+      "seconds": 13.390055656433105
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 14,
+      "seconds": 8.33719778060913
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 14,
+      "seconds": 37.490063428878784
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 14,
+      "seconds": 11.925718307495117
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 14,
+      "seconds": 4.973839998245239
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 14,
+      "seconds": 1.2196171283721924
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 12,
-      "seconds": 28.988293409347534
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 13,
-      "seconds": 2.515474557876587
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 13,
-      "seconds": 1.5459470748901367
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 13,
-      "seconds": 1.5262129306793213
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 13,
-      "seconds": 2.475931406021118
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 13,
-      "seconds": 7.674968242645264
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 13,
-      "seconds": 28.666903257369995
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 13,
-      "seconds": 2.0563597679138184
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 13,
-      "seconds": 1.6954500675201416
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 13,
-      "seconds": 1.5459613800048828
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 13,
-      "seconds": 2.344170570373535
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 13,
-      "seconds": 29.80374002456665
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 13,
-      "seconds": 7.5769243240356445
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 13,
-      "seconds": 1.8524646759033203
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 13,
-      "seconds": 2.6470084190368652
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 13,
-      "seconds": 1.320556640625
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 13,
-      "seconds": 3.0595955848693848
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 13,
-      "seconds": 29.767539739608765
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 13,
-      "seconds": 7.657832384109497
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 14,
-      "seconds": 1.887939691543579
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 14,
-      "seconds": 2.4646966457366943
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 14,
-      "seconds": 1.532979965209961
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 14,
-      "seconds": 3.0541975498199463
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 13,
-      "seconds": 29.242289543151855
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 14,
-      "seconds": 7.656631946563721
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 14,
-      "seconds": 2.092250347137451
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 14,
-      "seconds": 1.867919921875
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 14,
-      "seconds": 1.5558197498321533
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 14,
-      "seconds": 3.022601842880249
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 14,
-      "seconds": 23.753451824188232
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 14,
-      "seconds": 2.5640482902526855
+      "seconds": 155.9179084300995
     },
     {
       "family": "pi3k",
       "target": "PIK3CB",
       "repeat": 14,
-      "seconds": 6.041002035140991
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 14,
-      "seconds": 1.933847188949585
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 14,
-      "seconds": 1.2332215309143066
+      "seconds": 29.06725239753723
     },
     {
       "family": "hdac",
       "target": "HDAC3",
       "repeat": 14,
-      "seconds": 3.0074634552001953
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 14,
-      "seconds": 7.845186948776245
+      "seconds": 14.469316959381104
     },
     {
       "family": "cyp",
       "target": "CYP2C19",
       "repeat": 14,
-      "seconds": 2.3522510528564453
+      "seconds": 10.558981657028198
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 14,
-      "seconds": 1.5091972351074219
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 14,
-      "seconds": 29.990941286087036
+      "seconds": 6.563255310058594
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 14,
-      "seconds": 1.604372501373291
+      "seconds": 6.4619457721710205
     },
     {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 14,
-      "seconds": 3.0424065589904785
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 14,
-      "seconds": 7.701289176940918
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 14,
-      "seconds": 29.165308952331543
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
+      "family": "cathepsin",
+      "target": "CTSB",
       "repeat": 15,
-      "seconds": 1.907130479812622
+      "seconds": 1.1515116691589355
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 14,
+      "seconds": 14.874110460281372
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 13,
+      "seconds": 161.0924084186554
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 14,
+      "seconds": 42.67743110656738
     },
     {
       "family": "cyp",
       "target": "CYP3A4",
       "repeat": 15,
-      "seconds": 2.6690123081207275
+      "seconds": 13.639559268951416
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 15,
+      "seconds": 9.15024995803833
     },
     {
       "family": "mmp",
       "target": "MMP1",
       "repeat": 15,
-      "seconds": 1.59822416305542
+      "seconds": 6.826005697250366
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 15,
+      "seconds": 1.2909927368164062
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 13,
+      "seconds": 163.955570936203
     },
     {
       "family": "hdac",
       "target": "HDAC1",
       "repeat": 15,
-      "seconds": 2.736896514892578
+      "seconds": 12.161157846450806
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 14,
+      "seconds": 40.00575232505798
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 15,
+      "seconds": 6.8230836391448975
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 15,
+      "seconds": 7.230242967605591
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 15,
+      "seconds": 4.149014234542847
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 15,
+      "seconds": 1.2970750331878662
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 15,
+      "seconds": 10.350178956985474
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 15,
+      "seconds": 28.49082112312317
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 13,
+      "seconds": 163.05459666252136
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 14,
+      "seconds": 129.95373272895813
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 15,
+      "seconds": 10.786473751068115
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 15,
+      "seconds": 8.13589334487915
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 15,
+      "seconds": 1.3170678615570068
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 15,
+      "seconds": 12.096463918685913
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 15,
+      "seconds": 6.954963684082031
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 13,
+      "seconds": 155.10552287101746
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 15,
+      "seconds": 7.529060363769531
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 15,
+      "seconds": 8.916856050491333
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 15,
+      "seconds": 12.076812267303467
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 15,
+      "seconds": 35.13013434410095
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 16,
+      "seconds": 1.2052967548370361
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 15,
+      "seconds": 6.1457719802856445
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 16,
+      "seconds": 7.584148168563843
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 16,
+      "seconds": 12.640766382217407
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 14,
+      "seconds": 149.08079743385315
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 15,
+      "seconds": 35.90119981765747
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 16,
+      "seconds": 1.2409732341766357
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 16,
+      "seconds": 7.753643989562988
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 16,
+      "seconds": 15.228479385375977
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 16,
+      "seconds": 8.535163164138794
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 16,
+      "seconds": 8.230849981307983
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 15,
+      "seconds": 38.78966283798218
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 16,
+      "seconds": 5.125842809677124
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 16,
+      "seconds": 1.3493082523345947
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 16,
+      "seconds": 12.372437000274658
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 14,
+      "seconds": 155.8478991985321
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 16,
+      "seconds": 28.561298370361328
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 16,
+      "seconds": 7.592327833175659
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 16,
+      "seconds": 10.707271814346313
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 16,
+      "seconds": 4.271616220474243
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 16,
+      "seconds": 11.680418014526367
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 16,
+      "seconds": 0.9360160827636719
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 14,
-      "seconds": 29.260844945907593
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 15,
-      "seconds": 6.1437578201293945
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 15,
-      "seconds": 2.1488890647888184
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 15,
-      "seconds": 1.9121677875518799
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 15,
-      "seconds": 2.404942274093628
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 15,
-      "seconds": 1.2608263492584229
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 15,
-      "seconds": 7.834587097167969
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 15,
-      "seconds": 29.812993049621582
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 15,
-      "seconds": 2.609727144241333
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 15,
-      "seconds": 1.808983564376831
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 15,
-      "seconds": 1.5430877208709717
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 15,
-      "seconds": 2.5024542808532715
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 15,
-      "seconds": 7.464963436126709
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 15,
-      "seconds": 29.141536474227905
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 15,
-      "seconds": 2.11102294921875
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 15,
-      "seconds": 1.897082805633545
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 15,
-      "seconds": 1.5665075778961182
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 15,
-      "seconds": 3.015371084213257
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 15,
-      "seconds": 29.008982181549072
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 16,
-      "seconds": 2.6780474185943604
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 15,
-      "seconds": 7.518990993499756
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 16,
-      "seconds": 1.4881830215454102
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 16,
-      "seconds": 1.59039306640625
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 16,
-      "seconds": 2.886401653289795
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 16,
-      "seconds": 6.15151572227478
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 15,
-      "seconds": 29.16163444519043
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 16,
-      "seconds": 2.0686793327331543
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 16,
-      "seconds": 1.8046529293060303
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 16,
-      "seconds": 1.2266435623168945
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 16,
-      "seconds": 2.9921014308929443
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 16,
-      "seconds": 23.527048349380493
+      "seconds": 150.77096962928772
     },
     {
       "family": "pi3k",
       "target": "PIK3CB",
       "repeat": 16,
-      "seconds": 6.158071756362915
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 16,
-      "seconds": 2.646564483642578
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 16,
-      "seconds": 1.7125976085662842
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 16,
-      "seconds": 1.1784753799438477
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 16,
-      "seconds": 2.938842296600342
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 16,
-      "seconds": 7.664690971374512
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 16,
-      "seconds": 29.235830545425415
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 16,
-      "seconds": 2.7337310314178467
+      "seconds": 28.41211175918579
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 16,
-      "seconds": 1.5116369724273682
+      "seconds": 4.759919881820679
     },
     {
-      "family": "hdac",
-      "target": "HDAC6",
+      "family": "cyp",
+      "target": "CYP2C19",
       "repeat": 16,
-      "seconds": 2.4214351177215576
+      "seconds": 10.177067041397095
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 16,
-      "seconds": 1.5583360195159912
+      "seconds": 6.119443416595459
     },
     {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 16,
-      "seconds": 23.938345193862915
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
+      "family": "cathepsin",
+      "target": "CTSB",
       "repeat": 17,
-      "seconds": 2.6765289306640625
+      "seconds": 0.8857765197753906
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 16,
+      "seconds": 10.269222974777222
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 15,
+      "seconds": 147.09389448165894
     },
     {
       "family": "dpp",
       "target": "DPP4",
       "repeat": 17,
-      "seconds": 1.894784927368164
+      "seconds": 8.867529392242432
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 16,
+      "seconds": 32.646883726119995
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 17,
+      "seconds": 12.603991985321045
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 17,
+      "seconds": 5.2229132652282715
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 17,
+      "seconds": 1.0753395557403564
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 17,
+      "seconds": 10.949124097824097
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 15,
+      "seconds": 145.74933195114136
     },
     {
       "family": "pi3k",
       "target": "PIK3CG",
       "repeat": 16,
-      "seconds": 7.56764554977417
+      "seconds": 34.64873766899109
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 17,
+      "seconds": 9.270724534988403
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 17,
+      "seconds": 7.30877423286438
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 17,
+      "seconds": 6.48033881187439
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 17,
+      "seconds": 1.2558448314666748
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 15,
+      "seconds": 147.11082196235657
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 17,
+      "seconds": 13.32035207748413
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 17,
+      "seconds": 34.628387689590454
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 16,
+      "seconds": 122.9946231842041
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 17,
+      "seconds": 6.761398553848267
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 17,
+      "seconds": 8.88029932975769
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 17,
+      "seconds": 1.280334234237671
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 17,
+      "seconds": 4.369770765304565
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 17,
+      "seconds": 10.198259830474854
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 15,
+      "seconds": 147.3855335712433
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 17,
+      "seconds": 26.18805241584778
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 17,
+      "seconds": 11.255992650985718
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 17,
+      "seconds": 6.859581708908081
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 17,
+      "seconds": 8.67816948890686
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 18,
+      "seconds": 0.8591580390930176
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 17,
+      "seconds": 11.084044218063354
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 18,
+      "seconds": 7.762022972106934
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 18,
+      "seconds": 6.162566423416138
     },
     {
       "family": "mmp",
       "target": "MMP1",
+      "repeat": 18,
+      "seconds": 6.2673139572143555
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
       "repeat": 17,
-      "seconds": 1.2769815921783447
+      "seconds": 33.48956823348999
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 16,
+      "seconds": 118.17954516410828
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 18,
+      "seconds": 1.0977768898010254
     },
     {
       "family": "hdac",
       "target": "HDAC1",
+      "repeat": 18,
+      "seconds": 12.726377964019775
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 16,
+      "seconds": 141.36255836486816
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
       "repeat": 17,
-      "seconds": 2.9615957736968994
+      "seconds": 27.576167345046997
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 18,
+      "seconds": 7.525512933731079
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 18,
+      "seconds": 11.406493186950684
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 18,
+      "seconds": 1.1072461605072021
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 18,
+      "seconds": 9.030452489852905
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 18,
+      "seconds": 6.0645835399627686
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 16,
-      "seconds": 23.48659348487854
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 17,
-      "seconds": 2.256941556930542
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 17,
-      "seconds": 1.9209017753601074
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 17,
-      "seconds": 7.721778631210327
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 17,
-      "seconds": 1.5550734996795654
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 17,
-      "seconds": 3.1081185340881348
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 17,
-      "seconds": 23.706401109695435
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 17,
-      "seconds": 6.23006534576416
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 17,
-      "seconds": 2.103989839553833
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 17,
-      "seconds": 1.7217695713043213
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 17,
-      "seconds": 1.246211290359497
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 17,
-      "seconds": 2.462611675262451
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 17,
-      "seconds": 23.951817512512207
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 17,
-      "seconds": 7.652877330780029
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 17,
-      "seconds": 1.863210678100586
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 17,
-      "seconds": 2.56034779548645
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 17,
-      "seconds": 1.6031088829040527
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 17,
-      "seconds": 2.4770548343658447
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 17,
-      "seconds": 6.179168462753296
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 18,
-      "seconds": 2.0949337482452393
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 17,
-      "seconds": 29.99516749382019
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 18,
-      "seconds": 1.6054675579071045
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 18,
-      "seconds": 1.628692388534546
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 18,
-      "seconds": 3.10573673248291
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 17,
-      "seconds": 23.712512254714966
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 18,
-      "seconds": 2.5907857418060303
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 18,
-      "seconds": 6.065293073654175
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 18,
-      "seconds": 1.9069085121154785
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 18,
-      "seconds": 1.5414299964904785
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 18,
-      "seconds": 2.4028360843658447
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 18,
-      "seconds": 7.5824573040008545
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 18,
-      "seconds": 2.72442889213562
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 18,
-      "seconds": 29.136760473251343
+      "seconds": 115.67018818855286
     },
     {
       "family": "dpp",
       "target": "DPP8",
       "repeat": 18,
-      "seconds": 1.5179181098937988
+      "seconds": 5.977500677108765
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 18,
+      "seconds": 10.909872055053711
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 18,
+      "seconds": 29.815760612487793
     },
     {
       "family": "mmp",
       "target": "MMP3",
       "repeat": 18,
-      "seconds": 1.5733256340026855
+      "seconds": 7.088636636734009
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 18,
+      "seconds": 1.5489187240600586
     },
     {
       "family": "hdac",
       "target": "HDAC3",
       "repeat": 18,
-      "seconds": 3.0435807704925537
+      "seconds": 13.961085081100464
     },
     {
       "family": "jak",
-      "target": "JAK2",
-      "repeat": 18,
-      "seconds": 23.636418342590332
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 18,
-      "seconds": 6.117700099945068
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 18,
-      "seconds": 2.6023755073547363
+      "target": "JAK1",
+      "repeat": 17,
+      "seconds": 117.39618945121765
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 18,
-      "seconds": 1.894796371459961
+      "seconds": 7.479165077209473
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 18,
+      "seconds": 10.951798677444458
     },
     {
       "family": "hdac",
       "target": "HDAC6",
       "repeat": 18,
-      "seconds": 2.416072368621826
+      "seconds": 10.66883134841919
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 19,
+      "seconds": 1.1574938297271729
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 18,
-      "seconds": 1.4297754764556885
+      "seconds": 5.439706802368164
     },
     {
       "family": "pi3k",
-      "target": "PIK3CG",
+      "target": "PIK3CB",
       "repeat": 18,
-      "seconds": 7.7160866260528564
+      "seconds": 33.61654543876648
     },
     {
-      "family": "jak",
-      "target": "JAK3",
+      "family": "pi3k",
+      "target": "PIK3CD",
       "repeat": 18,
-      "seconds": 29.60727596282959
+      "seconds": 27.16421103477478
     },
     {
       "family": "dpp",
       "target": "DPP4",
       "repeat": 19,
-      "seconds": 1.8927114009857178
+      "seconds": 7.746317625045776
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 17,
+      "seconds": 117.98263955116272
     },
     {
       "family": "cyp",
       "target": "CYP3A4",
       "repeat": 19,
-      "seconds": 2.581397294998169
+      "seconds": 10.960292339324951
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 19,
+      "seconds": 1.5243690013885498
     },
     {
       "family": "mmp",
       "target": "MMP1",
       "repeat": 19,
-      "seconds": 1.580235242843628
+      "seconds": 7.665675163269043
     },
     {
       "family": "hdac",
       "target": "HDAC1",
       "repeat": 19,
-      "seconds": 3.0703272819519043
+      "seconds": 14.430834531784058
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 19,
+      "seconds": 11.133142232894897
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 19,
+      "seconds": 8.139718055725098
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 18,
+      "seconds": 38.76282072067261
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 19,
+      "seconds": 6.612673997879028
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 19,
+      "seconds": 0.9614477157592773
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 19,
+      "seconds": 11.909159421920776
     },
     {
       "family": "pi3k",
       "target": "PIK3CA",
       "repeat": 19,
-      "seconds": 7.698481559753418
+      "seconds": 39.66156721115112
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 17,
+      "seconds": 124.11081457138062
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 19,
+      "seconds": 11.993462085723877
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 17,
+      "seconds": 145.07823133468628
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 19,
+      "seconds": 8.998234272003174
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 19,
+      "seconds": 1.4265203475952148
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 19,
+      "seconds": 7.510686159133911
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 19,
+      "seconds": 13.40084981918335
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 19,
+      "seconds": 9.819416284561157
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 19,
+      "seconds": 13.294029712677002
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 19,
+      "seconds": 44.59192967414856
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 19,
+      "seconds": 7.50198221206665
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 20,
+      "seconds": 1.081648349761963
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 18,
+      "seconds": 127.15372920036316
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 19,
+      "seconds": 16.29736351966858
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 18,
+      "seconds": 156.5374677181244
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 20,
+      "seconds": 14.28472900390625
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 20,
+      "seconds": 9.344085693359375
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 19,
+      "seconds": 43.12938928604126
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 20,
+      "seconds": 1.4254481792449951
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 20,
+      "seconds": 8.070723533630371
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 20,
+      "seconds": 18.255476713180542
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 20,
+      "seconds": 10.257436275482178
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 19,
+      "seconds": 39.49484372138977
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 20,
+      "seconds": 7.688063859939575
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 18,
+      "seconds": 155.54243969917297
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 20,
+      "seconds": 1.2154803276062012
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 20,
+      "seconds": 6.936570644378662
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 19,
+      "seconds": 131.76853561401367
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 20,
+      "seconds": 15.590929508209229
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 20,
+      "seconds": 11.56501317024231
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 20,
+      "seconds": 9.525128364562988
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 20,
+      "seconds": 45.390581369400024
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 20,
+      "seconds": 1.2620701789855957
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 20,
+      "seconds": 7.15272331237793
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 20,
+      "seconds": 15.684759378433228
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 18,
-      "seconds": 29.02150273323059
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 19,
-      "seconds": 2.561692237854004
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 19,
-      "seconds": 1.879634141921997
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 19,
-      "seconds": 1.5572993755340576
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 19,
-      "seconds": 2.4584951400756836
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 19,
-      "seconds": 23.813820362091064
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 19,
-      "seconds": 2.418433427810669
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 19,
-      "seconds": 1.9053802490234375
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 19,
-      "seconds": 7.388605833053589
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 19,
-      "seconds": 2.44976544380188
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 19,
-      "seconds": 1.48655104637146
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 19,
-      "seconds": 7.5933544635772705
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 19,
-      "seconds": 2.6132848262786865
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 19,
-      "seconds": 29.13187599182129
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 19,
-      "seconds": 1.905099868774414
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 19,
-      "seconds": 2.9003777503967285
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 19,
-      "seconds": 1.5470337867736816
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 19,
-      "seconds": 6.10745096206665
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 20,
-      "seconds": 2.6961851119995117
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 19,
-      "seconds": 29.755420446395874
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 20,
-      "seconds": 1.9460117816925049
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 20,
-      "seconds": 3.0277345180511475
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 20,
-      "seconds": 1.5630769729614258
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 19,
-      "seconds": 29.24890112876892
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 20,
-      "seconds": 1.9412932395935059
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 20,
-      "seconds": 7.898699760437012
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 20,
-      "seconds": 1.5306947231292725
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 20,
-      "seconds": 1.5641329288482666
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 20,
-      "seconds": 3.052204132080078
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 20,
-      "seconds": 29.453447103500366
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 20,
-      "seconds": 7.668771743774414
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 20,
-      "seconds": 2.002666711807251
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 20,
-      "seconds": 1.8500328063964844
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 20,
-      "seconds": 1.516089916229248
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 20,
-      "seconds": 3.0542140007019043
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 20,
-      "seconds": 7.70514702796936
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 20,
-      "seconds": 29.5885169506073
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 20,
-      "seconds": 2.5773231983184814
+      "seconds": 164.46817135810852
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 20,
-      "seconds": 1.5098907947540283
+      "seconds": 7.698806524276733
     },
     {
-      "family": "mmp",
-      "target": "MMP9",
+      "family": "cyp",
+      "target": "CYP2C19",
       "repeat": 20,
-      "seconds": 1.5870482921600342
+      "seconds": 12.76113772392273
     },
     {
       "family": "hdac",
       "target": "HDAC6",
       "repeat": 20,
-      "seconds": 2.490647077560425
+      "seconds": 13.797260761260986
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 20,
+      "seconds": 8.502270936965942
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 21,
+      "seconds": 0.9819962978363037
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 20,
+      "seconds": 44.49023628234863
     },
     {
       "family": "jak",
-      "target": "JAK3",
-      "repeat": 20,
-      "seconds": 23.7801034450531
+      "target": "JAK2",
+      "repeat": 19,
+      "seconds": 158.04922080039978
     },
     {
       "family": "cyp",
       "target": "CYP3A4",
       "repeat": 21,
-      "seconds": 2.0268406867980957
+      "seconds": 11.438429594039917
     },
     {
       "family": "dpp",
       "target": "DPP4",
       "repeat": 21,
-      "seconds": 1.9096055030822754
+      "seconds": 9.800454378128052
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 20,
+      "seconds": 39.02234721183777
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 21,
+      "seconds": 6.149345874786377
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 21,
+      "seconds": 1.3649752140045166
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 21,
+      "seconds": 14.33116102218628
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 21,
+      "seconds": 9.475993156433105
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 21,
+      "seconds": 8.265354871749878
     },
     {
       "family": "pi3k",
       "target": "PIK3CG",
       "repeat": 20,
-      "seconds": 6.023427248001099
+      "seconds": 35.30399036407471
     },
     {
       "family": "mmp",
-      "target": "MMP1",
+      "target": "MMP2",
       "repeat": 21,
-      "seconds": 1.2640578746795654
+      "seconds": 5.6946258544921875
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 19,
+      "seconds": 161.99250507354736
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 21,
+      "seconds": 1.1876263618469238
     },
     {
       "family": "hdac",
-      "target": "HDAC1",
+      "target": "HDAC2",
       "repeat": 21,
-      "seconds": 3.0227243900299072
+      "seconds": 11.587777137756348
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 21,
+      "seconds": 6.891500949859619
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 21,
+      "seconds": 10.169168710708618
     },
     {
       "family": "pi3k",
       "target": "PIK3CA",
       "repeat": 21,
-      "seconds": 7.677264451980591
+      "seconds": 37.62278604507446
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 21,
+      "seconds": 4.9268271923065186
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 21,
+      "seconds": 1.448469638824463
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 19,
+      "seconds": 158.1644036769867
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 21,
+      "seconds": 29.18722915649414
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 21,
+      "seconds": 13.70207953453064
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 21,
+      "seconds": 11.965097188949585
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 21,
+      "seconds": 7.82835841178894
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 21,
+      "seconds": 10.61594295501709
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 21,
+      "seconds": 4.653579473495483
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 22,
+      "seconds": 1.1342434883117676
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 20,
+      "seconds": 158.06984114646912
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 21,
+      "seconds": 28.672552347183228
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 22,
+      "seconds": 10.256965160369873
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 22,
+      "seconds": 7.3818745613098145
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 22,
+      "seconds": 5.899649143218994
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 20,
+      "seconds": 151.19694447517395
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 22,
+      "seconds": 1.304231882095337
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 22,
+      "seconds": 10.434722661972046
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 20,
+      "seconds": 128.32280468940735
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 21,
+      "seconds": 25.877790451049805
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 22,
+      "seconds": 5.979796886444092
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 22,
+      "seconds": 5.134298086166382
     },
     {
       "family": "cyp",
       "target": "CYP2D6",
-      "repeat": 21,
-      "seconds": 2.2154879570007324
+      "repeat": 22,
+      "seconds": 10.535954713821411
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 22,
+      "seconds": 1.439497947692871
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 22,
+      "seconds": 10.857753992080688
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 22,
+      "seconds": 8.09844422340393
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 22,
+      "seconds": 11.27441930770874
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 22,
+      "seconds": 7.388679265975952
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 22,
+      "seconds": 35.253278493881226
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 22,
+      "seconds": 1.0821659564971924
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 22,
+      "seconds": 12.479748964309692
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 22,
+      "seconds": 31.562567710876465
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 20,
-      "seconds": 29.41956353187561
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 21,
-      "seconds": 1.9812021255493164
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 21,
-      "seconds": 1.252406358718872
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 21,
-      "seconds": 2.456171989440918
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 21,
-      "seconds": 6.208578586578369
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 21,
-      "seconds": 2.704037666320801
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 21,
-      "seconds": 28.729219913482666
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 21,
-      "seconds": 1.7427821159362793
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 21,
-      "seconds": 1.3038737773895264
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 21,
-      "seconds": 3.102644920349121
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 21,
-      "seconds": 29.128289222717285
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 21,
-      "seconds": 6.191465616226196
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 21,
-      "seconds": 1.7551438808441162
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 21,
-      "seconds": 2.5586705207824707
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 21,
-      "seconds": 1.2268061637878418
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 21,
-      "seconds": 2.5008692741394043
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 21,
-      "seconds": 6.099326133728027
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 22,
-      "seconds": 2.646852970123291
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 21,
-      "seconds": 29.566019535064697
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 22,
-      "seconds": 1.8897461891174316
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 22,
-      "seconds": 2.535080671310425
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 22,
-      "seconds": 1.5896503925323486
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 21,
-      "seconds": 28.189210653305054
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 22,
-      "seconds": 7.663419723510742
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 22,
-      "seconds": 1.502112865447998
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 22,
-      "seconds": 2.6041362285614014
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 22,
-      "seconds": 1.2739996910095215
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 22,
-      "seconds": 2.511479616165161
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 22,
-      "seconds": 6.179235458374023
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 22,
-      "seconds": 29.528348445892334
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 22,
-      "seconds": 2.6340174674987793
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 22,
-      "seconds": 1.8543264865875244
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 22,
-      "seconds": 1.6223382949829102
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 22,
-      "seconds": 2.490117311477661
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 22,
-      "seconds": 7.7103986740112305
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 22,
-      "seconds": 29.641377687454224
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 22,
-      "seconds": 1.851367712020874
+      "seconds": 152.47193598747253
     },
     {
       "family": "cyp",
       "target": "CYP2C19",
       "repeat": 22,
-      "seconds": 2.627058267593384
+      "seconds": 11.979313850402832
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 22,
+      "seconds": 9.00451135635376
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 22,
-      "seconds": 1.3050432205200195
+      "seconds": 6.552471160888672
     },
     {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 22,
-      "seconds": 23.30859661102295
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 22,
-      "seconds": 3.010932445526123
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
+      "family": "cathepsin",
+      "target": "CTSB",
       "repeat": 23,
-      "seconds": 2.526656150817871
+      "seconds": 0.9772522449493408
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 21,
+      "seconds": 148.95353603363037
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 22,
+      "seconds": 16.571640014648438
     },
     {
       "family": "dpp",
       "target": "DPP4",
       "repeat": 23,
-      "seconds": 1.6020073890686035
+      "seconds": 8.938965797424316
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 22,
+      "seconds": 43.74739193916321
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 23,
+      "seconds": 14.24915862083435
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 23,
+      "seconds": 6.4809863567352295
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 21,
+      "seconds": 151.51091384887695
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 23,
+      "seconds": 1.418586254119873
     },
     {
       "family": "pi3k",
       "target": "PIK3CG",
       "repeat": 22,
-      "seconds": 6.036445140838623
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 23,
-      "seconds": 1.4475274085998535
+      "seconds": 36.0276358127594
     },
     {
       "family": "hdac",
       "target": "HDAC1",
       "repeat": 23,
-      "seconds": 2.995933771133423
+      "seconds": 14.503654718399048
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 23,
+      "seconds": 8.882146120071411
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 23,
+      "seconds": 11.650265216827393
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 21,
+      "seconds": 147.44405961036682
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 23,
+      "seconds": 1.4519164562225342
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 23,
+      "seconds": 6.929501295089722
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 23,
+      "seconds": 13.916974544525146
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 23,
+      "seconds": 7.699616193771362
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 23,
+      "seconds": 7.4702794551849365
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 21,
+      "seconds": 144.81455516815186
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 23,
+      "seconds": 35.687907218933105
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 23,
+      "seconds": 0.9923520088195801
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 23,
+      "seconds": 6.080518960952759
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 23,
+      "seconds": 10.559399366378784
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 23,
+      "seconds": 11.738189458847046
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 23,
+      "seconds": 8.48590612411499
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 23,
+      "seconds": 34.500675201416016
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 23,
+      "seconds": 5.953414678573608
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 24,
+      "seconds": 1.187406063079834
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 22,
+      "seconds": 151.44754457473755
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 23,
+      "seconds": 10.218998432159424
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 22,
+      "seconds": 124.84933805465698
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 24,
+      "seconds": 6.778279066085815
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 24,
+      "seconds": 6.133755922317505
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 23,
+      "seconds": 32.341174364089966
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 24,
+      "seconds": 1.1468451023101807
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 24,
+      "seconds": 7.721537113189697
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 22,
+      "seconds": 145.43503046035767
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 24,
+      "seconds": 5.3779356479644775
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 24,
+      "seconds": 8.651258707046509
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 24,
+      "seconds": 7.6194188594818115
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 22,
-      "seconds": 22.73928427696228
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 23,
-      "seconds": 2.5523903369903564
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 23,
-      "seconds": 7.5204362869262695
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 23,
-      "seconds": 1.9007816314697266
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 23,
-      "seconds": 1.5475757122039795
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 23,
-      "seconds": 2.9967153072357178
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 23,
-      "seconds": 23.148030042648315
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 23,
-      "seconds": 7.628485202789307
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 23,
-      "seconds": 2.087693214416504
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 23,
-      "seconds": 1.8625984191894531
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 23,
-      "seconds": 1.533097743988037
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 23,
-      "seconds": 2.4452154636383057
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 23,
-      "seconds": 7.6414711475372314
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 23,
-      "seconds": 28.98958420753479
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 23,
-      "seconds": 2.628876209259033
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 23,
-      "seconds": 1.9031317234039307
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 23,
-      "seconds": 1.520932674407959
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 23,
-      "seconds": 2.54910945892334
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 23,
-      "seconds": 29.563688039779663
+      "seconds": 124.90493988990784
     },
     {
       "family": "pi3k",
       "target": "PIK3CG",
       "repeat": 23,
-      "seconds": 7.03322696685791
+      "seconds": 28.660140991210938
     },
     {
-      "family": "cyp",
-      "target": "CYP3A4",
+      "family": "cathepsin",
+      "target": "CTSL",
       "repeat": 24,
-      "seconds": 1.6280517578125
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 24,
-      "seconds": 1.5015966892242432
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 24,
-      "seconds": 1.5774052143096924
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 24,
-      "seconds": 2.553893804550171
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 23,
-      "seconds": 23.358144998550415
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 24,
-      "seconds": 2.628932476043701
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 24,
-      "seconds": 1.9352498054504395
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 24,
-      "seconds": 6.012566804885864
+      "seconds": 0.9216604232788086
     },
     {
       "family": "mmp",
       "target": "MMP2",
       "repeat": 24,
-      "seconds": 1.3100733757019043
+      "seconds": 5.365981340408325
     },
     {
       "family": "hdac",
       "target": "HDAC2",
       "repeat": 24,
-      "seconds": 2.936408281326294
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 24,
-      "seconds": 22.99864625930786
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 24,
-      "seconds": 7.390664577484131
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 24,
-      "seconds": 2.0533859729766846
+      "seconds": 12.217235088348389
     },
     {
       "family": "dpp",
       "target": "DPP8",
       "repeat": 24,
-      "seconds": 1.8922357559204102
+      "seconds": 7.063103199005127
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 24,
+      "seconds": 8.543481349945068
     },
     {
       "family": "hdac",
       "target": "HDAC3",
       "repeat": 24,
-      "seconds": 2.5039854049682617
+      "seconds": 9.99986720085144
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 24,
+      "seconds": 26.822437524795532
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 24,
+      "seconds": 1.153918981552124
     },
     {
       "family": "mmp",
       "target": "MMP3",
       "repeat": 24,
-      "seconds": 1.60206937789917
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 24,
-      "seconds": 7.5797953605651855
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 24,
-      "seconds": 2.1120035648345947
+      "seconds": 6.787195920944214
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 24,
-      "seconds": 1.5423524379730225
+      "seconds": 5.629109859466553
     },
     {
       "family": "jak",
-      "target": "JAK2",
+      "target": "JAK1",
+      "repeat": 23,
+      "seconds": 125.60217523574829
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
       "repeat": 24,
-      "seconds": 29.55231785774231
+      "seconds": 10.065165042877197
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 24,
+      "seconds": 32.52029991149902
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 24,
-      "seconds": 1.5977733135223389
+      "seconds": 6.378722667694092
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 25,
+      "seconds": 0.917938232421875
     },
     {
       "family": "hdac",
       "target": "HDAC6",
       "repeat": 24,
-      "seconds": 3.1417338848114014
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 24,
-      "seconds": 29.296180486679077
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 24,
-      "seconds": 7.649732828140259
+      "seconds": 12.520286083221436
     },
     {
       "family": "cyp",
       "target": "CYP3A4",
       "repeat": 25,
-      "seconds": 1.935713529586792
+      "seconds": 8.54326057434082
     },
     {
       "family": "dpp",
       "target": "DPP4",
       "repeat": 25,
-      "seconds": 1.835690975189209
+      "seconds": 7.095254182815552
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 24,
+      "seconds": 34.14820694923401
     },
     {
       "family": "mmp",
       "target": "MMP1",
       "repeat": 25,
-      "seconds": 1.275573968887329
+      "seconds": 5.1789374351501465
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 25,
+      "seconds": 1.4567818641662598
     },
     {
       "family": "hdac",
       "target": "HDAC1",
       "repeat": 25,
-      "seconds": 3.10943341255188
+      "seconds": 13.141225337982178
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 24,
+      "seconds": 34.152129888534546
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 25,
+      "seconds": 13.50989580154419
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 25,
+      "seconds": 8.000273704528809
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 25,
+      "seconds": 5.315354108810425
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 23,
+      "seconds": 147.5054988861084
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 23,
+      "seconds": 116.95645761489868
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 25,
+      "seconds": 1.2978157997131348
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 25,
+      "seconds": 31.436734676361084
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 25,
+      "seconds": 11.29888129234314
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 25,
+      "seconds": 7.0937113761901855
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 23,
+      "seconds": 141.76923084259033
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 25,
+      "seconds": 9.968201637268066
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 25,
+      "seconds": 1.1976468563079834
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 25,
+      "seconds": 10.65982460975647
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 25,
+      "seconds": 5.7377612590789795
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 25,
+      "seconds": 8.308426141738892
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 25,
+      "seconds": 10.554088354110718
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 24,
+      "seconds": 124.30608677864075
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 25,
+      "seconds": 5.934905052185059
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 25,
+      "seconds": 33.439398527145386
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 26,
+      "seconds": 1.3077702522277832
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 25,
+      "seconds": 10.033326625823975
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 26,
+      "seconds": 6.277890682220459
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 25,
+      "seconds": 32.43838834762573
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 26,
+      "seconds": 10.239600896835327
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 26,
+      "seconds": 6.3618323802948
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 26,
+      "seconds": 0.9002945423126221
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 26,
+      "seconds": 12.246858596801758
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 24,
+      "seconds": 141.57809925079346
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 26,
+      "seconds": 7.9630656242370605
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 25,
+      "seconds": 33.443703413009644
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 26,
+      "seconds": 7.554211378097534
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 26,
+      "seconds": 7.641775131225586
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 26,
+      "seconds": 1.516871690750122
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 26,
+      "seconds": 29.020720958709717
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 26,
+      "seconds": 14.39623236656189
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 24,
+      "seconds": 149.68057370185852
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 26,
+      "seconds": 7.983670234680176
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 26,
+      "seconds": 11.177081823348999
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 26,
+      "seconds": 11.128383874893188
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 26,
+      "seconds": 5.708183765411377
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 24,
-      "seconds": 29.746333122253418
+      "seconds": 149.55622839927673
     },
     {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 25,
-      "seconds": 6.232795000076294
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 25,
-      "seconds": 2.6012070178985596
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 25,
-      "seconds": 1.539825439453125
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 25,
-      "seconds": 1.2686078548431396
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 25,
-      "seconds": 2.451077938079834
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 25,
-      "seconds": 8.088743925094604
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 25,
-      "seconds": 29.142165899276733
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 25,
-      "seconds": 2.2253003120422363
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 25,
-      "seconds": 1.5923495292663574
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 25,
-      "seconds": 1.7522845268249512
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 25,
-      "seconds": 2.8600358963012695
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 25,
-      "seconds": 8.005402088165283
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 25,
-      "seconds": 30.542792081832886
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 25,
-      "seconds": 1.8844397068023682
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 25,
-      "seconds": 2.7669482231140137
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 25,
-      "seconds": 1.6142504215240479
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 25,
-      "seconds": 24.930603981018066
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 25,
-      "seconds": 2.576866388320923
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
+      "family": "cathepsin",
+      "target": "CTSS",
       "repeat": 26,
-      "seconds": 2.657881498336792
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 26,
-      "seconds": 1.6132304668426514
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 25,
-      "seconds": 7.694339990615845
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 26,
-      "seconds": 3.2339928150177
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 26,
-      "seconds": 1.5806760787963867
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 26,
-      "seconds": 6.423733234405518
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 26,
-      "seconds": 2.0807926654815674
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 26,
-      "seconds": 1.9075865745544434
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 25,
-      "seconds": 31.017077445983887
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 26,
-      "seconds": 1.636451244354248
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 26,
-      "seconds": 3.258232593536377
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 26,
-      "seconds": 24.435203552246094
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 26,
-      "seconds": 2.7332372665405273
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 26,
-      "seconds": 8.074046611785889
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 26,
-      "seconds": 2.0012826919555664
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 26,
-      "seconds": 2.5440008640289307
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 26,
-      "seconds": 1.5074236392974854
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 26,
-      "seconds": 29.45639944076538
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 26,
-      "seconds": 7.8891425132751465
+      "seconds": 1.2396347522735596
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 26,
-      "seconds": 1.955153465270996
+      "seconds": 8.099495887756348
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 26,
+      "seconds": 35.14432644844055
     },
     {
       "family": "cyp",
       "target": "CYP2C19",
       "repeat": 26,
-      "seconds": 2.4100565910339355
+      "seconds": 9.466246128082275
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 26,
-      "seconds": 1.546635627746582
+      "seconds": 6.283860445022583
     },
     {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 26,
-      "seconds": 3.1254520416259766
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 26,
-      "seconds": 7.829931974411011
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 26,
-      "seconds": 28.466581344604492
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
+      "family": "cathepsin",
+      "target": "CTSB",
       "repeat": 27,
-      "seconds": 1.9263453483581543
+      "seconds": 1.1015338897705078
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 25,
+      "seconds": 150.86912560462952
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 26,
+      "seconds": 15.340307235717773
     },
     {
       "family": "cyp",
       "target": "CYP3A4",
       "repeat": 27,
-      "seconds": 2.0247316360473633
+      "seconds": 8.442766904830933
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 26,
+      "seconds": 34.75407099723816
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 25,
+      "seconds": 144.37247276306152
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 27,
+      "seconds": 8.053702592849731
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 25,
+      "seconds": 121.89564228057861
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 27,
+      "seconds": 0.9423561096191406
     },
     {
       "family": "mmp",
       "target": "MMP1",
       "repeat": 27,
-      "seconds": 1.6014082431793213
+      "seconds": 6.311951160430908
     },
     {
       "family": "hdac",
       "target": "HDAC1",
       "repeat": 27,
-      "seconds": 3.2025187015533447
+      "seconds": 13.557904720306396
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 27,
+      "seconds": 8.026615381240845
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 27,
+      "seconds": 7.687708377838135
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 27,
+      "seconds": 4.968732833862305
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 26,
+      "seconds": 37.15233278274536
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 27,
+      "seconds": 1.1201677322387695
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 27,
+      "seconds": 13.343152284622192
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 27,
+      "seconds": 11.000438213348389
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 26,
+      "seconds": 119.49000072479248
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 27,
+      "seconds": 8.045081853866577
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 27,
+      "seconds": 32.405193567276
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 27,
+      "seconds": 1.010155200958252
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 27,
+      "seconds": 5.718315362930298
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 27,
+      "seconds": 11.024667024612427
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 25,
+      "seconds": 146.69467878341675
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 27,
+      "seconds": 27.559106588363647
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 27,
+      "seconds": 6.458786725997925
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 27,
+      "seconds": 9.122034072875977
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 27,
+      "seconds": 8.325128316879272
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 28,
+      "seconds": 1.3434278964996338
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 27,
+      "seconds": 15.349060773849487
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 28,
+      "seconds": 13.547048091888428
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 28,
+      "seconds": 9.147656440734863
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 27,
+      "seconds": 38.89444351196289
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 28,
+      "seconds": 7.805779457092285
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 28,
+      "seconds": 1.1301043033599854
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 28,
+      "seconds": 12.599912166595459
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 26,
+      "seconds": 144.42730331420898
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 27,
+      "seconds": 30.034908056259155
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 28,
+      "seconds": 8.14574670791626
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 28,
+      "seconds": 11.311081409454346
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 28,
+      "seconds": 6.303995132446289
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 28,
+      "seconds": 13.42333698272705
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 28,
+      "seconds": 1.2408552169799805
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 26,
-      "seconds": 24.42925715446472
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 27,
-      "seconds": 2.130096673965454
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 27,
-      "seconds": 2.0280888080596924
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 27,
-      "seconds": 7.546868801116943
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 27,
-      "seconds": 1.2240633964538574
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 27,
-      "seconds": 3.062113046646118
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 27,
-      "seconds": 24.86086392402649
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 27,
-      "seconds": 6.40751051902771
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 27,
-      "seconds": 1.911987543106079
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 27,
-      "seconds": 2.75425386428833
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 27,
-      "seconds": 1.5120766162872314
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 27,
-      "seconds": 2.544114828109741
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 27,
-      "seconds": 7.9611594676971436
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 27,
-      "seconds": 2.323117256164551
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 27,
-      "seconds": 2.088024139404297
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 27,
-      "seconds": 30.376556873321533
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 27,
-      "seconds": 1.618286371231079
+      "seconds": 121.44559025764465
     },
     {
       "family": "jak",
       "target": "JAK3",
-      "repeat": 27,
-      "seconds": 24.799991607666016
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 27,
-      "seconds": 3.2379090785980225
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 28,
-      "seconds": 2.8415157794952393
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 28,
-      "seconds": 2.007460832595825
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 27,
-      "seconds": 6.290886640548706
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 28,
-      "seconds": 1.5946879386901855
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 28,
-      "seconds": 3.0068790912628174
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 28,
-      "seconds": 7.445466041564941
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 27,
-      "seconds": 30.19482421875
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 28,
-      "seconds": 2.6498782634735107
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 28,
-      "seconds": 1.902656078338623
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 28,
-      "seconds": 1.5920782089233398
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 28,
-      "seconds": 3.1321914196014404
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 28,
-      "seconds": 23.88336181640625
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 28,
-      "seconds": 6.287649154663086
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 28,
-      "seconds": 2.676568031311035
+      "repeat": 26,
+      "seconds": 146.06658482551575
     },
     {
       "family": "dpp",
       "target": "DPP8",
       "repeat": 28,
-      "seconds": 1.887373447418213
+      "seconds": 8.929860591888428
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 28,
+      "seconds": 12.261075973510742
     },
     {
       "family": "mmp",
       "target": "MMP3",
       "repeat": 28,
-      "seconds": 1.2455363273620605
+      "seconds": 5.5494256019592285
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 28,
+      "seconds": 1.160186529159546
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 28,
+      "seconds": 37.04042601585388
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 27,
+      "seconds": 122.46786379814148
     },
     {
       "family": "hdac",
       "target": "HDAC3",
       "repeat": 28,
-      "seconds": 2.9999213218688965
+      "seconds": 15.446163892745972
     },
     {
       "family": "pi3k",
-      "target": "PIK3CD",
+      "target": "PIK3CB",
       "repeat": 28,
-      "seconds": 7.978464841842651
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 28,
-      "seconds": 30.743406057357788
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 28,
-      "seconds": 2.820873260498047
+      "seconds": 31.526440620422363
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 28,
-      "seconds": 1.9431941509246826
+      "seconds": 9.443774223327637
     },
     {
-      "family": "hdac",
-      "target": "HDAC6",
+      "family": "cyp",
+      "target": "CYP2C19",
       "repeat": 28,
-      "seconds": 3.090517044067383
+      "seconds": 13.306301832199097
     },
     {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 28,
-      "seconds": 1.5564448833465576
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 28,
-      "seconds": 6.23072624206543
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 28,
-      "seconds": 28.715948820114136
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
+      "family": "cathepsin",
+      "target": "CTSB",
       "repeat": 29,
-      "seconds": 1.9179418087005615
+      "seconds": 1.5853612422943115
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 28,
+      "seconds": 7.23106837272644
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 28,
+      "seconds": 17.93960189819336
     },
     {
       "family": "cyp",
       "target": "CYP3A4",
       "repeat": 29,
-      "seconds": 2.66083025932312
+      "seconds": 15.059877395629883
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 29,
+      "seconds": 10.637941122055054
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 28,
+      "seconds": 42.8132164478302
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 27,
+      "seconds": 130.06218361854553
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 29,
+      "seconds": 1.5954251289367676
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 29,
+      "seconds": 8.337321758270264
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 29,
+      "seconds": 12.913976192474365
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 28,
+      "seconds": 35.425095319747925
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 27,
+      "seconds": 157.61301970481873
+    },
+    {
+      "family": "dpp",
+      "target": "DPP7",
+      "repeat": 29,
+      "seconds": 8.568942070007324
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 29,
+      "seconds": 12.678398609161377
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 29,
+      "seconds": 1.297682285308838
+    },
+    {
+      "family": "mmp",
+      "target": "MMP2",
+      "repeat": 29,
+      "seconds": 6.496368646621704
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC2",
+      "repeat": 29,
+      "seconds": 14.556825399398804
+    },
+    {
+      "family": "dpp",
+      "target": "DPP8",
+      "repeat": 29,
+      "seconds": 8.674257040023804
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 29,
+      "seconds": 32.66305088996887
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C9",
+      "repeat": 29,
+      "seconds": 13.665842771530151
+    },
+    {
+      "family": "mmp",
+      "target": "MMP3",
+      "repeat": 29,
+      "seconds": 5.780251741409302
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 28,
+      "seconds": 137.8444685935974
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 29,
+      "seconds": 1.3210952281951904
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 27,
+      "seconds": 154.56988620758057
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC3",
+      "repeat": 29,
+      "seconds": 13.886083602905273
+    },
+    {
+      "family": "dpp",
+      "target": "DPP9",
+      "repeat": 29,
+      "seconds": 6.6162519454956055
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 29,
+      "seconds": 9.160736083984375
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 29,
+      "seconds": 38.032177686691284
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 30,
+      "seconds": 1.7433931827545166
+    },
+    {
+      "family": "mmp",
+      "target": "MMP9",
+      "repeat": 29,
+      "seconds": 7.739851474761963
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 29,
+      "seconds": 12.603490114212036
+    },
+    {
+      "family": "dpp",
+      "target": "DPP4",
+      "repeat": 30,
+      "seconds": 8.807226181030273
+    },
+    {
+      "family": "cyp",
+      "target": "CYP3A4",
+      "repeat": 30,
+      "seconds": 12.465110063552856
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 29,
+      "seconds": 37.362791776657104
+    },
+    {
+      "family": "mmp",
+      "target": "MMP1",
+      "repeat": 30,
+      "seconds": 6.268291473388672
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 30,
+      "seconds": 1.0658273696899414
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC1",
+      "repeat": 30,
+      "seconds": 11.699354410171509
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 29,
+      "seconds": 37.970343828201294
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2D6",
+      "repeat": 30,
+      "seconds": 10.601277351379395
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 28,
+      "seconds": 162.0125331878662
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 28,
-      "seconds": 23.75917959213257
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 29,
-      "seconds": 1.6388921737670898
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 29,
-      "seconds": 2.473353147506714
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 29,
-      "seconds": 2.587735891342163
-    },
-    {
-      "family": "dpp",
-      "target": "DPP7",
-      "repeat": 29,
-      "seconds": 1.909130334854126
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 29,
-      "seconds": 6.0646491050720215
-    },
-    {
-      "family": "mmp",
-      "target": "MMP2",
-      "repeat": 29,
-      "seconds": 1.273301362991333
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC2",
-      "repeat": 29,
-      "seconds": 2.935375928878784
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 29,
-      "seconds": 24.363374710083008
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 29,
-      "seconds": 7.737992763519287
-    },
-    {
-      "family": "dpp",
-      "target": "DPP8",
-      "repeat": 29,
-      "seconds": 1.6945343017578125
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C9",
-      "repeat": 29,
-      "seconds": 2.7597341537475586
-    },
-    {
-      "family": "mmp",
-      "target": "MMP3",
-      "repeat": 29,
-      "seconds": 1.302443027496338
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC3",
-      "repeat": 29,
-      "seconds": 3.088568687438965
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 29,
-      "seconds": 23.57421875
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 29,
-      "seconds": 7.336775779724121
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 29,
-      "seconds": 2.1724183559417725
-    },
-    {
-      "family": "dpp",
-      "target": "DPP9",
-      "repeat": 29,
-      "seconds": 1.7560670375823975
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 29,
-      "seconds": 2.466280460357666
-    },
-    {
-      "family": "mmp",
-      "target": "MMP9",
-      "repeat": 29,
-      "seconds": 1.6110687255859375
-    },
-    {
-      "family": "jak",
-      "target": "JAK3",
-      "repeat": 29,
-      "seconds": 23.98988938331604
-    },
-    {
-      "family": "cyp",
-      "target": "CYP3A4",
-      "repeat": 30,
-      "seconds": 2.76873779296875
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CG",
-      "repeat": 29,
-      "seconds": 7.317646503448486
-    },
-    {
-      "family": "dpp",
-      "target": "DPP4",
-      "repeat": 30,
-      "seconds": 1.9054126739501953
-    },
-    {
-      "family": "mmp",
-      "target": "MMP1",
-      "repeat": 30,
-      "seconds": 1.5631558895111084
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC1",
-      "repeat": 30,
-      "seconds": 2.7465744018554688
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 30,
-      "seconds": 7.680210590362549
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2D6",
-      "repeat": 30,
-      "seconds": 2.108071804046631
-    },
-    {
-      "family": "jak",
-      "target": "TYK2",
-      "repeat": 29,
-      "seconds": 30.283658981323242
+      "seconds": 132.0437343120575
     },
     {
       "family": "dpp",
       "target": "DPP7",
       "repeat": 30,
-      "seconds": 2.0515453815460205
+      "seconds": 7.786673545837402
     },
     {
       "family": "mmp",
       "target": "MMP2",
       "repeat": 30,
-      "seconds": 1.2994015216827393
+      "seconds": 5.551102876663208
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 30,
+      "seconds": 1.1005749702453613
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 28,
+      "seconds": 151.7303969860077
     },
     {
       "family": "hdac",
       "target": "HDAC2",
       "repeat": 30,
-      "seconds": 2.4957046508789062
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 30,
-      "seconds": 30.268601894378662
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CB",
-      "repeat": 30,
-      "seconds": 7.775838613510132
+      "seconds": 10.700508117675781
     },
     {
       "family": "dpp",
       "target": "DPP8",
       "repeat": 30,
-      "seconds": 1.9001526832580566
+      "seconds": 7.584449291229248
     },
     {
       "family": "cyp",
       "target": "CYP2C9",
       "repeat": 30,
-      "seconds": 2.1362204551696777
+      "seconds": 8.935369491577148
     },
     {
       "family": "mmp",
       "target": "MMP3",
       "repeat": 30,
-      "seconds": 1.4625942707061768
+      "seconds": 5.594404458999634
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CA",
+      "repeat": 30,
+      "seconds": 37.29881000518799
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 30,
+      "seconds": 1.1119136810302734
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 29,
+      "seconds": 134.84996628761292
     },
     {
       "family": "hdac",
       "target": "HDAC3",
       "repeat": 30,
-      "seconds": 3.0570716857910156
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 30,
-      "seconds": 29.46867799758911
-    },
-    {
-      "family": "cyp",
-      "target": "CYP2C19",
-      "repeat": 30,
-      "seconds": 2.650357723236084
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 30,
-      "seconds": 7.776448011398315
+      "seconds": 12.62690806388855
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 30,
-      "seconds": 1.5233030319213867
+      "seconds": 6.133782625198364
+    },
+    {
+      "family": "cyp",
+      "target": "CYP2C19",
+      "repeat": 30,
+      "seconds": 11.71636962890625
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 30,
-      "seconds": 1.5540142059326172
+      "seconds": 6.695603370666504
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSB",
+      "repeat": 31,
+      "seconds": 1.100679636001587
     },
     {
       "family": "hdac",
       "target": "HDAC6",
       "repeat": 30,
-      "seconds": 3.1204638481140137
+      "seconds": 13.622857570648193
     },
     {
       "family": "pi3k",
-      "target": "PIK3CG",
+      "target": "PIK3CB",
       "repeat": 30,
-      "seconds": 7.772826194763184
+      "seconds": 34.554731607437134
     },
     {
       "family": "jak",
-      "target": "JAK3",
-      "repeat": 30,
-      "seconds": 29.70389151573181
+      "target": "JAK2",
+      "repeat": 29,
+      "seconds": 129.89838075637817
     },
     {
       "family": "cyp",
       "target": "CYP3A4",
       "repeat": 31,
-      "seconds": 2.125070810317993
+      "seconds": 9.172796726226807
     },
     {
       "family": "dpp",
       "target": "DPP4",
       "repeat": 31,
-      "seconds": 1.8665671348571777
+      "seconds": 8.218496322631836
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 30,
+      "seconds": 34.71778893470764
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSK",
+      "repeat": 31,
+      "seconds": 1.0103726387023926
     },
     {
       "family": "mmp",
       "target": "MMP1",
       "repeat": 31,
-      "seconds": 1.5753023624420166
+      "seconds": 6.380407094955444
     },
     {
       "family": "hdac",
       "target": "HDAC1",
       "repeat": 31,
-      "seconds": 3.128843069076538
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CA",
-      "repeat": 31,
-      "seconds": 6.202468395233154
+      "seconds": 14.00546145439148
     },
     {
       "family": "jak",
-      "target": "TYK2",
-      "repeat": 30,
-      "seconds": 29.459748029708862
+      "target": "JAK3",
+      "repeat": 29,
+      "seconds": 130.55713081359863
     },
     {
       "family": "cyp",
       "target": "CYP2D6",
       "repeat": 31,
-      "seconds": 2.649475574493408
+      "seconds": 11.263277530670166
     },
     {
       "family": "dpp",
       "target": "DPP7",
       "repeat": 31,
-      "seconds": 1.9648847579956055
+      "seconds": 7.752274513244629
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CG",
+      "repeat": 30,
+      "seconds": 33.49071741104126
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSL",
+      "repeat": 31,
+      "seconds": 1.0895357131958008
     },
     {
       "family": "mmp",
       "target": "MMP2",
       "repeat": 31,
-      "seconds": 1.5856659412384033
+      "seconds": 5.414926767349243
     },
     {
       "family": "hdac",
       "target": "HDAC2",
       "repeat": 31,
-      "seconds": 3.1151788234710693
-    },
-    {
-      "family": "jak",
-      "target": "JAK1",
-      "repeat": 31,
-      "seconds": 29.845531463623047
+      "seconds": 11.173874378204346
     },
     {
       "family": "pi3k",
-      "target": "PIK3CB",
+      "target": "PIK3CA",
       "repeat": 31,
-      "seconds": 7.784751892089844
+      "seconds": 27.10631799697876
     },
     {
       "family": "cyp",
       "target": "CYP2C9",
       "repeat": 31,
-      "seconds": 2.094764471054077
+      "seconds": 7.8787736892700195
     },
     {
       "family": "dpp",
       "target": "DPP8",
       "repeat": 31,
-      "seconds": 1.902055025100708
+      "seconds": 6.949049711227417
     },
     {
       "family": "mmp",
       "target": "MMP3",
       "repeat": 31,
-      "seconds": 1.6006553173065186
+      "seconds": 5.4839630126953125
+    },
+    {
+      "family": "cathepsin",
+      "target": "CTSS",
+      "repeat": 31,
+      "seconds": 1.137955904006958
     },
     {
       "family": "hdac",
       "target": "HDAC3",
       "repeat": 31,
-      "seconds": 3.153611660003662
-    },
-    {
-      "family": "jak",
-      "target": "JAK2",
-      "repeat": 31,
-      "seconds": 23.810971975326538
+      "seconds": 11.195515155792236
     },
     {
       "family": "cyp",
       "target": "CYP2C19",
       "repeat": 31,
-      "seconds": 2.6496472358703613
+      "seconds": 8.764658212661743
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CB",
+      "repeat": 31,
+      "seconds": 31.56633186340332
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 29,
+      "seconds": 147.0553843975067
     },
     {
       "family": "dpp",
       "target": "DPP9",
       "repeat": 31,
-      "seconds": 1.9224317073822021
-    },
-    {
-      "family": "pi3k",
-      "target": "PIK3CD",
-      "repeat": 31,
-      "seconds": 7.705910682678223
-    },
-    {
-      "family": "hdac",
-      "target": "HDAC6",
-      "repeat": 31,
-      "seconds": 2.5946550369262695
+      "seconds": 7.132035493850708
     },
     {
       "family": "mmp",
       "target": "MMP9",
       "repeat": 31,
-      "seconds": 1.561943531036377
+      "seconds": 6.365730285644531
+    },
+    {
+      "family": "hdac",
+      "target": "HDAC6",
+      "repeat": 31,
+      "seconds": 10.520005464553833
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 30,
+      "seconds": 142.99101305007935
+    },
+    {
+      "family": "pi3k",
+      "target": "PIK3CD",
+      "repeat": 31,
+      "seconds": 31.038488626480103
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 30,
+      "seconds": 136.53571820259094
     },
     {
       "family": "pi3k",
       "target": "PIK3CG",
       "repeat": 31,
-      "seconds": 7.147579908370972
+      "seconds": 27.618809461593628
+    },
+    {
+      "family": "jak",
+      "target": "JAK3",
+      "repeat": 30,
+      "seconds": 131.5669767856598
+    },
+    {
+      "family": "jak",
+      "target": "TYK2",
+      "repeat": 30,
+      "seconds": 126.32024955749512
+    },
+    {
+      "family": "jak",
+      "target": "JAK2",
+      "repeat": 31,
+      "seconds": 98.46198344230652
+    },
+    {
+      "family": "jak",
+      "target": "JAK1",
+      "repeat": 31,
+      "seconds": 118.93404388427734
     },
     {
       "family": "jak",
       "target": "JAK3",
       "repeat": 31,
-      "seconds": 29.333597660064697
+      "seconds": 101.43465256690979
     },
     {
       "family": "jak",
       "target": "TYK2",
       "repeat": 31,
-      "seconds": 27.184471607208252
+      "seconds": 93.5372462272644
     }
   ]
 }

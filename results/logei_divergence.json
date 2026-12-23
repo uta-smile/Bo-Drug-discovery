@@ -1,0 +1,237 @@
+{
+ "summary": {
+  "rule": "logei",
+  "baseline": "ei",
+  "cells_compared": 13,
+  "cells_with_a_difference": 3,
+  "campaigns_compared": 3328,
+  "campaigns_differing": 3,
+  "campaigns_buying_a_different_set": 0,
+  "rounds_reordered": 3,
+  "rounds_replaced": 0,
+  "min_gap_inside_batch": 0.0,
+  "max_gap_inside_batch": 1.7265615478122276e-12,
+  "jitter_scale": 1e-12,
+  "rounds_with_any_exact_zero": 2
+ },
+ "cells": [
+  {
+   "family": "cathepsin",
+   "budget": 37,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 0,
+   "campaigns": []
+  },
+  {
+   "family": "cathepsin",
+   "budget": 55,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 0,
+   "campaigns": []
+  },
+  {
+   "family": "cyp",
+   "budget": 111,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 1,
+   "campaigns": [
+    {
+     "target_index": 1,
+     "target": "CYP2D6",
+     "repeat": 17,
+     "arm": "stl",
+     "same_compound_set": true,
+     "same_order": false,
+     "positions_differing": [
+      96,
+      97
+     ],
+     "rounds_reordered": 1,
+     "rounds_replaced": 0,
+     "rounds": [
+      {
+       "round": 8,
+       "batch_same_set": true,
+       "min_gap_inside_batch": 1.7265615478122276e-12,
+       "gap_at_batch_boundary": 9.658195933921114e-07,
+       "candidates_exactly_zero": 0,
+       "n_candidates": 245
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "cyp",
+   "budget": 74,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 0,
+   "campaigns": []
+  },
+  {
+   "family": "dpp",
+   "budget": 66,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 0,
+   "campaigns": []
+  },
+  {
+   "family": "dpp",
+   "budget": 99,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 0,
+   "campaigns": []
+  },
+  {
+   "family": "hdac",
+   "budget": 125,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 1,
+   "campaigns": [
+    {
+     "target_index": 0,
+     "target": "HDAC1",
+     "repeat": 4,
+     "arm": "stl",
+     "same_compound_set": true,
+     "same_order": false,
+     "positions_differing": [
+      22,
+      23
+     ],
+     "rounds_reordered": 1,
+     "rounds_replaced": 0,
+     "rounds": [
+      {
+       "round": 1,
+       "batch_same_set": true,
+       "min_gap_inside_batch": 0.0,
+       "gap_at_batch_boundary": 6.504136500837254e-05,
+       "candidates_exactly_zero": 1,
+       "n_candidates": 358
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "hdac",
+   "budget": 83,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 1,
+   "campaigns": [
+    {
+     "target_index": 0,
+     "target": "HDAC1",
+     "repeat": 4,
+     "arm": "stl",
+     "same_compound_set": true,
+     "same_order": false,
+     "positions_differing": [
+      22,
+      23
+     ],
+     "rounds_reordered": 1,
+     "rounds_replaced": 0,
+     "rounds": [
+      {
+       "round": 1,
+       "batch_same_set": true,
+       "min_gap_inside_batch": 0.0,
+       "gap_at_batch_boundary": 6.504136500837254e-05,
+       "candidates_exactly_zero": 1,
+       "n_candidates": 358
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "jak",
+   "budget": 200,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 0,
+   "campaigns": []
+  },
+  {
+   "family": "mmp",
+   "budget": 55,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 0,
+   "campaigns": []
+  },
+  {
+   "family": "mmp",
+   "budget": 82,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 0,
+   "campaigns": []
+  },
+  {
+   "family": "pi3k",
+   "budget": 130,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 0,
+   "campaigns": []
+  },
+  {
+   "family": "pi3k",
+   "budget": 195,
+   "n_campaigns": 128,
+   "arms_compared": [
+    "mt",
+    "stl"
+   ],
+   "n_differing": 0,
+   "campaigns": []
+  }
+ ]
+}

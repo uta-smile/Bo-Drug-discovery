@@ -1,0 +1,180 @@
+{
+ "version": "auxcount-v1",
+ "family": "mmp",
+ "target": "MMP2",
+ "target_index": 1,
+ "repeat": 0,
+ "seed": 97,
+ "budgets": [
+  55,
+  82
+ ],
+ "n_pool": 248,
+ "design": "per_target",
+ "history_per_target_at_k3": 50,
+ "stl": {
+  "recall": {
+   "55": 0.7,
+   "82": 0.8
+  }
+ },
+ "stl_invariance_max_drift": 0.0,
+ "subsets": {
+  "0": {
+   "auxiliary_columns": [
+    0
+   ],
+   "auxiliary_targets": [
+    "MMP1"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.5198499325294648
+   ],
+   "mt": {
+    "recall": {
+     "55": 0.2,
+     "82": 1.0
+    }
+   }
+  },
+  "2": {
+   "auxiliary_columns": [
+    2
+   ],
+   "auxiliary_targets": [
+    "MMP3"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.6227334393391455
+   ],
+   "mt": {
+    "recall": {
+     "55": 0.7,
+     "82": 0.9
+    }
+   }
+  },
+  "3": {
+   "auxiliary_columns": [
+    3
+   ],
+   "auxiliary_targets": [
+    "MMP9"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.726460945963057
+   ],
+   "mt": {
+    "recall": {
+     "55": 0.9,
+     "82": 0.9
+    }
+   }
+  },
+  "02": {
+   "auxiliary_columns": [
+    0,
+    2
+   ],
+   "auxiliary_targets": [
+    "MMP1",
+    "MMP3"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.5198499325294648,
+    0.6227334393391455
+   ],
+   "mt": {
+    "recall": {
+     "55": 0.8,
+     "82": 0.9
+    }
+   }
+  },
+  "03": {
+   "auxiliary_columns": [
+    0,
+    3
+   ],
+   "auxiliary_targets": [
+    "MMP1",
+    "MMP9"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.5198499325294648,
+    0.726460945963057
+   ],
+   "mt": {
+    "recall": {
+     "55": 0.7,
+     "82": 0.9
+    }
+   }
+  },
+  "23": {
+   "auxiliary_columns": [
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "MMP3",
+    "MMP9"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.6227334393391455,
+    0.726460945963057
+   ],
+   "mt": {
+    "recall": {
+     "55": 0.7,
+     "82": 0.9
+    }
+   }
+  },
+  "023": {
+   "auxiliary_columns": [
+    0,
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "MMP1",
+    "MMP3",
+    "MMP9"
+   ],
+   "n_auxiliary": 3,
+   "history_per_target": 50,
+   "history_rows": 150,
+   "coupling": [
+    0.5198499325294648,
+    0.6227334393391455,
+    0.726460945963057
+   ],
+   "mt": {
+    "recall": {
+     "55": 0.6,
+     "82": 1.0
+    }
+   }
+  }
+ },
+ "seconds": 2.132363999960944
+}

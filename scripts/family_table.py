@@ -28,36 +28,76 @@ from scipy.stats import spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "src"))
 
-from dense_block_h1 import drop_censored  # noqa: E402
+from dense_block_campaign import FAMILIES  # noqa: E402
+from dense_block_h1 import build_block, drop_censored  # noqa: E402
 
 # Uniform history is the manuscript's main design, so read the uniform runs.
 PATTERN = "results/winleak_*.json"
+# The verified crossed control, which is both where the family list comes from
+# and where the fitted multi-task gains are read.
+CROSSED = ROOT / "results" / "crossed_auxiliary_v1" / "full"
 
 
 def families() -> dict[str, dict]:
-    """family -> provenance, from the stored campaign artefacts."""
+    """family -> block provenance, rebuilt rather than read out of a run.
+
+    This used to take ``block_csv``, ``targets`` and ``n_pool`` out of the
+    ``winleak_*`` campaign artefacts, which are the run class
+    report/supplement.tex disavows.  The block is a property of the data and
+    of ``FAMILIES``, not of any campaign, so it is rebuilt here through the
+    same two calls the verified summarizer uses --
+    ``build_block`` then ``drop_censored(pile_frac=0.02)``.  The rebuilt pool
+    size is checked against the stored one wherever a legacy artefact exists,
+    which keeps the agreement of the two paths as a control while removing the
+    dependency on one of them.
+
+    Which families to report is read off the crossed control's checkpoints,
+    so the table covers the families the manuscript actually ran rather than
+    every entry in ``FAMILIES`` -- that dict also names panels no campaign
+    was ever run on, and including them would put empty rows in the table and
+    change the n of the coupling association.
+    """
+    if not CROSSED.is_dir():
+        raise SystemExit(f"{CROSSED} is missing; run "
+                         "experiments/02_crossed_c1_c2.sh first")
     out: dict[str, dict] = {}
-    for f in sorted(glob.glob(str(ROOT / PATTERN))):
-        d = json.loads(Path(f).read_text(encoding="utf-8"))
-        prov = d.get("provenance") or {}
-        if not prov.get("block_csv"):
+    for d in sorted(p for p in CROSSED.iterdir() if p.is_dir()):
+        fam = d.name
+        if not any(d.glob("*.json")):
             continue
-        fam = d["family"]
-        # Two budgets per family share one block; keep the first and assert the
-        # second agrees, so a mismatched pair is caught rather than averaged.
-        if fam in out:
-            assert out[fam]["block_csv"] == prov["block_csv"], fam
-            assert out[fam]["n_pool"] == d["n_pool"], fam
-            continue
-        out[fam] = {"block_csv": prov["block_csv"], "targets": prov["targets"],
-                    "n_block": prov["n_block"], "n_pool": d["n_pool"],
-                    "censoring": prov.get("censoring")}
+        if fam not in FAMILIES:
+            raise SystemExit(f"{fam} has crossed runs but is not in FAMILIES")
+        block, path = build_block(FAMILIES[fam])
+        targets = [t for t in FAMILIES[fam].values() if t in block.columns]
+        kept, _piles = drop_censored(block, targets, pile_frac=0.02,
+                                     verbose=False)
+        stored = stored_pool(fam)
+        if stored is not None and stored != len(kept):
+            raise SystemExit(
+                f"{fam}: rebuilt pool {len(kept)} but the stored campaign "
+                f"records {stored}; the block has moved under the results")
+        out[fam] = {"block_csv": str(path), "targets": targets,
+                    "n_block": len(block), "n_pool": len(kept),
+                    "stored_pool": stored}
     return out
 
 
+def stored_pool(fam: str) -> int | None:
+    """The pool size a stored campaign recorded, for the agreement check."""
+    sizes = set()
+    for f in sorted(glob.glob(str(ROOT / "results" / f"winleak_{fam}_b*.json"))):
+        sizes.add(int(json.loads(Path(f).read_text(encoding="utf-8"))["n_pool"]))
+    if not sizes:
+        return None
+    if len(sizes) > 1:
+        raise SystemExit(f"{fam}: stored campaigns disagree on n_pool {sizes}")
+    return sizes.pop()
+
+
 def row(fam: str, prov: dict) -> dict:
-    block = pd.read_csv(ROOT / prov["block_csv"])
+    block, _path = build_block(FAMILIES[fam])
     targets = list(prov["targets"])
     missing = int(block[targets].isna().to_numpy().sum())
     kept, _piles = drop_censored(block, targets, pile_frac=0.02, verbose=False)
@@ -65,7 +105,8 @@ def row(fam: str, prov: dict) -> dict:
             for a, b in itertools.combinations(targets, 2)]
     return {
         "family": fam.upper(), "targets": targets,
-        "n_block": len(block), "n_pool": len(kept), "stored_pool": prov["n_pool"],
+        "n_block": len(block), "n_pool": len(kept),
+        "stored_pool": prov["stored_pool"],
         "missing_entries": missing,
         "rho_median": float(np.median(rhos)),
         "rho_min": float(np.min(rhos)), "rho_max": float(np.max(rhos)),
@@ -80,19 +121,35 @@ def coupling_vs_gain(rows: list[dict]) -> dict:
     assumes one shared function, so it should pay where a family nearly is one
     and cost where it is not. The per-cell gains are the published ones.
     """
-    cells = json.loads((ROOT / "results" / "summaries.json").read_text("utf-8"))
-    by = {s["name"]: s for s in cells if s.get("name")}
-    del by  # family means come from the artefacts below, not the aggregate
-
     gains: dict[str, dict[str, list[float]]] = {}
+    # The fitted multi-task arm comes from the crossed control, whose MM and
+    # stl recall vectors the summarizer checks campaign by campaign against
+    # the stored legacy ones; the two are the same series, so this is a change
+    # of provenance and not of value.  The pooled arm has no counterpart
+    # there -- the crossed control runs stl, MM, MP, PM and PP only -- so it
+    # is still read from the campaign artefacts.  Those are measured runs
+    # with no permutation in them, which is what the supplement's disavowal
+    # is about, so the pooled association does not inherit that problem.
+    for d in sorted(p for p in CROSSED.iterdir() if p.is_dir()):
+        per_budget: dict[int, list[float]] = {}
+        for f in sorted(d.glob("*.json")):
+            case = json.loads(f.read_text(encoding="utf-8"))
+            for budget in case["budgets"]:
+                delta = (case["sequential"]["MM"]["recall"][str(budget)]
+                         - case["sequential"]["stl"]["recall"][str(budget)])
+                per_budget.setdefault(int(budget), []).append(delta * 100.0)
+        if per_budget:
+            gains.setdefault(d.name.upper(), {})["mt"] = [
+                float(np.mean(v)) for _b, v in sorted(per_budget.items())]
     for f in sorted(glob.glob(str(ROOT / PATTERN))):
         d = json.loads(Path(f).read_text(encoding="utf-8"))
         arms = d.get("arms") or {}
+        if "pooled" not in arms:
+            continue
         base = np.asarray(arms["stl"]["recall"], float)
-        for arm in ("mt", "pooled"):
-            v = (np.asarray(arms[arm]["recall"], float) - base) * 100.0
-            gains.setdefault(d["family"].upper(), {}).setdefault(arm, []).append(
-                float(v.mean()))
+        v = (np.asarray(arms["pooled"]["recall"], float) - base) * 100.0
+        gains.setdefault(d["family"].upper(), {}).setdefault(
+            "pooled", []).append(float(v.mean()))
 
     fams = [r["family"] for r in rows]
     rho = [r["rho_median"] for r in rows]

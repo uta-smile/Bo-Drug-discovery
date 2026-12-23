@@ -14,9 +14,9 @@ from concurrent.futures import ProcessPoolExecutor,as_completed
 import numpy as np
 from crossed_auxiliary import (ROOT,OUT,VERSION,BUDGETS,FAMILIES,FINGERPRINT_VERSION,
                               code_hash,digest,run_case,build_block,drop_censored,
-                              fingerprint_matrix,tanimoto_gram)
+                              fingerprint_matrix,tanimoto_gram,history_for)
 
-@lru_cache(maxsize=6)
+@lru_cache(maxsize=None)
 def inputs(family):
     mapping=FAMILIES[family]
     block,path=build_block(mapping)
@@ -45,7 +45,8 @@ def checkpoint(task):
         assert prior["audit"]["clean"]
         return family,targets[ti],repeat,0.
     start=time.time()
-    case=run_case(K,vals,ti,targets,repeat,seed,BUDGETS[family],verify=stage=="smoke")
+    case=run_case(K,vals,ti,targets,repeat,seed,BUDGETS[family],
+                  history=history_for(family),verify=stage=="smoke")
     case["signature"]=signature
     case["seconds"]=time.time()-start
     tmp=outfile.with_suffix(".tmp")

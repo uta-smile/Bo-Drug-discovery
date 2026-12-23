@@ -1,0 +1,80 @@
+{
+ "family": "cyp",
+ "budget": 111,
+ "k": 10,
+ "batch": 10,
+ "n_init": 10,
+ "history": 50,
+ "repeats": 32,
+ "seed": 0,
+ "pile_frac": 0.02,
+ "history_excludes_top": false,
+ "n_targets": 4,
+ "n_pool": 335,
+ "acquisition": "ei",
+ "arms": {
+  "stl": {
+   "n_rounds": 1408,
+   "frac_zero_mean": 0.00020218654600220938,
+   "frac_zero_max": 0.0044444444444444444,
+   "rounds_with_any_zero": 76,
+   "rounds_all_zero": 0,
+   "n_positive_min": 224,
+   "take_max": 10,
+   "rounds_selected_zero": 0,
+   "selected_zero_total": 0,
+   "rounds_boundary_in_zeros": 0,
+   "rounds_logei_disagrees": 0,
+   "negative_scores_total": 0,
+   "auc_mean": 6.540739005402646,
+   "recall_mean": 0.61484375
+  },
+  "mt": {
+   "n_rounds": 1408,
+   "frac_zero_mean": 0.00010366789060539451,
+   "frac_zero_max": 0.0044444444444444444,
+   "rounds_with_any_zero": 40,
+   "rounds_all_zero": 0,
+   "n_positive_min": 224,
+   "take_max": 10,
+   "rounds_selected_zero": 0,
+   "selected_zero_total": 0,
+   "rounds_boundary_in_zeros": 0,
+   "rounds_logei_disagrees": 0,
+   "negative_scores_total": 0,
+   "auc_mean": 6.7858116867277465,
+   "recall_mean": 0.7273437500000001
+  }
+ },
+ "verification": {
+  "artefact": "results/generality/gen_ei_cyp_b111.json",
+  "compared": [
+   {
+    "arm": "stl",
+    "metric": "auc",
+    "n": 128,
+    "max_abs_difference": 0.0
+   },
+   {
+    "arm": "stl",
+    "metric": "recall",
+    "n": 128,
+    "max_abs_difference": 0.0
+   },
+   {
+    "arm": "mt",
+    "metric": "auc",
+    "n": 128,
+    "max_abs_difference": 0.0
+   },
+   {
+    "arm": "mt",
+    "metric": "recall",
+    "n": 128,
+    "max_abs_difference": 0.0
+   }
+  ],
+  "max_abs_difference": 0.0,
+  "reproduces": true
+ }
+}

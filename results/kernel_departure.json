@@ -1,0 +1,209 @@
+{
+  "baseline": "ecfp4",
+  "per_family": {
+    "cathepsin": {
+      "ecfp4_count": {
+        "pearson": 0.9837850403302935,
+        "spearman": 0.9401903211019816,
+        "mean_abs_gap": 0.041933107530575386,
+        "axis": "multiplicity: counts rather than presence"
+      },
+      "ecfp6": {
+        "pearson": 0.9945999893781664,
+        "spearman": 0.9834092206608859,
+        "mean_abs_gap": 0.03974250772718391,
+        "axis": "neighbourhood size: radius 3 rather than 2"
+      },
+      "maccs": {
+        "pearson": 0.8667589574809765,
+        "spearman": 0.7164928139235116,
+        "mean_abs_gap": 0.30562653642970994,
+        "axis": "feature definition: 166 expert keys rather than hashed environments"
+      },
+      "rdkit": {
+        "pearson": 0.9189272791501031,
+        "spearman": 0.7444372312486576,
+        "mean_abs_gap": 0.20212525196374,
+        "axis": "feature shape: linear paths rather than circular environments"
+      }
+    },
+    "mmp": {
+      "ecfp4_count": {
+        "pearson": 0.9163315125025224,
+        "spearman": 0.8875545819196119,
+        "mean_abs_gap": 0.07120865554746243,
+        "axis": "multiplicity: counts rather than presence"
+      },
+      "ecfp6": {
+        "pearson": 0.9868753899534735,
+        "spearman": 0.9817970031531775,
+        "mean_abs_gap": 0.04201932948914514,
+        "axis": "neighbourhood size: radius 3 rather than 2"
+      },
+      "maccs": {
+        "pearson": 0.7089509722229377,
+        "spearman": 0.7084799969655518,
+        "mean_abs_gap": 0.3142053977267293,
+        "axis": "feature definition: 166 expert keys rather than hashed environments"
+      },
+      "rdkit": {
+        "pearson": 0.7302004647808563,
+        "spearman": 0.5136949681674804,
+        "mean_abs_gap": 0.14858289870017655,
+        "axis": "feature shape: linear paths rather than circular environments"
+      }
+    },
+    "dpp": {
+      "ecfp4_count": {
+        "pearson": 0.9621983085841501,
+        "spearman": 0.9015933791251806,
+        "mean_abs_gap": 0.027187078860176787,
+        "axis": "multiplicity: counts rather than presence"
+      },
+      "ecfp6": {
+        "pearson": 0.9882172017983148,
+        "spearman": 0.9830933500563613,
+        "mean_abs_gap": 0.04114631245377886,
+        "axis": "neighbourhood size: radius 3 rather than 2"
+      },
+      "maccs": {
+        "pearson": 0.6594881351542813,
+        "spearman": 0.5939456169914422,
+        "mean_abs_gap": 0.34186319065615617,
+        "axis": "feature definition: 166 expert keys rather than hashed environments"
+      },
+      "rdkit": {
+        "pearson": 0.8091211229180275,
+        "spearman": 0.7117751112990894,
+        "mean_abs_gap": 0.13711867812983566,
+        "axis": "feature shape: linear paths rather than circular environments"
+      }
+    },
+    "cyp": {
+      "ecfp4_count": {
+        "pearson": 0.8924915689100041,
+        "spearman": 0.761199304478179,
+        "mean_abs_gap": 0.06030781156441455,
+        "axis": "multiplicity: counts rather than presence"
+      },
+      "ecfp6": {
+        "pearson": 0.9788557997723442,
+        "spearman": 0.9400371790709731,
+        "mean_abs_gap": 0.026161020949522204,
+        "axis": "neighbourhood size: radius 3 rather than 2"
+      },
+      "maccs": {
+        "pearson": 0.5521344921612387,
+        "spearman": 0.5050181882760199,
+        "mean_abs_gap": 0.28416577187883757,
+        "axis": "feature definition: 166 expert keys rather than hashed environments"
+      },
+      "rdkit": {
+        "pearson": 0.4954719540277643,
+        "spearman": 0.3613149196687263,
+        "mean_abs_gap": 0.18324096664403122,
+        "axis": "feature shape: linear paths rather than circular environments"
+      }
+    },
+    "hdac": {
+      "ecfp4_count": {
+        "pearson": 0.9252813437213473,
+        "spearman": 0.8624082322971677,
+        "mean_abs_gap": 0.04484502611389839,
+        "axis": "multiplicity: counts rather than presence"
+      },
+      "ecfp6": {
+        "pearson": 0.9873532472335745,
+        "spearman": 0.9749377709673304,
+        "mean_abs_gap": 0.04055815452309231,
+        "axis": "neighbourhood size: radius 3 rather than 2"
+      },
+      "maccs": {
+        "pearson": 0.6752164433622286,
+        "spearman": 0.6214681260804424,
+        "mean_abs_gap": 0.30992468543775337,
+        "axis": "feature definition: 166 expert keys rather than hashed environments"
+      },
+      "rdkit": {
+        "pearson": 0.605855732475046,
+        "spearman": 0.28038601468848584,
+        "mean_abs_gap": 0.10264282877721578,
+        "axis": "feature shape: linear paths rather than circular environments"
+      }
+    },
+    "pi3k": {
+      "ecfp4_count": {
+        "pearson": 0.9569395942615142,
+        "spearman": 0.8849526965092447,
+        "mean_abs_gap": 0.056736838832158486,
+        "axis": "multiplicity: counts rather than presence"
+      },
+      "ecfp6": {
+        "pearson": 0.9867061491059249,
+        "spearman": 0.9678484130101243,
+        "mean_abs_gap": 0.03311788286641894,
+        "axis": "neighbourhood size: radius 3 rather than 2"
+      },
+      "maccs": {
+        "pearson": 0.677034293429043,
+        "spearman": 0.68491226782453,
+        "mean_abs_gap": 0.3755811467926489,
+        "axis": "feature definition: 166 expert keys rather than hashed environments"
+      },
+      "rdkit": {
+        "pearson": 0.6379933655592162,
+        "spearman": 0.32748728993337034,
+        "mean_abs_gap": 0.2605397281489214,
+        "axis": "feature shape: linear paths rather than circular environments"
+      }
+    },
+    "jak": {
+      "ecfp4_count": {
+        "pearson": 0.9772753899481623,
+        "spearman": 0.8792695510956363,
+        "mean_abs_gap": 0.041657077042887375,
+        "axis": "multiplicity: counts rather than presence"
+      },
+      "ecfp6": {
+        "pearson": 0.9918134706462945,
+        "spearman": 0.9688548140109862,
+        "mean_abs_gap": 0.03145835636962473,
+        "axis": "neighbourhood size: radius 3 rather than 2"
+      },
+      "maccs": {
+        "pearson": 0.7110803842966127,
+        "spearman": 0.6075042567774633,
+        "mean_abs_gap": 0.33976883987135004,
+        "axis": "feature definition: 166 expert keys rather than hashed environments"
+      },
+      "rdkit": {
+        "pearson": 0.8582479686737242,
+        "spearman": 0.4145131929561666,
+        "mean_abs_gap": 0.27945450488876616,
+        "axis": "feature shape: linear paths rather than circular environments"
+      }
+    }
+  },
+  "pooled": {
+    "ecfp4_count": {
+      "min": 0.8924915689100041,
+      "max": 0.9837850403302935,
+      "mean": 0.9449003940368562
+    },
+    "ecfp6": {
+      "min": 0.9788557997723442,
+      "max": 0.9945999893781664,
+      "mean": 0.9877744639840133
+    },
+    "maccs": {
+      "min": 0.5521344921612387,
+      "max": 0.8667589574809765,
+      "mean": 0.6929519540153313
+    },
+    "rdkit": {
+      "min": 0.4954719540277643,
+      "max": 0.9189272791501031,
+      "mean": 0.722259698226391
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+ "version": "auxcount-v1",
+ "family": "pi3k",
+ "target": "PIK3CB",
+ "target_index": 1,
+ "repeat": 19,
+ "seed": 19268,
+ "budgets": [
+  130,
+  195
+ ],
+ "n_pool": 590,
+ "design": "per_target",
+ "history_per_target_at_k3": 50,
+ "stl": {
+  "recall": {
+   "130": 0.9,
+   "195": 0.9
+  }
+ },
+ "stl_invariance_max_drift": 0.0,
+ "subsets": {
+  "0": {
+   "auxiliary_columns": [
+    0
+   ],
+   "auxiliary_targets": [
+    "PIK3CA"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.5230469044666676
+   ],
+   "mt": {
+    "recall": {
+     "130": 0.9,
+     "195": 0.9
+    }
+   }
+  },
+  "2": {
+   "auxiliary_columns": [
+    2
+   ],
+   "auxiliary_targets": [
+    "PIK3CD"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.6257932252337025
+   ],
+   "mt": {
+    "recall": {
+     "130": 0.9,
+     "195": 0.9
+    }
+   }
+  },
+  "3": {
+   "auxiliary_columns": [
+    3
+   ],
+   "auxiliary_targets": [
+    "PIK3CG"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.2796091308774286
+   ],
+   "mt": {
+    "recall": {
+     "130": 0.9,
+     "195": 0.9
+    }
+   }
+  },
+  "02": {
+   "auxiliary_columns": [
+    0,
+    2
+   ],
+   "auxiliary_targets": [
+    "PIK3CA",
+    "PIK3CD"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.5230469044666676,
+    0.6257932252337025
+   ],
+   "mt": {
+    "recall": {
+     "130": 0.9,
+     "195": 0.9
+    }
+   }
+  },
+  "03": {
+   "auxiliary_columns": [
+    0,
+    3
+   ],
+   "auxiliary_targets": [
+    "PIK3CA",
+    "PIK3CG"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.5230469044666676,
+    0.2796091308774286
+   ],
+   "mt": {
+    "recall": {
+     "130": 0.9,
+     "195": 0.9
+    }
+   }
+  },
+  "23": {
+   "auxiliary_columns": [
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "PIK3CD",
+    "PIK3CG"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.6257932252337025,
+    0.2796091308774286
+   ],
+   "mt": {
+    "recall": {
+     "130": 0.9,
+     "195": 0.9
+    }
+   }
+  },
+  "023": {
+   "auxiliary_columns": [
+    0,
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "PIK3CA",
+    "PIK3CD",
+    "PIK3CG"
+   ],
+   "n_auxiliary": 3,
+   "history_per_target": 50,
+   "history_rows": 150,
+   "coupling": [
+    0.5230469044666676,
+    0.6257932252337025,
+    0.2796091308774286
+   ],
+   "mt": {
+    "recall": {
+     "130": 0.9,
+     "195": 0.9
+    }
+   }
+  }
+ },
+ "seconds": 11.788939299993217
+}

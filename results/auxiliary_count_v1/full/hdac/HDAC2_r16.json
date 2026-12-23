@@ -1,0 +1,180 @@
+{
+ "version": "auxcount-v1",
+ "family": "hdac",
+ "target": "HDAC2",
+ "target_index": 1,
+ "repeat": 16,
+ "seed": 16241,
+ "budgets": [
+  83,
+  125
+ ],
+ "n_pool": 378,
+ "design": "per_target",
+ "history_per_target_at_k3": 50,
+ "stl": {
+  "recall": {
+   "83": 0.6,
+   "125": 0.6
+  }
+ },
+ "stl_invariance_max_drift": 0.0,
+ "subsets": {
+  "0": {
+   "auxiliary_columns": [
+    0
+   ],
+   "auxiliary_targets": [
+    "HDAC1"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.9282315743878677
+   ],
+   "mt": {
+    "recall": {
+     "83": 0.6,
+     "125": 0.7
+    }
+   }
+  },
+  "2": {
+   "auxiliary_columns": [
+    2
+   ],
+   "auxiliary_targets": [
+    "HDAC3"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.7933478898858967
+   ],
+   "mt": {
+    "recall": {
+     "83": 0.8,
+     "125": 0.8
+    }
+   }
+  },
+  "3": {
+   "auxiliary_columns": [
+    3
+   ],
+   "auxiliary_targets": [
+    "HDAC6"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.4125277858713694
+   ],
+   "mt": {
+    "recall": {
+     "83": 0.8,
+     "125": 0.8
+    }
+   }
+  },
+  "02": {
+   "auxiliary_columns": [
+    0,
+    2
+   ],
+   "auxiliary_targets": [
+    "HDAC1",
+    "HDAC3"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.9282315743878677,
+    0.7933478898858967
+   ],
+   "mt": {
+    "recall": {
+     "83": 0.8,
+     "125": 0.9
+    }
+   }
+  },
+  "03": {
+   "auxiliary_columns": [
+    0,
+    3
+   ],
+   "auxiliary_targets": [
+    "HDAC1",
+    "HDAC6"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.9282315743878677,
+    0.4125277858713694
+   ],
+   "mt": {
+    "recall": {
+     "83": 1.0,
+     "125": 1.0
+    }
+   }
+  },
+  "23": {
+   "auxiliary_columns": [
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "HDAC3",
+    "HDAC6"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.7933478898858967,
+    0.4125277858713694
+   ],
+   "mt": {
+    "recall": {
+     "83": 0.8,
+     "125": 0.8
+    }
+   }
+  },
+  "023": {
+   "auxiliary_columns": [
+    0,
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "HDAC1",
+    "HDAC3",
+    "HDAC6"
+   ],
+   "n_auxiliary": 3,
+   "history_per_target": 50,
+   "history_rows": 150,
+   "coupling": [
+    0.9282315743878677,
+    0.7933478898858967,
+    0.4125277858713694
+   ],
+   "mt": {
+    "recall": {
+     "83": 0.7,
+     "125": 0.9
+    }
+   }
+  }
+ },
+ "seconds": 4.321511399932206
+}

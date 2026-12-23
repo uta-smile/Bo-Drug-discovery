@@ -1,0 +1,603 @@
+{
+ "unit": "family (every planned budget averaged)",
+ "metric": "top-k recall, mt minus stl, in points",
+ "design": "uniform history; pairs with 01_family_comparison.sh",
+ "baseline": "ei",
+ "plan": {
+  "cathepsin": [
+   37,
+   55
+  ],
+  "cyp": [
+   74,
+   111
+  ],
+  "dpp": [
+   66,
+   99
+  ],
+  "hdac": [
+   83,
+   125
+  ],
+  "jak": [
+   200,
+   300
+  ],
+  "mmp": [
+   55,
+   82
+  ],
+  "pi3k": [
+   130,
+   195
+  ]
+ },
+ "plan_source": "07_generality.sh",
+ "expected_cells": 14,
+ "protocol_mismatches": [],
+ "records": [
+  {
+   "rule": "ei",
+   "n_cells": 13,
+   "n_expected": 14,
+   "complete_families": [
+    "cathepsin",
+    "cyp",
+    "dpp",
+    "hdac",
+    "mmp",
+    "pi3k"
+   ],
+   "inference_families": [
+    "cathepsin",
+    "cyp",
+    "dpp",
+    "hdac",
+    "mmp",
+    "pi3k"
+   ],
+   "families_beyond_baseline": [],
+   "cells_positive": 13,
+   "cell_values": {
+    "cathepsin_b37": 5.15625,
+    "cathepsin_b55": 5.3125,
+    "cyp_b111": 11.25,
+    "cyp_b74": 19.765625,
+    "dpp_b66": 4.6875,
+    "dpp_b99": 3.046875,
+    "hdac_b125": 22.890625,
+    "hdac_b83": 23.515625,
+    "jak_b200": 4.453125,
+    "mmp_b55": 17.03125,
+    "mmp_b82": 15.15625,
+    "pi3k_b130": 4.296875,
+    "pi3k_b195": 3.515625
+   },
+   "family": {
+    "n": 6,
+    "mean": 11.302083333333334,
+    "sem": 3.3119789209519226,
+    "ci95": [
+     2.7883704791239605,
+     19.81579618754271
+    ],
+    "positive": 6,
+    "p": 0.03125,
+    "p_method": "exact",
+    "p_floor": 0.03125,
+    "values": [
+     5.234375,
+     15.5078125,
+     3.8671875,
+     23.203125,
+     16.09375,
+     3.90625
+    ]
+   },
+   "family_values": {
+    "cathepsin": 5.234375,
+    "cyp": 15.5078125,
+    "dpp": 3.8671875,
+    "hdac": 23.203125,
+    "mmp": 16.09375,
+    "pi3k": 3.90625
+   },
+   "mt_recall": 0.7436197916666667,
+   "stl_recall": 0.6305989583333335,
+   "repeats": 32,
+   "k": 10,
+   "campaigns_per_cell": 128,
+   "history_excludes_top": false
+  },
+  {
+   "rule": "logei",
+   "n_cells": 14,
+   "n_expected": 14,
+   "complete_families": [
+    "cathepsin",
+    "cyp",
+    "dpp",
+    "hdac",
+    "jak",
+    "mmp",
+    "pi3k"
+   ],
+   "inference_families": [
+    "cathepsin",
+    "cyp",
+    "dpp",
+    "hdac",
+    "mmp",
+    "pi3k"
+   ],
+   "families_beyond_baseline": [
+    "jak"
+   ],
+   "cells_positive": 14,
+   "cell_values": {
+    "cathepsin_b37": 5.15625,
+    "cathepsin_b55": 5.3125,
+    "cyp_b111": 11.25,
+    "cyp_b74": 19.765625,
+    "dpp_b66": 4.6875,
+    "dpp_b99": 3.046875,
+    "hdac_b125": 22.890625,
+    "hdac_b83": 23.515625,
+    "jak_b200": 4.453125,
+    "jak_b300": 8.28125,
+    "mmp_b55": 17.03125,
+    "mmp_b82": 15.15625,
+    "pi3k_b130": 4.296875,
+    "pi3k_b195": 3.515625
+   },
+   "family": {
+    "n": 6,
+    "mean": 11.302083333333334,
+    "sem": 3.3119789209519226,
+    "ci95": [
+     2.7883704791239605,
+     19.81579618754271
+    ],
+    "positive": 6,
+    "p": 0.03125,
+    "p_method": "exact",
+    "p_floor": 0.03125,
+    "values": [
+     5.234375,
+     15.5078125,
+     3.8671875,
+     23.203125,
+     16.09375,
+     3.90625
+    ]
+   },
+   "family_values": {
+    "cathepsin": 5.234375,
+    "cyp": 15.5078125,
+    "dpp": 3.8671875,
+    "hdac": 23.203125,
+    "mmp": 16.09375,
+    "pi3k": 3.90625
+   },
+   "mt_recall": 0.7436197916666667,
+   "stl_recall": 0.6305989583333335,
+   "repeats": 32,
+   "k": 10,
+   "campaigns_per_cell": 128,
+   "history_excludes_top": false
+  },
+  {
+   "rule": "threshold",
+   "n_cells": 14,
+   "n_expected": 14,
+   "complete_families": [
+    "cathepsin",
+    "cyp",
+    "dpp",
+    "hdac",
+    "jak",
+    "mmp",
+    "pi3k"
+   ],
+   "inference_families": [
+    "cathepsin",
+    "cyp",
+    "dpp",
+    "hdac",
+    "mmp",
+    "pi3k"
+   ],
+   "families_beyond_baseline": [
+    "jak"
+   ],
+   "cells_positive": 14,
+   "cell_values": {
+    "cathepsin_b37": 2.8125,
+    "cathepsin_b55": 3.984375,
+    "cyp_b111": 18.4375,
+    "cyp_b74": 25.15625,
+    "dpp_b66": 7.109375,
+    "dpp_b99": 4.296875,
+    "hdac_b125": 24.453125,
+    "hdac_b83": 27.578125,
+    "jak_b200": 13.671875,
+    "jak_b300": 9.375,
+    "mmp_b55": 22.96875,
+    "mmp_b82": 19.21875,
+    "pi3k_b130": 8.515625,
+    "pi3k_b195": 7.421875
+   },
+   "family": {
+    "n": 6,
+    "mean": 14.329427083333334,
+    "sem": 3.9683913555279977,
+    "ci95": [
+     4.128352348116891,
+     24.530501818549777
+    ],
+    "positive": 6,
+    "p": 0.03125,
+    "p_method": "exact",
+    "p_floor": 0.03125,
+    "values": [
+     3.3984375,
+     21.796875,
+     5.703125,
+     26.015625,
+     21.09375,
+     7.96875
+    ]
+   },
+   "family_values": {
+    "cathepsin": 3.3984375,
+    "cyp": 21.796875,
+    "dpp": 5.703125,
+    "hdac": 26.015625,
+    "mmp": 21.09375,
+    "pi3k": 7.96875
+   },
+   "mt_recall": 0.7591145833333334,
+   "stl_recall": 0.6158203125,
+   "repeats": 32,
+   "k": 10,
+   "campaigns_per_cell": 128,
+   "history_excludes_top": false
+  }
+ ],
+ "contrasts": [
+  {
+   "rule": "logei",
+   "identical": {
+    "n_compared": 13,
+    "n_arm_compared": 26,
+    "n_arm_identical": 26,
+    "n_outcomes": 3328,
+    "n_identical_recall": 13,
+    "n_identical_auc": 10,
+    "max_recall_difference": 0.0,
+    "max_auc_difference": 0.000562418591041336,
+    "cells_with_auc_difference": [
+     "cyp_b111",
+     "hdac_b83",
+     "hdac_b125"
+    ],
+    "labels_with_auc_difference": [
+     "CYP $b111$",
+     "HDAC $b83$",
+     "HDAC $b125$"
+    ],
+    "cells": [
+     {
+      "cell": "cathepsin_b37",
+      "label": "cathepsin $b37$",
+      "family": "cathepsin",
+      "budget": 37,
+      "recall": 0.0,
+      "auc": 0.0
+     },
+     {
+      "cell": "cathepsin_b55",
+      "label": "cathepsin $b55$",
+      "family": "cathepsin",
+      "budget": 55,
+      "recall": 0.0,
+      "auc": 0.0
+     },
+     {
+      "cell": "cyp_b74",
+      "label": "CYP $b74$",
+      "family": "cyp",
+      "budget": 74,
+      "recall": 0.0,
+      "auc": 0.0
+     },
+     {
+      "cell": "cyp_b111",
+      "label": "CYP $b111$",
+      "family": "cyp",
+      "budget": 111,
+      "recall": 0.0,
+      "auc": 0.000562418591041336
+     },
+     {
+      "cell": "dpp_b66",
+      "label": "DPP $b66$",
+      "family": "dpp",
+      "budget": 66,
+      "recall": 0.0,
+      "auc": 0.0
+     },
+     {
+      "cell": "dpp_b99",
+      "label": "DPP $b99$",
+      "family": "dpp",
+      "budget": 99,
+      "recall": 0.0,
+      "auc": 0.0
+     },
+     {
+      "cell": "hdac_b83",
+      "label": "HDAC $b83$",
+      "family": "hdac",
+      "budget": 83,
+      "recall": 0.0,
+      "auc": 0.0003895257715367251
+     },
+     {
+      "cell": "hdac_b125",
+      "label": "HDAC $b125$",
+      "family": "hdac",
+      "budget": 125,
+      "recall": 0.0,
+      "auc": 0.0002586451122983391
+     },
+     {
+      "cell": "jak_b200",
+      "label": "JAK $b200$",
+      "family": "jak",
+      "budget": 200,
+      "recall": 0.0,
+      "auc": 0.0
+     },
+     {
+      "cell": "mmp_b55",
+      "label": "MMP $b55$",
+      "family": "mmp",
+      "budget": 55,
+      "recall": 0.0,
+      "auc": 0.0
+     },
+     {
+      "cell": "mmp_b82",
+      "label": "MMP $b82$",
+      "family": "mmp",
+      "budget": 82,
+      "recall": 0.0,
+      "auc": 0.0
+     },
+     {
+      "cell": "pi3k_b130",
+      "label": "PI3K $b130$",
+      "family": "pi3k",
+      "budget": 130,
+      "recall": 0.0,
+      "auc": 0.0
+     },
+     {
+      "cell": "pi3k_b195",
+      "label": "PI3K $b195$",
+      "family": "pi3k",
+      "budget": 195,
+      "recall": 0.0,
+      "auc": 0.0
+     }
+    ]
+   },
+   "n_expected": 14,
+   "family": {
+    "n": 0
+   }
+  },
+  {
+   "rule": "threshold",
+   "identical": null,
+   "n_cells": 13,
+   "n_expected": 14,
+   "cells_positive": 11,
+   "cell_values": {
+    "cathepsin_b37": -2.34375,
+    "cathepsin_b55": -1.328125,
+    "cyp_b111": 7.1875,
+    "cyp_b74": 5.390625,
+    "dpp_b66": 2.421875,
+    "dpp_b99": 1.25,
+    "hdac_b125": 1.5625,
+    "hdac_b83": 4.0625,
+    "jak_b200": 9.21875,
+    "mmp_b55": 5.9375,
+    "mmp_b82": 4.0625,
+    "pi3k_b130": 4.21875,
+    "pi3k_b195": 3.90625
+   },
+   "family": {
+    "n": 6,
+    "mean": 3.02734375,
+    "sem": 1.16502992168634,
+    "ci95": [
+     0.03253899534029614,
+     6.022148504659704
+    ],
+    "positive": 5,
+    "p": 0.07393743585215212,
+    "p_method": "normal approximation with continuity correction (0 zeros, 1 ties)",
+    "p_floor": 0.03125,
+    "values": [
+     -1.8359375,
+     6.2890625,
+     1.8359375,
+     2.8125,
+     5.0,
+     4.0625
+    ]
+   },
+   "family_values": {
+    "cathepsin": -1.8359375,
+    "cyp": 6.2890625,
+    "dpp": 1.8359375,
+    "hdac": 2.8125,
+    "mmp": 5.0,
+    "pi3k": 4.0625
+   },
+   "reversals": [
+    "cathepsin"
+   ],
+   "elementwise": {
+    "n_compared": 13,
+    "n_arm_compared": 26,
+    "n_arm_identical": 0,
+    "n_outcomes": 3328,
+    "n_identical_recall": 0,
+    "n_identical_auc": 0,
+    "max_recall_difference": 0.8,
+    "max_auc_difference": 1.0416485358547005,
+    "cells_with_auc_difference": [
+     "cathepsin_b37",
+     "cathepsin_b55",
+     "cyp_b74",
+     "cyp_b111",
+     "dpp_b66",
+     "dpp_b99",
+     "hdac_b83",
+     "hdac_b125",
+     "jak_b200",
+     "mmp_b55",
+     "mmp_b82",
+     "pi3k_b130",
+     "pi3k_b195"
+    ],
+    "labels_with_auc_difference": [
+     "cathepsin $b37$",
+     "cathepsin $b55$",
+     "CYP $b74$",
+     "CYP $b111$",
+     "DPP $b66$",
+     "DPP $b99$",
+     "HDAC $b83$",
+     "HDAC $b125$",
+     "JAK $b200$",
+     "MMP $b55$",
+     "MMP $b82$",
+     "PI3K $b130$",
+     "PI3K $b195$"
+    ],
+    "cells": [
+     {
+      "cell": "cathepsin_b37",
+      "label": "cathepsin $b37$",
+      "family": "cathepsin",
+      "budget": 37,
+      "recall": 0.7,
+      "auc": 0.6503307017294313
+     },
+     {
+      "cell": "cathepsin_b55",
+      "label": "cathepsin $b55$",
+      "family": "cathepsin",
+      "budget": 55,
+      "recall": 0.7,
+      "auc": 0.6386552984474161
+     },
+     {
+      "cell": "cyp_b74",
+      "label": "CYP $b74$",
+      "family": "cyp",
+      "budget": 74,
+      "recall": 0.7000000000000001,
+      "auc": 0.4713926534231643
+     },
+     {
+      "cell": "cyp_b111",
+      "label": "CYP $b111$",
+      "family": "cyp",
+      "budget": 111,
+      "recall": 0.8,
+      "auc": 0.46604431987945816
+     },
+     {
+      "cell": "dpp_b66",
+      "label": "DPP $b66$",
+      "family": "dpp",
+      "budget": 66,
+      "recall": 0.7,
+      "auc": 0.8780171715941512
+     },
+     {
+      "cell": "dpp_b99",
+      "label": "DPP $b99$",
+      "family": "dpp",
+      "budget": 99,
+      "recall": 0.6000000000000001,
+      "auc": 1.0416485358547005
+     },
+     {
+      "cell": "hdac_b83",
+      "label": "HDAC $b83$",
+      "family": "hdac",
+      "budget": 83,
+      "recall": 0.7,
+      "auc": 0.4484243303034603
+     },
+     {
+      "cell": "hdac_b125",
+      "label": "HDAC $b125$",
+      "family": "hdac",
+      "budget": 125,
+      "recall": 0.5,
+      "auc": 0.37090741718068365
+     },
+     {
+      "cell": "jak_b200",
+      "label": "JAK $b200$",
+      "family": "jak",
+      "budget": 200,
+      "recall": 0.7,
+      "auc": 0.47255203373389776
+     },
+     {
+      "cell": "mmp_b55",
+      "label": "MMP $b55$",
+      "family": "mmp",
+      "budget": 55,
+      "recall": 0.8,
+      "auc": 0.595218393829045
+     },
+     {
+      "cell": "mmp_b82",
+      "label": "MMP $b82$",
+      "family": "mmp",
+      "budget": 82,
+      "recall": 0.6000000000000001,
+      "auc": 0.4476349411938969
+     },
+     {
+      "cell": "pi3k_b130",
+      "label": "PI3K $b130$",
+      "family": "pi3k",
+      "budget": 130,
+      "recall": 0.8,
+      "auc": 0.5967824449701453
+     },
+     {
+      "cell": "pi3k_b195",
+      "label": "PI3K $b195$",
+      "family": "pi3k",
+      "budget": 195,
+      "recall": 0.8,
+      "auc": 0.38156356565056626
+     }
+    ]
+   }
+  }
+ ]
+}

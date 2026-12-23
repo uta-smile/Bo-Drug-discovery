@@ -1,0 +1,80 @@
+{
+ "family": "cathepsin",
+ "budget": 37,
+ "k": 10,
+ "batch": 10,
+ "n_init": 10,
+ "history": 20,
+ "repeats": 32,
+ "seed": 0,
+ "pile_frac": 0.02,
+ "history_excludes_top": false,
+ "n_targets": 4,
+ "n_pool": 167,
+ "acquisition": "ei",
+ "arms": {
+  "stl": {
+   "n_rounds": 384,
+   "frac_zero_mean": 0.0004809272280052784,
+   "frac_zero_max": 0.0072992700729927005,
+   "rounds_with_any_zero": 27,
+   "rounds_all_zero": 0,
+   "n_positive_min": 136,
+   "take_max": 10,
+   "rounds_selected_zero": 0,
+   "selected_zero_total": 0,
+   "rounds_boundary_in_zeros": 0,
+   "rounds_logei_disagrees": 0,
+   "negative_scores_total": 0,
+   "auc_mean": 7.8331749404454865,
+   "recall_mean": 0.46718750000000003
+  },
+  "mt": {
+   "n_rounds": 384,
+   "frac_zero_mean": 0.00048109195365036777,
+   "frac_zero_max": 0.0072992700729927005,
+   "rounds_with_any_zero": 27,
+   "rounds_all_zero": 0,
+   "n_positive_min": 136,
+   "take_max": 10,
+   "rounds_selected_zero": 0,
+   "selected_zero_total": 0,
+   "rounds_boundary_in_zeros": 0,
+   "rounds_logei_disagrees": 0,
+   "negative_scores_total": 0,
+   "auc_mean": 7.8594990052715525,
+   "recall_mean": 0.51875
+  }
+ },
+ "verification": {
+  "artefact": "results/generality/gen_ei_cathepsin_b37.json",
+  "compared": [
+   {
+    "arm": "stl",
+    "metric": "auc",
+    "n": 128,
+    "max_abs_difference": 0.0
+   },
+   {
+    "arm": "stl",
+    "metric": "recall",
+    "n": 128,
+    "max_abs_difference": 0.0
+   },
+   {
+    "arm": "mt",
+    "metric": "auc",
+    "n": 128,
+    "max_abs_difference": 0.0
+   },
+   {
+    "arm": "mt",
+    "metric": "recall",
+    "n": 128,
+    "max_abs_difference": 0.0
+   }
+  ],
+  "max_abs_difference": 0.0,
+  "reproduces": true
+ }
+}

@@ -33,6 +33,9 @@ packages = ["src/molbo"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = [
+    "coldstart: rebuilds report/generated/ from empty in a temporary copy, minutes rather than seconds; opt in with -m coldstart",
+]
 
 [tool.uv]
 # Exact versions of the environment that produced every result in results/.

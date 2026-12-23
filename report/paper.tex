@@ -49,6 +49,13 @@
 \input{generated/macros_crossed}
 \input{generated/macros_decomp}
 \input{generated/macros_coupling}
+\input{generated/macros_gaindecomp}
+\input{generated/macros_panel_alpha}
+\input{generated/macros_transferslope}
+\input{generated/macros_revision_controls}
+\input{generated/macros_floorbound}
+\input{generated/macros_acqdecomp}
+\input{generated/macros_auxcount}
 
 \title{Interpreting Auxiliary Assay Gains in Molecular Bayesian Optimization: Activity, Acquisition, and Historical Coverage}
 \titlerunning{Interpreting Auxiliary Assay Gains}
@@ -70,25 +77,28 @@ Arlington, TX, USA\\
 
 
 \begin{abstract}
-Multitask Bayesian optimization can use historical assays on related
-protein targets to improve compound screening, but increased hit recovery
-alone does not establish that activity information transfers between
-targets. We examine the sources of this improvement in retrospective
-screening campaigns across six BindingDB protein families. Permuting
-auxiliary activities while holding assay locations fixed reduces recovery,
-showing that selection depends on compound and activity assignments.
-However, this intervention also disrupts within target structure activity
-relationships and therefore does not isolate cross target transfer. A
-crossed fitting and conditioning control shows that the effect of fitting
-on measured activities depends on the labels used for posterior
-conditioning. We further find that historical compound coverage changes
-recovery when auxiliary labels are randomized. Together, these results
-show that hit recovery reflects both activity assignments and the
-composition of historical assay panels. Transfer claims should therefore
-be supported by controls for both response correspondence and compound
-coverage. The analysis code and reproduction steps accompany the paper.
-The original campaign archive is available at
-\url{https://github.com/uta-smile/Bo-Drug-discovery}.
+When a screening campaign recovers more active compounds after adding
+assays from related proteins, how much of the improvement comes from
+what those assays measured? Historical assays also determine which
+compounds the model has seen, and the search rule determines how it
+uses that information.
+We study this question in retrospective campaigns across \crossFamilies{}
+protein families from BindingDB. We keep the assayed compounds fixed
+and shuffle the measured activities within each auxiliary assay. Across
+families, the average advantage of multitask Bayesian optimization over
+a model trained on the primary target alone disappears after shuffling.
+The advantage is larger for more closely related targets. Both findings
+are consistent with transfer, but shuffling also disrupts the relationship
+between chemical structure and activity within each assay. In simulations,
+correctly assigned activities can improve recovery even when target
+activities are uncorrelated.
+The choice of search rule further complicates the comparison. In nearly
+half of the matched settings, changing the rule widened the multitask
+advantage even as the multitask model recovered fewer hits. The baseline
+lost more. We show how to distinguish these effects by comparing recovery
+under each model, varying historical coverage, and testing whether the
+gain depends on assigning activities to the correct compounds.
+\url{https://github.com/uta-smile/Bo-Drug-discovery}
 \end{abstract}
 % RECOMB permits an additional page containing the title, authors, and abstract.
 \clearpage
@@ -104,7 +114,7 @@ Bayesian optimization (BO) addresses limited assay budgets by iteratively select
 
 Previous work has developed multitask GP models for sharing information across tasks \cite{bonilla2007multitask,swersky2013multitask,tighineanu2021transfer}, methods that learn GP priors from previous optimization tasks \cite{wang2024hyperbo}, and approaches for combining measurements with differing fidelity or cost \cite{mcdonald2025multifidelity}. Recent analyses distinguish shared parameter transfer from transfer through correlated function values \cite{sedgwick2025transfer}, and show that response standardization and limited observation overlap complicate task correlation inference \cite{hvarfner2026pitfalls}. These advances motivate a complementary question for molecular screening: when related target assays improve the sequence of selected compounds, how much of that improvement requires the measured activities to remain associated with the correct molecules? Caruana introduced shuffling of auxiliary labels as a multitask control~\cite{caruana1997}. We extend this diagnostic to sequential screening by crossing fitting and conditioning responses at fixed historical locations.
 
-We investigate this question through controlled retrospective screening experiments using BindingDB measurements \cite{bindingdb2016} from six protein families: JAK, CYP, DPP, HDAC, MMP, and PI3K. In each family, one protein is treated as the primary screening target and three as sources of historical auxiliary assays, with each protein taking the primary role in turn. We first permute auxiliary activity values within each target while keeping their empirical distributions and observed compound locations fixed. We then cross the responses used for GP parameter fitting with those used for posterior conditioning, allowing us to study their interaction in full sequential campaigns. Matched state replays additionally examine immediate compound selection with the same primary observations. Finally, we test uncertainty rescaled acquisition and changes to historical compound coverage, including a selection control that uses no auxiliary response values (Fig.~\ref{fig:design}).
+We investigate this question through controlled retrospective screening experiments on BindingDB measurements \cite{bindingdb2016} from seven protein families: JAK, CYP, DPP, HDAC, MMP, PI3K, and cathepsin. Each family contributes four targets, with one treated as the primary screening target and three as sources of historical auxiliary assays, each taking the primary role in turn (Fig.~\ref{fig:design}).
 
 % ---------------------------------------------------------
 % Figure 1: Overview of the experimental design
@@ -155,14 +165,14 @@ activity distributions while breaking their association. This tests
 whether the observed screening advantage requires the measured activity
 of each compound, rather than just the presence of historical assays.
 Measured responses outperform permuted ones by a Recall@10 difference
-of \crossPrimary{} points, in all six families.
+of \crossPrimary{} points, in all \crossFamilies{} families.
 
 \item \textbf{Separating GP fitting from posterior conditioning.}
 A four policy experiment independently varies auxiliary responses used
 to fit GP parameters and to condition the posterior. The resulting
 interaction and matched decision replays identify when measured
 responses change the compounds selected for screening. The interaction
-is \crossInteraction{} points and positive in all six families, and the
+is \crossInteraction{} points and positive in all \crossFamilies{} families, and the
 fitted coupling links it to the measured activity similarity of each
 protein family.
 
@@ -268,12 +278,16 @@ in Fig.~\ref{fig:bo-pipeline}.
 \subsection{BindingDB Panels and Evaluation}
 \label{sec:setup}
 
-We evaluate six protein families from BindingDB
-\cite{bindingdb2016,liu2025bindingdb}: JAK, CYP, DPP, HDAC, MMP, and
-PI3K. These families provide biologically relevant
-settings for auxiliary data transfer, as related
-proteins may share compound activity patterns while
-retaining distinct ligand preferences.
+We evaluate seven protein families from BindingDB
+\cite{bindingdb2016,liu2025bindingdb}: JAK, CYP, DPP, HDAC, MMP,
+PI3K, and cathepsin. The original analysis covered the first six
+families. After reviewing those results, we extended the campaigns to
+cathepsin, a cysteine protease family identified by the same panel
+search. Its smaller library would have given historical assays 90\%
+coverage at the usual sample size. We therefore used 20 compounds per
+auxiliary target for cathepsin and 50 elsewhere. This kept coverage
+within the original range while allowing the number of observations
+to differ (Supplement~S1.3).
 
 Each family contains four protein targets. We retain
 compounds with activity measurements available across
@@ -287,22 +301,21 @@ Recall@10 is the fraction of the ten compounds with highest
 measured primary target activity that a campaign discovers within its
 primary assay budget. Differences in Recall@10 are reported in
 percentage points. Each family is evaluated at two primary assay
-budgets (12 family and budget settings), starting from 10 random
+budgets (14 family and budget settings), starting from 10 random
 compounds and selecting batches of 10; each setting averages 128
 campaigns, 32 per primary target (Supplement~S1.5).
 
-Family level inference uses a two sided Wilcoxon signed rank test over
-the six family effects, reported with 95\% $t$ intervals; targets,
-campaigns, and budgets are aggregated within families rather than
-counted as independent replicates. With six families, the smallest
-attainable $p$ value is $0.031$, reached only when all six effects share
-a sign. C1 and C2 are the two planned family-level contrasts. Each has
-raw $p=0.03125$; Holm adjustment across the pair gives adjusted
-$p=0.0625$ for both. We therefore report effect directions and intervals
-without claiming family-wise significance. C3--C5 are mechanism
-diagnostics. Additional paired tests are detailed in the Supplement.
+We average over targets, campaigns and budgets within each family.
+We report mean differences with 95\% $t$ intervals and use two sided
+Wilcoxon signed rank tests across families. The original study specified
+two primary contrasts, the effect of shuffling activities (C1) and the
+interaction between fitting and conditioning (C2). We apply Holm
+adjustment across these two contrasts. Because we expanded the panel
+after seeing the original results, we treat the seven family analysis
+as exploratory. Supplement~S1 compares both panels. C3 through C5
+examine possible explanations for changes in recovery.
 
-The resulting panels contain between 248 and 904
+The resulting panels contain between 167 and 904
 compounds. Although this design supports matched
 comparisons, it favors densely characterized
 compound target relationships and may not reflect
@@ -435,104 +448,64 @@ changes sensitivity to the sampling design~\cite{tighineanu2021transfer}.
 \section{Results}
 \label{sec:results}
 
-\paragraph{Multitask BO helps in every family; full pooling does not.}
-Under uniform historical sampling, \mt{} improves Recall@10 over
-\stl{} in all 12 family and budget settings, with a mean gain of
-\valMtUniform{} percentage points across the six families. Complete
-pooling is less consistent: it improves recovery in seven of the
-12 settings and four of the six families. Its mean advantage is
-\valPooledUniform{} points (95\% CI: \ciPooledUniform{}), without
-a statistically significant overall gain. Thus, historical assays can
-help, but assuming that related proteins share the same activity
-function is not consistently beneficial. The following experiments
-ask which features of the historical data produce these differences.
+\paragraph{Does the model benefit from historical assays?}
+With uniformly sampled histories, \mt{} recovered more hits than
+\stl{} in every combination of family and budget. The average gain
+was \valMtUniform{} Recall@10 points. Pooling all targets into one
+task improved recovery in only half of the settings and gave no clear
+average benefit (Supplement~S1.3). We next ask which information in
+the historical assays accounts for the multitask advantage.
 
 \subsection{Correct Assignment of Auxiliary Activities Improves Hit Recovery}
 \label{sec:res-null}
 
-An auxiliary assay should provide more than a list of compounds already
-tested: its measurements must indicate which molecules are likely to
-act on the primary target. C1 tests this by retaining every historical
-compound and the observed activity distribution while permuting which
-compound receives each auxiliary activity. With measured responses,
-\mt{} improves Recall@10 over \stl{} by \crossMeasuredGain{}
-percentage points. When the auxiliary responses are permuted for both
-GP fitting and posterior conditioning, the gain changes to
-\crossPermutedGain{} points. The difference between these policies
-is \crossPrimary{} points (95\% CI: \crossPrimaryCi{};
-$p=\crossPrimaryP{}$), and favors measured responses in
-\crossPrimaryPositive{} of the six families.
+We kept the historical compounds fixed and shuffled activities within
+each auxiliary assay. Restoring the measured assignments improved
+Recall@10 in all \crossFamilies{} families, by \crossPrimary{} points
+on average (95\% CI \crossPrimaryCi{}). The effect persisted when we
+changed the number of compounds counted as hits (Supplement~S8.1).
 
-Because the assay locations and activity distributions do not change,
-the reduced gain cannot be explained solely by having more training
-rows or by the overall range of historical activities. It shows that
-the compound receiving each activity value matters for sequential
-screening. However, permutation changes both the fitted GP parameters
-and the observations used for posterior conditioning. C1 therefore
-establishes that the response assignments matter, but not which use
-of those responses accounts for the improvement.
+A campaign that recovers more of the highest ranked compounds gives
+researchers more candidates to evaluate. It need not find a more
+potent lead. For the best compound recovered, the mean difference
+was \cutoffCOneBest{} in $\mathrm{pIC}_{50}$, with a 95\% interval
+that included zero (\cutoffCOneBestCi{}).
 
-\subsection{Useful GP Fitting Depends on Subsequent Conditioning}
+\subsection{A Measured Fit Helps Only When Conditioning Matches}
 \label{sec:res-mech}
 
-The reduction after permutation motivates a more specific question:
-does fitting GP parameters on measured auxiliary activities help
-independently of the activities used to condition the posterior?
-C2 crosses measured ($M$) and permuted ($P$) responses for these
-two operations, with fitting indicated by the first letter
-(Fig.~\ref{fig:interaction}).
+Shuffling affects both the parameters learned during GP fitting and
+the observations used for prediction. To separate these steps, C2
+assigns measured ($M$) or permuted ($P$) responses to each step
+independently, with fitting listed first (Fig.~\ref{fig:interaction}).
+Measured fitting helps when conditioning
+is measured (\crossFitMeasuredResponse{} points, $MM-PM$) and hurts
+when conditioning is permuted (\crossFitPermutedResponse{} points,
+$MP-PP$). Their interaction is \crossInteraction{} points (95\% CI:
+\crossInteractionCi{}), positive in \crossInteractionPositive{} of
+the \crossFamilies{} families, with the four arms family by family
+in Supplement~S2.3.
 
-When the posterior conditions on measured activities, fitting on
-measured rather than permuted responses improves recall by
-\crossFitMeasuredResponse{} percentage points ($MM-PM$; 95\% CI:
-\crossFitMeasuredResponseCi{}). When conditioning instead uses
-permuted responses, fitting on measured values changes recall by
-\crossFitPermutedResponse{} points ($MP-PP$; 95\% CI:
-\crossFitPermutedResponseCi{}). The fitting advantage thus reverses
-with the conditioning data. The interaction between fitting and
-conditioning is \crossInteraction{} points (95\% CI:
-\crossInteractionCi{}) and is positive in
-\crossInteractionPositive{} of the six families.
-
-The same dependence appears when conditioning is the contrast of
-interest. Replacing permuted conditioning with measured conditioning
-changes recall by \crossResponseMeasuredFit{} points after measured
-fitting ($MM-MP$; 95\% CI: \crossResponseMeasuredFitCi{}), compared
-with \crossResponsePermutedFit{} points after permuted fitting
-($PM-PP$; 95\% CI: \crossResponsePermutedFitCi{}).
-The central result is not simply that real auxiliary responses are
-better than randomized ones: a GP fitted on measured activities can
-perform worse when its posterior is then conditioned on permuted
-activities. Parameter fitting and conditioning must therefore be
-considered together when interpreting apparent activity transfer.
+The direction of the fitting effect therefore depends on which
+activities the model uses for prediction. Because each policy also
+chooses its own sequence of primary assays, the interaction includes
+the consequences of those later choices.
 
 \paragraph{Learned coupling is consistent with the interaction.}
-Fitting on
-measured responses gives a mean coupling of $\hat r=\,$\couplingMeasured{}
-(family range \couplingMeasuredMin{} to \couplingMeasuredMax{}), whereas
-fitting on permuted responses gives \couplingPermuted{}, with $\hat r=0$
-in \couplingPermutedZeroPct{} of fitted states. A measured fit therefore
-opens a route through which the conditioning responses reach the primary
-posterior: measured conditioning then helps, and permuted conditioning
-then hurts, more than under a permuted fit that largely ignores the
-auxiliary rows. This route is consistent with the interaction, but changes
-in fitted noise, signal scale, and accumulated primary observations may
-also contribute. Across families, the measured
-coupling tracks the median pairwise activity correlation between
-targets (Spearman \couplingVsCorr{}; Supplement~S1.3), from
-\couplingMeasuredLowFamily{} (correlation \couplingLowFamilyCorr{})
-to \couplingMeasuredHighFamily{} (\couplingHighFamilyCorr{}), and the
-conditioning benefit after measured fitting ($MM-MP$) follows the same
-family order as $\hat r$ (Spearman \condVsCoupling{}). These six family
-associations are descriptive, but they connect the interaction to a
-biological quantity: the GP learns a coupling consistent with how
-similarly the related proteins rank the same compounds, and that
-coupling limits how much the measured activities can contribute.
+The fitted coupling is the route that opens or closes. Fitting on
+measured responses gives a mean $\hat r=\,$\couplingMeasured{}
+against \couplingPermuted{} on permuted responses, and a model that
+settles at $\hat r=0$ cannot pass conditioning responses to the
+primary posterior at all. Across families the measured coupling tracks
+the median pairwise activity correlation between targets (Spearman
+\couplingVsCorr{}). These family associations are post hoc and
+descriptive, and Supplement~S1.3 gives the per-family values with the
+conditioning-order comparison.
 
 \begin{figure}[!htbp]
 \centering
 \input{generated/fig_crossed_interaction}
-\caption{The fitting and conditioning interaction across six protein families
+\caption{The fitting and conditioning interaction across seven protein families
 under uniformly sampled auxiliary histories (C2).
 (a) Recall@10 gain over \stl{} (0 = \stl{}) by conditioning type, with
 parameters fitted on measured (filled, solid) or permuted (open, dashed)
@@ -540,22 +513,19 @@ responses. Values beneath each conditioning type give the fitting effect at
 that type.
 (b) Family level interaction contrasts,
 $\Delta_{\mathrm{FC}}=(R_{MM}-R_{PM})-(R_{MP}-R_{PP})$.
-In both panels, black markers show six family means with 95\% $t$
-intervals, and grey dots show individual families; inference uses the six
+In both panels, black markers show seven family means with 95\% $t$
+intervals, and grey dots show individual families; inference uses the seven
 family level effects rather than individual optimization campaigns.}
 \label{fig:interaction}
 \end{figure}
 
 \paragraph{Why the selected compounds change.}
-The crossed policies also accumulate different primary measurements
-as campaigns progress. To examine a single decision without those
-differences, we replay the next batch using the same primary data and
-fixed fitted parameters. At states taken from \stl{} campaigns, $MM$
-and $MP$ propose batches containing on average
-\crossStlAnchorMMBatchHits{} and \crossStlAnchorMPBatchHits{} of the
-true top ten compounds. At states taken from $MM$ campaigns, the
-corresponding averages are \crossMtAnchorMMBatchHits{} and
-\crossMtAnchorMPBatchHits{}.
+A campaign contrast confounds the decision rule with the data each
+policy happened to collect, so we replay one next batch from shared
+states under fixed fitted parameters. Conditioning on measured rather
+than permuted responses puts more of the true top ten compounds into
+the proposed batch, at states drawn from \stl{} campaigns and at
+states drawn from $MM$ campaigns alike (Supplement~S2.3).
 
 The replay isolates one route by which labels affect a decision.
 Let $P$ denote the observed primary data, $A$ the auxiliary locations,
@@ -579,194 +549,168 @@ underlying targets are unrelated. The identity does not extend to the
 full $MM$ versus $PP$ contrast, where refitting and primary trajectories
 also change (Supplement~S2).
 
-\subsection{Acquisition and Historical Coverage Can Produce Gains Without Informative Response Pairings}
+\subsection{Gains Also Appear When Responses Carry No Information}
 \label{sec:res-exploration}
 
 \paragraph{Uncertainty changes explain some gains, but not all (C3).}
-C1 and C2 establish a contribution from measured activity assignments.
-They do not imply that every gain from auxiliary assays has that
-origin. One alternative is that the GP changes the balance between
-exploring uncertain compounds and favoring compounds with high
-predicted activity. C3 tests this possibility by changing only the
-uncertainty supplied to the \stl{} acquisition function. Gains that
-survive randomization are clearest when the primary target's best
-compounds are absent from history, so C3 uses the withheld history
-stress test of C4; under uniform histories, the CYP \pooled{} gain with
-randomized responses is instead \pooledRecallUniformFifty{} points.
+Even when the activities are randomized, the locations of historical
+observations can change the model's uncertainty. Expected improvement
+uses that uncertainty to rank compounds. To test how much this alone
+can change recovery, C3 rescales the uncertainty of \stl{} while
+keeping its predicted means fixed. Gains under randomized responses are clearest when the primary
+target's best compounds are missing from history, so C3 runs on the
+withheld histories of C4.
 
-On JAK, \mt{} has about $0.80$ times the predictive standard deviation
-of \stl{} near 50 observed primary compounds. Scaling the \stl{}
-uncertainty by $c=0.80$ improves Recall@10 by
-\valScaleMatchedJak{}~$\pm$~\semScaleMatchedJak{} percentage points,
-close to the \valMechJakMt{} point gain from \mt{} with randomized
-labels. Fixing $r=0$ while fitting shared parameters jointly gives
-\valMechJakMtRZero{} points (Supplement~S2). Thus direct cross-target
-conditioning is unnecessary for this gain. Joint fitting and uncertainty
-scaling can each change selection, and matching aggregate gains cannot
-apportion their effects. With measured labels, \mt{} exceeds the
-scaled \stl{} control by $5.31\pm0.91$ points.
+On JAK the account works. Matching the \stl{} uncertainty to the
+multitask model's early uncertainty ratio recovers
+\valScaleMatchedJak{} percentage points, against \valMechJakMt{}
+points for \mt{} under randomized labels, and holding $r=0$ while
+fitting shared parameters jointly gives \valMechJakMtRZero{} points,
+so direct cross-target conditioning is not needed to produce it
+(Supplement~S2.4). Aggregate gains of similar size do not say how much
+each of joint fitting and rescaled uncertainty contributed, and with
+measured labels \mt{} still exceeds the scaled control.
 
-The same explanation fails on CYP. Across tested scaling factors
-$c\in[0.35,20]$, the best \stl{} gain is only $+0.08$ points,
-compared with \valMechCypPooled{} points for \pooled{} with
-randomized responses. Changes in the acquisition uncertainty input
-therefore account for some, but not all, gains that survive
-randomization.
+On CYP it fails. The best \stl{} gain anywhere in the scale sweep is
+\valScaleSweepBestCyp{} points against \valMechCypPooled{} points for
+\pooled{} under randomized responses, so the acquisition input
+accounts for some but not all of what survives randomization
+(Supplement~S2.4).
 
 \paragraph{Which compounds were historically assayed matters (C4).}
-If changing acquisition uncertainty does not explain the CYP gain,
-another possibility is that historical observations change which
-parts of the library the optimizer visits. We compare histories that
-exclude the primary target's ten best compounds with uniformly
-sampled histories. With 100 observations per auxiliary target
-(300 in total) and randomized auxiliary responses, \pooled{} changes
-from a $+22.97$ point advantage over \stl{} under withheld histories
-to a $-23.05$ point disadvantage under uniform histories. This is
-a 46.02 percentage point reversal.
-We draw one set of distinct compounds without replacement and split
-it equally among the three auxiliary assays. Coverage is the fraction
-of the library in their union. Here it is $300/335$ (about
-\avoidCoverageHundred{}). A uniform history therefore includes
-$10(300/335)\approx 8.96$ of the top ten in expectation, compared
-with zero under withholding. This makes CYP an extreme stress test.
-Because the auxiliary responses are randomized, the reversal cannot
-be attributed to correct measured response assignments in this
-experiment. Withholding uses knowledge of the primary target's true
-best compounds, so it is a retrospective stress test, not a feasible
-prospective sampling strategy.
+What a history is worth can turn on which compounds it contains rather
+than on their activities. Setting histories that exclude the primary
+target's ten best compounds against uniformly sampled ones reverses
+the sign of the \pooled{} advantage on CYP, a swing of
+\pooledRecallSwingHundred{} percentage points at the highest coverage
+we run. The auxiliary responses here are randomized, so none of that
+reversal can be credited to a correct response assignment, and CYP is
+an extreme case because its three auxiliary assays share a single draw
+covering almost the whole library (Supplement~S2.1).
 
-The strength of the reversal also changes with the amount of
-historical coverage. Under withheld histories, increasing the total
-auxiliary observations from 30 to 300 changes the randomized response
-\pooled{} gain from $-1.25$ to $+22.97$ points. Across families,
-switching from withheld to uniform histories changes the mean
-\pooled{} advantage by \valPooledDesignChange{}~$\pm$~
-\semPooledDesignChange{} points (95\% CI:
-\ciPooledDesignChange{}), with a negative change in all six
-families ($p=\pPooledDesignChange{}$). The analogous \mt{} change is
-\valMtDesignChange{}~$\pm$~\semMtDesignChange{} points, with both
-positive and negative effects across families (Supplement~S2.1).
-These results show that the apparent value of fully pooled history
-can depend on which compounds were assayed, not just on how many
-assay results are available. The CYP experiment uses randomized
-($q=0$) responses rather than the permutations used in C2, so the
-magnitudes across those controls should not be compared directly.
+Withholding a target's best compounds uses outcome knowledge no
+prospective campaign would have, which makes it a stress test and not
+a sampling strategy. Real assay panels nonetheless reach that end of
+the axis, among them the CYP3A4 panel, which holds none of its primary
+target's ten best compounds (Supplement~S2.6).
 
-We next examine a selection pattern consistent with this reversal.
-Under uniform CYP histories, the frequency of selecting historical
-compounds relative to their library coverage is $0.972$ for \stl{},
-$0.542$ for \mt{}, and $0.288$ for \pooled{}.
-For \pooled{}, the mean predictive
-standard deviation is $0.412$ on historically assayed compounds,
-compared with $0.542$ on other compounds. Lower uncertainty at
-historical locations can make them less attractive to Expected
-Improvement. Avoiding such compounds could help when the best primary
-hits are absent from history, but could hurt when those hits are
-included. These measurements suggest, but do not prove, this
-explanation.
+The effect is not confined to CYP, and it strengthens with historical
+coverage (Supplement~S2.5). Across families, switching from withheld
+to uniform histories moves the mean \pooled{} advantage by
+\valPooledDesignChange{} points (95\% CI: \ciPooledDesignChange{}),
+negative in all seven families ($p=\pPooledDesignChange{}$), while the
+\mt{} change is smaller at \valMtDesignChange{} points and mixed in
+sign across families (Supplement~S2.1). What a
+pooled history is worth therefore depends on which compounds were
+assayed and not only on how many. These CYP runs randomize responses
+($q=0$) rather than permuting them as in C2, so magnitudes should not
+be carried across the two controls.
+
+A selection pattern fits the reversal. Under uniform CYP histories
+\pooled{} picks historically assayed compounds far below their library
+share and is less uncertain about them, which makes them unattractive
+to Expected Improvement (Supplement~S2.1). Avoiding those compounds
+helps when the best primary hits are missing from history and hurts
+when they are in it. The pattern is consistent with the reversal
+without establishing it.
 
 \paragraph{Selection behavior alone can reproduce much of the reversal.}
-To test the proposed selection explanation more directly, C4 adds a
-penalty to \stl{} Expected Improvement for compounds found in the
-historical assays. Auxiliary activities are not used to score
-compounds; the penalty strength is calibrated to reproduce the
-historical compound selection frequency of \pooled{}.
-On independent CYP campaigns, the target and achieved normalized
-selection frequencies are \avoidTargetRatioHundred{} and
-\avoidAchievedRatioHundred{} (within $0.003$), using
-$W=\avoidWHundred{}$. This simple control reproduces
-\avoidRecallFracHundred{} of the \pooled{} recall reversal:
-\avoidRecallSwingHundred{} versus \pooledRecallSwingHundred{}
-percentage points across withheld and uniform histories
-(\avoidCampaignsHundred{} campaigns per condition). At coverage
-\avoidCoverageFifty{}, it reproduces \avoidRecallFracFifty{} of the
-sampling change.
+An arm that reads no auxiliary activity at all can still show the
+reversal. C4 penalizes \stl{} Expected Improvement on compounds that
+appear in the historical assays, with the penalty calibrated to
+\pooled{}'s own historical selection frequency rather than to recall.
+On independent CYP campaigns this arm swings by
+\avoidRecallSwingHundred{} percentage points between withheld and
+uniform histories, against the \pooled{} reversal above, and the same
+holds at the lower coverage (Supplement~S2.1). Declining to retest
+previously assayed compounds therefore moves hit recovery
+substantially with no auxiliary value entering acquisition at all.
+Because the penalty is calibrated to \pooled{}, this shows a
+mechanism that suffices and not how much of \pooled{}'s behavior it
+accounts for.
 
-The result matters because historical compound avoidance, even
-without reading auxiliary activity values during acquisition, can
-produce a substantial change in recovered hits. The control is
-calibrated using \pooled{} behavior, so it demonstrates a possible
-selection mechanism rather than measuring its unique contribution
-to \pooled{} performance (Supplement~S2).
+\paragraph{Does sensitivity to historical sampling vary by model (C5)?}
+With randomized activities, preferential sampling reduced the
+advantage of both \mt{} and \pooled{} in all \decompFamilies{}
+families. For \basis{}, the mean change was \decompBasisArtefact{}
+points (95\% CI \decompBasisArtefactCi{}). To compare models directly,
+we subtracted their sampling effects within each family
+(Supplement~S8.2). Switching from uniform to preferential sampling
+favored \basis{} relative to \mt{} under both randomized and measured
+responses. We cannot attribute this difference to covariance alone
+because \basis{} also changes how auxiliary predictions enter the model.
 
-\paragraph{The transfer model changes sensitivity to sampling (C5).}
-The avoidance control alters compound selection explicitly. C5 asks
-whether sampling also has different effects when auxiliary predictions
-enter the GP in a different way. For each model, we compare its
-Recall@10 gain over \stl{} under preferential histories with its gain
-under uniform histories. Denote this difference by $D(q)$, where
-$q=1$ uses measured auxiliary responses and $q=0$ uses randomized
-responses. A negative value means the model loses more of its
-advantage over \stl{} under preferential sampling.
+\subsection{How Much of the Gain Requires Correctly Paired Responses}
+\label{sec:decomposition}
 
-Preferential historical locations were originally chosen using
-measured auxiliary activities. They may therefore remain
-informative even after the activities attached to those locations
-are randomized. The difference $D(1)-D(0)$ compares two experimental
-conditions; it is not a separate causal estimate of information
-transfer. The \decompValidityArms{} controls that do not read
-auxiliary response values give identical results for $q=1$ and
-$q=0$ when historical locations and campaigns are held fixed.
+We can express the multitask gain as the sum of two observable
+differences. One compares the model with shuffled activities to
+\stl{}. The other compares measured and shuffled activities under
+the same search rule. We defined this decomposition after inspecting
+the original results.
 
-\begin{table}[!htbp]
-\centering
-\caption{Change in Recall@10 gain when moving from uniform to
-preferential historical sampling across \decompFamilies{} families (C5).
-$D(1)$ uses measured auxiliary responses; $D(0)$ uses randomized
-responses. The last column reports their difference. Values are in
-percentage points. Brackets give 95\% confidence intervals for $D(0)$.}
-\label{tab:decomp}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Arm & $D(1)$ & $D(0)$ & $D(1)-D(0)$ \\
-\midrule
-Avoidance only & \decompStlAvoidTotal{} & \decompStlAvoidArtefact{} \footnotesize\decompStlAvoidArtefactCi{} & \decompStlAvoidInformation{} \\
-\pooled{} & \decompPooledTotal{} & \decompPooledArtefact{} \footnotesize\decompPooledArtefactCi{} & \decompPooledInformation{} \\
-\mt{} & \decompMtTotal{} & \decompMtArtefact{} \footnotesize\decompMtArtefactCi{} & \decompMtInformation{} \\
-\basis{} & \decompBasisTotal{} & \decompBasisArtefact{} \footnotesize\decompBasisArtefactCi{} & \decompBasisInformation{} \\
-\bottomrule
-\end{tabular}
-\end{table}
+The average multitask gain was \gainTotal{} Recall@10 points. Restoring
+the correct assignments improved recovery by \gainPairing{} points.
+This contrast exceeds the total gain because the model with shuffled
+activities performed slightly worse on average than the primary model
+alone. The interval for that residual gain includes zero
+(Supplement~S2.8). The two contrasts add to the total before rounding,
+but their ratios to the total cannot be interpreted as fractions of
+biological transfer.
 
-After auxiliary responses are randomized, preferential sampling
-reduces the Recall@10 advantage of \pooled{} and \mt{} relative
-to uniform sampling in all six families
-($p=\decompPooledArtefactP{}$ and $p=\decompMtArtefactP{}$).
-For \basis{}, the estimated change is \decompBasisArtefact{}
-percentage points (95\% CI: \decompBasisArtefactCi{}); this
-comparison does not show a statistically significant change in its
-recall advantage between the two sampling designs. A significant effect
-for one model and a nonsignificant effect for another do not, however,
-establish a difference between the models.
+Permutation removes every compound-level correspondence at once, so a
+chemical regularity that the measured assignment preserves is counted
+inside the pairing part rather than separately. Splitting the unpaired
+term into coverage and acquisition parts depends on how strictly a
+response-free arm avoids the assayed compounds, which is a tuning
+choice rather than a property of the data (Supplement~S2.8).
 
-The choice of transfer model also affects hit recovery itself.
-Under uniform histories, \basis{} trails \mt{} by
-\decompBasisMinusMtUniform{} points (95\% CI:
-\decompBasisMinusMtUniformCi{};
-$p=\decompBasisMinusMtUniformP{}$,
-\decompBasisMinusMtUniformPositive{}/\decompFamilies{} families; the
-signed rank test reflects the consistent sign, while the $t$ interval
-reflects the spread of magnitudes).
-Under preferential histories, the difference is
-\decompBasisMinusMtPreferential{} points (95\% CI:
-\decompBasisMinusMtPreferentialCi{}). Basis transfer is therefore a
-useful comparison, not evidence that one architecture is always
-preferable: improved average recall and reduced sensitivity to the
-sampling design need not coincide.
+\paragraph{How informative is target relatedness?}
+Across \slopeTargets{} primary targets, the multitask gain tended to
+be larger when activity on the primary target correlated more strongly
+with activity on the auxiliary targets. The same pattern appeared in
+the measured versus shuffled contrast. Within families, however, the
+estimated slope for that contrast was \slopeWithin{} Recall@10 points
+per unit of Spearman correlation (95\% CI $\slopeWithinCi{}$).
+The interval spans both directions. Differences between families
+therefore provide stronger evidence for the association than comparisons
+among targets in the same family (Supplement~S8.5).
+
+\paragraph{Both the number and choice of assays matter.}
+For each primary target we evaluated every subset of the three available
+auxiliary assays. Using all three improved Recall@10 by
+\auxThreeMinusOne{} points on average compared with using one.
+Even with a single assay, recovery differed by \auxMostMinusLeast{}
+points between the assays most and least correlated with the primary
+target. We used the full panel to rank assays retrospectively, so the
+comparison measures the scope for improvement when choosing an assay
+without establishing how to choose one prospectively (Supplement~S2.9).
+
+\paragraph{A larger advantage can accompany lower recovery.}
+We replaced expected improvement with the probability of exceeding the
+\ruleGainQuantile{} percentile of observed primary activities. Both
+models used the same initial observations, auxiliary histories where
+applicable, and assay budgets. In \ruleGainDiscordant{} of
+\ruleGainMatchedCells{} matched combinations of family and budget, the
+multitask model recovered fewer hits under the new rule, yet its
+advantage grew because the primary model lost even more hits.
+Across the \ruleGainFamilies{} families with both budgets, the mean
+advantage increased by \ruleGainDelta{} Recall@10 points. Supplement~S5
+reports changes in each model separately.
 
 \section{Discussion}
 \label{sec:discussion}
 
 \paragraph{What counts as evidence of activity transfer.}
-C1 measures sensitivity to label assignment. Even when the population
-correlation between targets was zero in a simulation, measured labels
-yielded 1.17 versus 0.96 hits per batch (Supplement~S8). This finite
-difference illustrates why C1 cannot quantify biological transfer.
-C2 shows that the advantage of fitting with measured labels depends on
-the conditioning labels. Fitted coupling tracks activity similarity,
-but the campaigns also differ in other parameters and subsequent
-observations. Neither contrast isolates a unique mechanism.
+The association between target relatedness and recovery is consistent
+with transfer. The synthetic experiment shows why the size of the
+permutation effect alone cannot tell us how much activity information
+crossed between targets. Even at zero population correlation, shuffling
+can hurt recovery because it also disrupts the relationship between
+chemical structure and activity within each assay (Supplement~S8.4).
+The crossed experiment locates a dependence between fitting and
+prediction, but its magnitude also reflects the primary observations
+that each policy collects.
 
 \paragraph{Why the historical assay panel matters.}
 The CYP reversal illustrates a different failure mode. Even when
@@ -779,32 +723,17 @@ accounts for a JAK gain but not the CYP pooling result. No single
 acquisition explanation fits every family, and the avoidance penalty
 was calibrated from \pooled{} selections.
 
-\paragraph{What the basis comparison adds.}
-Under randomized responses, preferential sampling reduces the estimated
-advantage of \mt{} and \pooled{}. The corresponding \basis{} estimate
-is less precise. The paired \basis{} minus \mt{} design contrast
-was $+3.40$ points after permutation and $+5.95$ with measured labels
-(both Holm-adjusted $p=0.094$).
-
 \paragraph{Biological meaning depends on the screening objective.}
-Proteins in the same family often recognize related chemical features,
-but may have different ligand preferences. Pooling their activities
-therefore need not improve screening for a particular primary target
-\cite{wang2019negative,xu2017demystifying}. Activity on another target
-may be desirable for a multitarget drug, yet undesirable when
-selectivity is important~\cite{paolini2006global,lankas2005dpp,vandenbroucke2014mmp}.
-DPP illustrates both points: selectivity of DPP4 inhibitors over DPP8
-and DPP9 is a recognized safety consideration~\cite{lankas2005dpp}, and
-DPP has the weakest activity correlation and the smallest learned
-coupling of the six families.
-Historical assays for such targets may still be useful as constraints
-rather than as positive training examples. The present experiments
-optimize primary target Recall@10, not selectivity, so they do not
-establish which auxiliary proteins should be used in a selective
-drug discovery campaign.
+A broader set of active compounds can be useful when subsequent assays
+must distinguish candidates with similar primary activity. For example,
+a screen for DPP4 inhibitors may require follow up measurements against
+DPP8 and DPP9 to assess selectivity~\cite{lankas2005dpp}. Our recovery
+metric counts compounds by primary activity alone. It cannot establish
+whether the additional hits meet a selectivity requirement or improve
+the potency of the best candidate.
 
 \paragraph{Limits of the evidence.}
-The study uses retrospective BindingDB panels of 248 to 904 compounds,
+The study uses retrospective BindingDB panels of 167 to 904 compounds,
 requiring measurements on all four targets. These panels allow matched
 comparisons but favor densely characterized compounds and do not
 represent the missing measurements common in prospective campaigns.
@@ -812,52 +741,55 @@ Withheld histories require knowledge
 of the true primary hits and are only a stress test. The GP uses
 ECFP4 fingerprints with a single nonnegative coupling parameter, so
 neither the three dimensional structure of the molecules nor protein
-sequence or structure enters the model. A structure aware surrogate
+sequence or structure enters the model. The controls run under expected
+improvement, and the C4 coverage mechanism acts through its variance
+term; greedy selection, which drops that term, gives mixed results
+(Supplement~S5). We have not examined every acquisition rule in use. A structure aware surrogate
 built on a state of the art molecular encoder may extract more from
 historical assays than fingerprints do; whether the controls reach the
 same verdicts under such a model is untested. We have not
 tested prospective assay savings, generalization to broader chemical
 spaces, or improvements in target selectivity.
 
-Additional controls in Supplement~S8 show positive C1 and C2 contrasts
-at recall cutoffs 5, 10 and 20. In fixed-state uniform replays, measured
-labels improved mean batch recovery under shared and pairwise covariance.
-Varying only $r$ changed recovery, but larger $r$ did not consistently
-help under preferential histories. These one-batch tests cannot explain
-the entire sequential effect. Permutation also disrupts within-target
-activity structure. C5 changes both covariance and information route.
-Selection into four-target blocks remains unquantified because the
-archived blocks omit compounds measured on fewer targets.
+The conclusions do not turn on the recall cutoff: C1 and C2 stay
+positive at 5, 10 and 20, and fixed-state replays favour measured labels
+under both covariance structures, though a larger $r$ does not
+consistently help when histories are preferential (Supplement~S8). Three
+caveats bound what those replays show. They cannot account for the whole
+sequential effect; permutation disrupts activity structure within a
+target as well as across targets; and C5 changes the covariance and the
+information route together. Requiring measurements on all four targets
+also restricts the chemical space. In a separate BindingDB snapshot,
+using all compounds measured on each target pair changed correlations
+little on average, although individual pairs shifted in both directions
+(Supplement~S7). This comparison cannot establish how recovery would
+change in a less restricted library.
 
-\paragraph{Implications and future evaluation.}
-To characterize a recovery gain, we recommend reporting
-(i) sensitivity to label permutation at fixed locations (C1), with
-within-assay structure loss acknowledged;
-(ii) the crossed fitting and conditioning contrast, together with the
-fitted coupling (C2);
-(iii) which compounds the auxiliary histories contain, with withheld
-or other outcome dependent designs labelled as stress tests (C4);
-(iv) a selection control that uses no auxiliary responses (C4); and
-(v) whether changing the acquisition rule or transfer model changes the
-result (C3, C5).
-Future work could test these diagnostics on naturally sparse assay
-histories and prospectively collected measurements. Sequence,
-structure, and binding site representations may also help assess
-which protein targets are relevant before transferring assays
-\cite{vanwesten2011pcm,cortesciriano2015pcm}.
+\paragraph{Prospective evaluation.}
+A prospective comparison could use a naturally sparse assay history
+and choose auxiliary targets using only information available before
+screening. Sequence or structural similarity could guide that choice
+\cite{vanwesten2011pcm,cortesciriano2015pcm}. Such a design would test
+whether the retrospective advantage of a more closely related assay
+can be realized before primary activities are known.
 
 \section{Conclusion}
 \label{sec:conclusion}
 
-Across six families, keeping auxiliary activities matched to compounds
-improved top-ten recovery relative to permutation. The estimated change
-in the single best activity was small and uncertain ($+0.041$ pIC$_{50}$,
-95\% CI $[-0.003,0.085]$; Supplement~S8). Historical coverage and
-acquisition also changed recovery with randomized labels. These
-contrasts help identify which screening decisions depend on labels
-and locations. The fraction attributable to cross-target biological
-transfer remains unknown.
+A laboratory deciding whether to reuse an assay panel faces two
+distinct decisions. It must decide which search rule recovers the most
+hits within budget and whether the historical measurements justify
+using a multitask model. The rule that gives the multitask model its
+largest advantage can be a poor choice for the screen if it also
+reduces the number of hits recovered.
 
+To assess the value of the measurements, compare the chosen rule with
+a policy that knows which compounds were tested but cannot read their
+activities. In the CYP experiments, such a policy reproduced much of
+the change in recovery across historical panels. Shuffling activities
+at those same locations then tests what the correct assignments add.
+Together these comparisons distinguish the value of knowing where to
+search from the value of knowing what earlier assays measured.
 
 % Flush main-text floats before the excluded bibliography.
 \clearpage

@@ -1,0 +1,180 @@
+{
+ "version": "auxcount-v1",
+ "family": "dpp",
+ "target": "DPP7",
+ "target_index": 1,
+ "repeat": 31,
+ "seed": 31376,
+ "budgets": [
+  66,
+  99
+ ],
+ "n_pool": 300,
+ "design": "per_target",
+ "history_per_target_at_k3": 50,
+ "stl": {
+  "recall": {
+   "66": 0.7,
+   "99": 0.8
+  }
+ },
+ "stl_invariance_max_drift": 0.0,
+ "subsets": {
+  "0": {
+   "auxiliary_columns": [
+    0
+   ],
+   "auxiliary_targets": [
+    "DPP4"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.10566407710274436
+   ],
+   "mt": {
+    "recall": {
+     "66": 0.7,
+     "99": 0.8
+    }
+   }
+  },
+  "2": {
+   "auxiliary_columns": [
+    2
+   ],
+   "auxiliary_targets": [
+    "DPP8"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.4137277447548105
+   ],
+   "mt": {
+    "recall": {
+     "66": 0.8,
+     "99": 0.8
+    }
+   }
+  },
+  "3": {
+   "auxiliary_columns": [
+    3
+   ],
+   "auxiliary_targets": [
+    "DPP9"
+   ],
+   "n_auxiliary": 1,
+   "history_per_target": 50,
+   "history_rows": 50,
+   "coupling": [
+    0.5019766039188114
+   ],
+   "mt": {
+    "recall": {
+     "66": 0.8,
+     "99": 0.8
+    }
+   }
+  },
+  "02": {
+   "auxiliary_columns": [
+    0,
+    2
+   ],
+   "auxiliary_targets": [
+    "DPP4",
+    "DPP8"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.10566407710274436,
+    0.4137277447548105
+   ],
+   "mt": {
+    "recall": {
+     "66": 0.8,
+     "99": 0.8
+    }
+   }
+  },
+  "03": {
+   "auxiliary_columns": [
+    0,
+    3
+   ],
+   "auxiliary_targets": [
+    "DPP4",
+    "DPP9"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.10566407710274436,
+    0.5019766039188114
+   ],
+   "mt": {
+    "recall": {
+     "66": 0.8,
+     "99": 0.8
+    }
+   }
+  },
+  "23": {
+   "auxiliary_columns": [
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "DPP8",
+    "DPP9"
+   ],
+   "n_auxiliary": 2,
+   "history_per_target": 50,
+   "history_rows": 100,
+   "coupling": [
+    0.4137277447548105,
+    0.5019766039188114
+   ],
+   "mt": {
+    "recall": {
+     "66": 0.8,
+     "99": 0.8
+    }
+   }
+  },
+  "023": {
+   "auxiliary_columns": [
+    0,
+    2,
+    3
+   ],
+   "auxiliary_targets": [
+    "DPP4",
+    "DPP8",
+    "DPP9"
+   ],
+   "n_auxiliary": 3,
+   "history_per_target": 50,
+   "history_rows": 150,
+   "coupling": [
+    0.10566407710274436,
+    0.4137277447548105,
+    0.5019766039188114
+   ],
+   "mt": {
+    "recall": {
+     "66": 0.8,
+     "99": 0.8
+    }
+   }
+  }
+ },
+ "seconds": 2.900131499976851
+}

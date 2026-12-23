@@ -36,6 +36,8 @@ import argparse
 import collections
 import glob as globmod
 import json
+import re
+from decimal import Decimal
 from pathlib import Path
 
 import numpy as np
@@ -66,7 +68,10 @@ def record(*, experiment, contrast, history, budget, metric, unit, values,
     zeros = int((x == 0.0).sum())
     nz = np.abs(x[x != 0.0])
     ties = int(len(nz) - len(np.unique(nz)))
-    exact = bool(zeros == 0 and ties == 0 and 0 < n <= 50)
+    # Named exact_test, not exact: this file now also defines an exact()
+    # renderer, and a local bool of the same name would shadow it inside this
+    # function for any later edit that reached for it.
+    exact_test = bool(zeros == 0 and ties == 0 and 0 < n <= 50)
     # Ties and zeros put the exact signed-rank distribution out of reach, and
     # the conventions for what to do instead disagree in the third decimal --
     # enough to move a p across 0.05, as the one tie in `mtDesignChangeCell`
@@ -75,13 +80,13 @@ def record(*, experiment, contrast, history, budget, metric, unit, values,
     # continuity correction, which is the conservative of the two.
     if not np.any(x != 0):
         p_rank = 1.0
-    elif exact:
+    elif exact_test:
         p_rank = float(wilcoxon(x, method="exact").pvalue)
     else:
         p_rank = float(wilcoxon(x, method="approx", correction=True).pvalue)
     p_t = float(ttest_1samp(x, 0.0).pvalue) if n > 1 else 1.0
     p = p_t if test.startswith("paired t-test") else p_rank
-    exact = exact and not test.startswith("paired t-test")
+    exact_test = exact_test and not test.startswith("paired t-test")
     return {
         "name": name, "experiment": experiment, "contrast": contrast,
         "history": history, "budget": budget, "metric": metric,
@@ -89,7 +94,7 @@ def record(*, experiment, contrast, history, budget, metric, unit, values,
         "estimate": float(x.mean()), "sem": sem,
         "ci95": [float(x.mean() - half), float(x.mean() + half)],
         "positive": int((x > 0).sum()),
-        "test": test, "p": p, "p_exact": exact,
+        "test": test, "p": p, "p_exact": exact_test,
         "p_signed_rank": p_rank, "p_ttest": p_t,
         "zeros": zeros, "ties": ties,
         "p_floor": min(1.0, 2.0 ** (1 - n)),
@@ -103,6 +108,58 @@ def record(*, experiment, contrast, history, budget, metric, unit, values,
 def load(pattern):
     return [json.loads(Path(f).read_text(encoding="utf-8"))
             for f in sorted(globmod.glob(str(RESULTS / pattern)))]
+
+
+#: Blocks whose uncertainty-scaling sweep the manuscript quotes. Only CYP is
+#: listed because only the CYP sweep is cited; JAK has the same files and
+#: would need one more entry, not more code. A block emitted here but cited
+#: nowhere would be a generated number no reader ever sees, which is the
+#: thing this project keeps finding.
+SCALE_SWEEP_BLOCKS = ("cyp",)
+
+#: ``sdscale_<block>_<c>.json``. The ``floor`` companion file is deliberately
+#: not matched: it is not a point on the c grid.
+_SCALE_FILE = r"sdscale_{block}_(\d+(?:\.\d+)?)$"
+
+
+def _c_text(c: float) -> str:
+    """A scaling factor as the manuscript writes it: 1.5, not 1.50; 20, not 20.0."""
+    return f"{c:g}"
+
+
+def scale_sweep(block: str) -> list[tuple[float, np.ndarray]]:
+    """Every scaled STL run for one block, against its own c = 1 baseline.
+
+    The contrast is the same one ``scaleMatched*`` uses, elementwise against
+    c = 1 and scaled to points, so a sweep entry at c = 0.80 reproduces that
+    record exactly. That agreement is the calibration: a reader can check this
+    derivation against a number the paper already carries.
+
+    A file whose recall vector does not line up with the baseline raises
+    rather than being skipped. Skipping would quietly shrink the grid the
+    maximum is taken over, and the manuscript states that range.
+    """
+    base_path = RESULTS / f"sdscale_{block}_1.00.json"
+    if not base_path.exists():
+        return []
+    base = np.asarray(json.loads(base_path.read_text(encoding="utf-8"))
+                      ["arms"]["stl"]["recall"], dtype=float)
+    pattern = re.compile(_SCALE_FILE.format(block=re.escape(block)))
+    points = []
+    for path in sorted(RESULTS.glob(f"sdscale_{block}_*.json")):
+        m = pattern.fullmatch(path.stem)
+        if not m:
+            continue
+        v = np.asarray(json.loads(path.read_text(encoding="utf-8"))
+                       ["arms"]["stl"]["recall"], dtype=float)
+        if v.shape != base.shape:
+            raise SystemExit(
+                f"{path.name} has {v.shape[0]} campaigns against the "
+                f"baseline's {base.shape[0]}; the sweep cannot be compared "
+                "elementwise and the maximum would be taken over a grid "
+                "smaller than the one the manuscript names")
+        points.append((float(m.group(1)), (v - base) * 100.0))
+    return points
 
 
 def contrast_vec(d, arm, baseline="stl"):
@@ -209,6 +266,7 @@ def build() -> list[dict]:
                 source=f"results/mech_{block}_q0.json",
                 test="paired t-test within block"))
 
+    # (the sweep reader is SCALE_SWEEP_BLOCKS / scale_sweep, defined below)
     # The scale-matched baseline, as a difference against its own c = 1 run.
     for block, scale in (("jak", "0.80"), ("cyp", "0.80")):
         base = RESULTS / f"sdscale_{block}_1.00.json"
@@ -228,6 +286,40 @@ def build() -> list[dict]:
             source=f"results/sdscale_{block}_{{1.00,{scale}}}.json",
             test="paired t-test within block"))
 
+    # The whole sweep, not the one matched point above. The main text says
+    # the best scaled baseline across every tested c is still negligible,
+    # which is a maximum over a grid and therefore a different quantity from
+    # the gain at any single c. It was typed by hand until this was written.
+    for block in SCALE_SWEEP_BLOCKS:
+        sweep = scale_sweep(block)
+        if not sweep:
+            continue
+        c_best, best = max(sweep, key=lambda cv: float(cv[1].mean()))
+        grid = [c for c, _ in sweep]
+        rec = record(
+            name=f"scaleSweepBest{block.capitalize()}",
+            experiment="scale sweep, best point",
+            # The selection is in the name and in this string, because the
+            # recurring failure here is a macro whose value is right and whose
+            # scope is narrower than the sentence citing it. The p and the
+            # interval below are conditional on the selected c and are not a
+            # test over the sweep; the manuscript cites the estimate.
+            contrast=(f"stl at the best of {len(sweep)} tested c "
+                      f"(c={_c_text(c_best)}) - stl at c=1"),
+            history="withheld", budget=None,
+            metric="top-10 recall (points)", unit="campaign", values=best,
+            source=f"results/sdscale_{block}_*.json",
+            test="paired t-test within block")
+        # The grid itself, so the sentence can name the range and the point
+        # it was reached at without typing either. These ride on the record
+        # rather than being recomputed at render time, so results/summaries
+        # .json carries them for anyone checking the claim from the package.
+        rec["scale_c"] = c_best
+        rec["scale_lo"] = min(grid)
+        rec["scale_hi"] = max(grid)
+        rec["scale_points"] = len(grid)
+        out.append(rec)
+
     return out
 
 
@@ -237,6 +329,57 @@ def build() -> list[dict]:
 def fmt(x, places=2, signed=True):
     s = f"{x:+.{places}f}" if signed else f"{x:.{places}f}"
     return f"${s}$"
+
+
+#: Enough digits for any floor this study can reach, and short of the fifty-odd
+#: a non-dyadic double carries. Shared value with the other five generators.
+EXACT_MAX_DECIMALS = 20
+
+
+def exact(p: float) -> str:
+    """A probability at full precision, trailing zeros removed.
+
+    Rounded to three decimals the exact two-sided floor at seven families
+    reads 0.016 beside a floor of 0.015625, and a reader concludes the result
+    is near the floor rather than on it. That inverts what the number means: a
+    p on its floor is the smallest value the test can return, so it reports
+    that the families agreed and says nothing about effect size.
+
+    The convention is shared with scripts/family_inference_audit.py,
+    scripts/revision_controls_tables.py, scripts/decompose_design.py,
+    scripts/decompose_gain.py and scripts/summarize_auxiliary_count.py. It
+    goes through Decimal rather than a wider fixed format, because a width has
+    to be chosen for the deepest floor in the study and silently truncates
+    anything deeper: ``.10f`` renders the cell-level floor 2/2**14 as
+    0.0001220703 and drops the trailing 125. Substituting a wider width for a
+    narrow one moves that trap rather than removing it.
+    """
+    text = format(Decimal(p).normalize(), "f")
+    frac = text.split(".")[1] if "." in text else ""
+    return text if len(frac) <= EXACT_MAX_DECIMALS else f"{p:.3f}"
+
+
+def render_p(p: float, floor: float | None) -> str:
+    """Three decimals, unless p sits on the floor it could equal.
+
+    ``floor`` is passed only for records whose p came from the *exact*
+    signed-rank distribution, which is the only place a reachable floor
+    exists. Every record here carries ``p_floor`` regardless, so handing this
+    function that value unconditionally would be the obvious port and the
+    wrong one: at n = 128 the floor is 2**-127, and a p that underflowed to
+    0.0 under the normal approximation would compare as sitting on it and
+    render as ``0`` rather than ``0.000``. No record does that today, the
+    smallest being 1.9e-18, so the fault would have been latent rather than
+    visible.
+    """
+    if floor is not None and p <= floor * (1.0 + 1e-9):
+        return exact(p)
+    return f"{p:.3f}"
+
+
+def p_of(s: dict) -> str:
+    """The rendered p for one summary record, floor-aware."""
+    return render_p(s["p"], s["p_floor"] if s["p_exact"] else None)
 
 
 def macros(summaries) -> str:
@@ -257,7 +400,17 @@ def macros(summaries) -> str:
         lines.append(f"\\newcommand{{\\n{base}}}{{{s['n']}}}")
         lines.append(f"\\newcommand{{\\pos{base}}}"
                      f"{{{s['positive']}/{s['n']}}}")
-        lines.append(f"\\newcommand{{\\p{base}}}{{${s['p']:.3f}$}}")
+        lines.append(f"\\newcommand{{\\p{base}}}{{${p_of(s)}$}}")
+        # A sweep record also carries the grid it was maximised over. The
+        # sentence quoting the maximum names the range and the point it
+        # occurs at, and both were typed by hand beside the value until now.
+        if "scale_c" in s:
+            lines.append(f"\\newcommand{{\\c{base}}}"
+                         f"{{{_c_text(s['scale_c'])}}}")
+            lines.append(f"\\newcommand{{\\lo{base}}}"
+                         f"{{{_c_text(s['scale_lo'])}}}")
+            lines.append(f"\\newcommand{{\\hi{base}}}"
+                         f"{{{_c_text(s['scale_hi'])}}}")
         lines.append("")
     return "\n".join(lines) + "\n"
 
@@ -278,90 +431,16 @@ def table_design(summaries) -> str:
                 f"\\{arm}{{}} & {hist.lower()} & {fmt(s['estimate'])} & "
                 f"${s['sem']:.2f}$ & "
                 f"$[{s['ci95'][0]:+.2f},{s['ci95'][1]:+.2f}]$ & "
-                f"{s['positive']}/{s['n']} & ${s['p']:.3f}$ \\\\")
+                f"{s['positive']}/{s['n']} & ${p_of(s)}$ \\\\")
         s = by[f"{arm}DesignChange"]
         rows.append(
             f" & \\emph{{change}} & {fmt(s['estimate'])} & ${s['sem']:.2f}$ & "
             f"$[{s['ci95'][0]:+.2f},{s['ci95'][1]:+.2f}]$ & "
-            f"{s['positive']}/{s['n']} & ${s['p']:.3f}$ \\\\")
+            f"{s['positive']}/{s['n']} & ${p_of(s)}$ \\\\")
         if arm == "mt":
             rows.append(r"\midrule")
     rows += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(rows) + "\n"
-
-
-def check(tex: Path, summaries) -> int:
-    """Every generated macro the manuscript uses must be defined, and no value
-    a macro already carries may also appear typed by hand.
-
-    The second half is the one that matters. A text search for "11.49" passes
-    whether or not that number is in the right row, and keeps passing after the
-    underlying result changes. Finding "11.49" typed into the source means
-    somebody copied a number that a macro already renders, which is exactly how
-    a table and an abstract drift apart.
-    """
-    import re
-    raw = tex.read_text(encoding="utf-8").split("\n")
-
-    # A per-cell table legitimately contains the same value as a summary -- the
-    # null table's measured-panel entry IS one cell of the window grid. Those
-    # are not drift, so a region may be exempted, with the reason recorded in
-    # the source next to it:
-    #
-    #     % summaries-exempt: <why this region may hold literal values>
-    #     ...
-    #     % end-summaries-exempt
-    #
-    # The exemption is explicit and reviewable. Silently loosening the pattern
-    # until it stopped complaining would defeat the check.
-    kept, exempt, regions = [], False, []
-    for line in raw:
-        stripped = line.lstrip()
-        if stripped.startswith("% summaries-exempt:"):
-            exempt = True
-            regions.append(stripped.split(":", 1)[1].strip())
-            continue
-        if stripped.startswith("% end-summaries-exempt"):
-            exempt = False
-            continue
-        if stripped.startswith("%"):
-            continue
-        kept.append("" if exempt else line)
-    body = "\n".join(kept)
-
-    defined = set()
-    for s in summaries:
-        if not s["name"]:
-            continue
-        base = s["name"][0].upper() + s["name"][1:]
-        defined |= {f"val{base}", f"sem{base}", f"ci{base}", f"n{base}",
-                    f"pos{base}", f"p{base}"}
-
-    used = {m for m in re.findall(r"\\((?:val|sem|ci|pos)[A-Z]\w*)", body)}
-    missing = sorted(used - defined)
-
-    hand_typed = []
-    for s in summaries:
-        if not s["name"]:
-            continue
-        for value in (f"{s['estimate']:.2f}", f"{abs(s['estimate']):.2f}"):
-            if re.search(rf"(?<![\d.]){re.escape(value)}(?![\d])", body):
-                hand_typed.append((s["name"], value))
-                break
-
-    print(f"\nMACRO CHECK against {tex.name}")
-    print(f"  {len(used)} generated macros used, {len(defined)} defined")
-    for why in regions:
-        print(f"  exempt region: {why}")
-    for m in missing:
-        print(f"  UNDEFINED macro used: \\{m}")
-    for name, value in hand_typed:
-        print(f"  HAND-TYPED {value} appears in the source, but \\val"
-              f"{name[0].upper() + name[1:]} already renders it")
-    if not missing and not hand_typed:
-        print("  every reported value renders from a summary record; "
-              "none is typed by hand.")
-    return 1 if (missing or hand_typed) else 0
 
 
 def main(argv=None) -> int:
@@ -370,10 +449,13 @@ def main(argv=None) -> int:
         formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--json", type=Path, default=None)
     p.add_argument("--tex-dir", type=Path, default=None)
-    p.add_argument("--check", type=Path, default=None,
-                   help="a .tex file: verify every generated macro it uses is "
-                        "defined, and that it quotes no hand-typed value that "
-                        "a macro already carries")
+    # --check is gone. It searched the manuscript for any two-decimal number
+    # equal to a summary estimate, which fired on a minipage width and on
+    # values that merely coincided with unrelated records, and stayed silent
+    # on hand-typed numbers in the same sentence that matched nothing. With
+    # the tables generated it also fired seven times on machine-written
+    # output that cannot drift. Macros are checked by name instead, in
+    # scripts/family_inference_audit.py. Retired 2026-12-22.
     args = p.parse_args(argv)
 
     summaries = build()
@@ -399,15 +481,11 @@ def main(argv=None) -> int:
         print(f"\nwrote {args.tex_dir}/macros.tex"
               + (f" and table_design.tex" if t else ""))
 
-    rc = 0
-    if args.check:
-        rc = check(args.check, summaries)
-
     if args.json:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(summaries, indent=2), encoding="utf-8")
         print(f"wrote {args.json}")
-    return rc
+    return 0
 
 
 if __name__ == "__main__":

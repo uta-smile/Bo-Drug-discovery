@@ -1,0 +1,119 @@
+{
+  "source": "data/cache/tdc/kiba_score.csv",
+  "potency": "identity",
+  "scan": "C:/Users/tnkch/.local/share/openresearch/worktrees/0e689eab-7b39-46be-8916-cb36a2858eda/chat_ab29f595-6a8c-474a-9643-9c4f8a0d86d3/results/dense_blocks_kiba.json",
+  "min_pool": 800,
+  "overlap_max": 1,
+  "budget_fraction": 0.22,
+  "history": 50,
+  "repeats": 32,
+  "censoring": "kept",
+  "permutation_scope": "history",
+  "bindingdb_coupling_range": [
+    0.2596959109287774,
+    0.6433116262732359
+  ],
+  "bindingdb_c1_families": [
+    "cathepsin",
+    "cyp",
+    "dpp",
+    "hdac",
+    "jak",
+    "mmp",
+    "pi3k"
+  ],
+  "pins_checked": 3,
+  "blocks": [
+    {
+      "label": "k02",
+      "key": "cdk5-dyrk1a-pim1-prkaca",
+      "n": 899,
+      "rho": 0.5054480154000924,
+      "uniprot": [
+        "P11309",
+        "P17612",
+        "Q00535",
+        "Q13627"
+      ],
+      "block_csv": "data/bindingdb/block_kiba_score_cdk5-dyrk1a-pim1-prkaca.csv"
+    },
+    {
+      "label": "k11",
+      "key": "csf1r-fgfr1-kdr-prkaca",
+      "n": 842,
+      "rho": 0.48863792821766294,
+      "uniprot": [
+        "P07333",
+        "P11362",
+        "P17612",
+        "P35968"
+      ],
+      "block_csv": "data/bindingdb/block_kiba_score_csf1r-fgfr1-kdr-prkaca.csv"
+    },
+    {
+      "label": "k08",
+      "key": "fgfr1-ntrk2-pak4-rps6ka3",
+      "n": 862,
+      "rho": 0.41151772145932386,
+      "uniprot": [
+        "O96013",
+        "P11362",
+        "P51812",
+        "Q16620"
+      ],
+      "block_csv": "data/bindingdb/block_kiba_score_fgfr1-ntrk2-pak4-rps6ka3.csv"
+    },
+    {
+      "label": "k07",
+      "key": "gsk3a-gsk3b-pim1-rps6ka3",
+      "n": 864,
+      "rho": 0.38815766077084124,
+      "uniprot": [
+        "P11309",
+        "P49840",
+        "P49841",
+        "P51812"
+      ],
+      "block_csv": "data/bindingdb/block_kiba_score_gsk3a-gsk3b-pim1-rps6ka3.csv"
+    },
+    {
+      "label": "k12",
+      "key": "cdk5-chek1-nek2-rock1",
+      "n": 839,
+      "rho": 0.3576488510058915,
+      "uniprot": [
+        "O14757",
+        "P51955",
+        "Q00535",
+        "Q13464"
+      ],
+      "block_csv": "data/bindingdb/block_kiba_score_cdk5-chek1-nek2-rock1.csv"
+    },
+    {
+      "label": "k15",
+      "key": "clk2-csnk1a1-map4k4-pim1",
+      "n": 825,
+      "rho": 0.3518137353363547,
+      "uniprot": [
+        "O95819",
+        "P11309",
+        "P48729",
+        "P49760"
+      ],
+      "block_csv": "data/bindingdb/block_kiba_score_clk2-csnk1a1-map4k4-pim1.csv"
+    },
+    {
+      "label": "k10",
+      "key": "gsk3b-lck-mapk8-mapk9",
+      "n": 843,
+      "rho": 0.27737477744271755,
+      "uniprot": [
+        "P06239",
+        "P45983",
+        "P45984",
+        "P49841"
+      ],
+      "block_csv": "data/bindingdb/block_kiba_score_gsk3b-lck-mapk8-mapk9.csv"
+    }
+  ]
+}
